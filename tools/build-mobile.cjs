@@ -59,7 +59,7 @@ for(const name of ['monitor-pages','seat-details','cat-details','assistant','pro
  const js=bundle(name);
  const url=release+'/'+name+'-'+hash(js)+'.js';write(url,js);chunks[name]=url;
 }
-const worker="if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('SW_PATH').catch(()=>{}),{once:true});";
+const worker="if('serviceWorker'in navigator)navigator.serviceWorker.register('SW_PATH',{updateViaCache:'none'}).catch(()=>{});";
 let style=optimize(css(['styles','binding','tabs','detail-generated','cat-details','seat-details','monitor-generated','monitor-pages','channel','assistant-generated','assistant','profile-generated','profile']));
 style=style.replace(/url\(['"]?(assets\/(?:home-figma\/(?:new-background|header-add|header-notice|label-cat)\.svg|fast\/[\da-f]+\.webp))['"]?\)/g,(m,f)=>'url('+inline(f)+')');
 // The preview is painted behind the image only until the full asset is decoded.
@@ -73,6 +73,15 @@ let main=optimize(read('tools/main.html'));
 main=main.replace(/src="(assets\/[\w.-]+\.(?:svg|png))"/g,(m,n)=>fs.statSync(file(n)).size<20000?'src="'+inline(n)+'"':m);
 for(const name of ['assets/3c783.png','onboarding/assets/intro-animation-poster.png'])main=main.replaceAll(map[name],inline(map[name]));
 main=boot(main,style,bundle('app',true)+'\n'+read('preview-shortcuts.js')+worker.replace('SW_PATH','./sw.js'));
+const compiled = [main,...Object.values(chunks).map(read)].join('\n');
+const media = require('./startup-media.cjs')(map,compiled);
+const startupCache = read('tools/startup-cache.js').replace('/* media manifest */[]',JSON.stringify(media));
+write('startup-media.js',startupCache);
+function addStartup(markup,root) {
+ const code = startupCache + '\n' + read('tools/startup-loader.js').replace('/* project root */',root);
+ return markup.replace('<body>',()=>'<body>'+read('tools/startup-loader.html')+'<script>'+code+'</script>');
+}
+main=addStartup(main,'./');
 write('index.html',main);
 const version=hash(main);
 function entryAssets(s){
@@ -85,5 +94,5 @@ function entryAssets(s){
 let entry=entryAssets(read('tools/entry.html'));
 let script=entryAssets(read('onboarding/app.js')).replace('BUILD_ID',version)+'\n;'+read('onboarding/prototype-hints.js')+'\n;'+read('preview-shortcuts.js')+worker.replace('SW_PATH','../sw.js');
 entry=boot(entry,css(['onboarding/generated','onboarding/app']),script);
-write('onboarding/index.html',entry);
+write('onboarding/index.html',addStartup(entry,'../'));
 console.log({version,entry:Buffer.byteLength(entry),main:Buffer.byteLength(main),chunks});

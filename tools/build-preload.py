@@ -1,4 +1,4 @@
-"""CI check for the mobile build. Never turn route hints into a whole-site queue."""
+"""Verify the mobile build, startup artwork and route hints."""
 from pathlib import Path
 import hashlib,json,re,subprocess
 root=Path(__file__).resolve().parents[1]
@@ -13,5 +13,12 @@ for name in [*set(json.loads((root/'tools/images.json').read_text()).values()),*
 tracked=set(subprocess.check_output(["git","ls-files"],cwd=root).decode().splitlines())
 for f in re.findall(r"'([\w/.-]+\.(?:png|svg|webp))'",(root/'route-preload.js').read_text()):
     assert 'assets/'+f in tracked,f
+manifest=(root/'startup-media.js').read_text()
+assert manifest in entry and manifest.encode() in main, 'Rebuild both entries after changing startup media'
+items=json.loads(re.search(r'const entries = (.+);',manifest).group(1))
+assert items and len({url for url,_,_ in items})==len(items)
+for url,size,revision in items:
+    data=(root/url.split('?')[0]).read_bytes()
+    assert len(data)==size and hashlib.sha256(data).hexdigest()[:14]==revision,url
 assert 'waitForArtwork' not in (root/'app.js').read_text()
 print('Mobile entry, hashed images, route hints and feature bundles verified.')
