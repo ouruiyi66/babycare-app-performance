@@ -57,7 +57,13 @@ export function activateProfilePage(route) {
   if(['169:63283','169:63295'].includes(spec.id)){page.querySelectorAll('[data-node-id="52:9999"]').forEach(el=>{const inner=el.querySelector('[data-node-id="52:10000"]');if(!inner)return;const size=el.className.includes('size-[46px]')?46:32;Object.assign(inner.style,{display:'block',position:'absolute',left:'0',top:'0',width:'40px',height:'40px',transform:`scale(${size/40})`,transformOrigin:'top left'});});}
   layout(page,root,spec);
   page.querySelectorAll('.profile-pinned-header [data-name="icon_24px/箭头"]').forEach(arrow=>{const image=arrow.querySelector('img');if(image)image.src='assets/dfd2c.svg';arrow.style.transform='scaleX(-1)';if(arrow.parentElement?.classList.contains('-scale-y-100'))arrow.parentElement.style.transform='none';});
-  for(const link of spec.links){if(isHome&&link.id.startsWith('I169:63200;'))continue;const dest=link.reactions.flatMap(r=>r.actions||[r.action]).find(a=>a?.destinationId)?.destinationId,route=routeFor(dest);if(!route)continue;let target=node(page,link.id);if(!target&&link.name==='page_textarea')target=node(page,'52:26152');if(!target){target=document.createElement('div');target.className='profile-hit';Object.assign(target.style,{left:link.b.x-spec.b.x+'px',top:link.b.y-spec.b.y+'px',width:link.b.width+'px',height:link.b.height+'px'});page.append(target);}const targetSpec=byId.get(dest);wire(target,route,link.name==='page_textarea'?'填写详细描述':targetSpec?.name||'返回');}
+  for(const link of spec.links){
+   // The shared back button covers the arrow. Its wider layout column is decorative.
+   if(page.id===babyList && link.id==='I169:63202;3645:78431'){
+    node(page,link.id)?.classList.remove('cursor-pointer');
+    continue;
+   }
+   if(isHome&&link.id.startsWith('I169:63200;'))continue;const dest=link.reactions.flatMap(r=>r.actions||[r.action]).find(a=>a?.destinationId)?.destinationId,route=routeFor(dest);if(!route)continue;let target=node(page,link.id);if(!target&&link.name==='page_textarea')target=node(page,'52:26152');if(!target){target=document.createElement('div');target.className='profile-hit';Object.assign(target.style,{left:link.b.x-spec.b.x+'px',top:link.b.y-spec.b.y+'px',width:link.b.width+'px',height:link.b.height+'px'});page.append(target);}const targetSpec=byId.get(dest);wire(target,route,link.name==='page_textarea'?'填写详细描述':targetSpec?.name||'返回');}
   if (page.id === inviteDialog) {
     const cancel = page.querySelector('[id="node-1_52"]');
     wire(cancel, familyMembers, '取消');
