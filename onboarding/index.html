@@ -901,6 +901,16 @@ body:has(#modal:not([hidden])) .preview-shortcuts{visibility:hidden}
 
 /* Keep the original layout space while hiding simulated system chrome. */
 [data-name*="Status Bar"],[data-name*="Home Indicator"],.status-bar,.home-indicator{visibility:hidden!important;pointer-events:none!important}
+
+/* P1 at 20% layer opacity: 35% cyan fill and a solid blue stroke. */
+.hotspot-marker {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  background: rgba(0, 212, 255, 0.07) padding-box;
+  border: 2px solid rgba(0, 170, 255, 0.2);
+  pointer-events: none;
+}
 </style></head><body><style>
 #media-startup{position:fixed;inset:0;z-index:2147483647;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;color:#292724;background:#fbf8f4;font:16px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;text-align:center}
 #media-startup[open]{display:grid;place-content:center;justify-items:center}
@@ -1059,7 +1069,7 @@ function show(id){
 }
 function hot(id,cls,label,click){const b=document.createElement('button');b.className='hotspot '+cls;b.type='button';b.setAttribute('aria-label',label);b.addEventListener('click',click);$('#'+id).append(b);return b}
 function native(id,cls,placeholder,type){let i=document.createElement('input');i.className='native-field '+cls;i.placeholder=placeholder;i.type=type;i.inputMode=type==='tel'?'tel':'numeric';i.setAttribute('aria-label',placeholder);$('#'+id).append(i);return i}
-const mainURL='../index.html?v=bf967563d9db02';
+const mainURL='../index.html?v=5e41f54c4e462b';
 let warmed=false;
 function warmApp(){
  if(warmed)return;warmed=true;
@@ -1134,8 +1144,8 @@ if(['desktop','splash','intro','login','verify'].includes(restoredScreen)){show(
    if(el.closest('[hidden]'))return;
    const b=el.getBoundingClientRect(),style=getComputedStyle(el);
    if(!b.width||!b.height||style.visibility==='hidden'||style.display==='none')return;
-   const marker=document.createElement('span');
-   Object.assign(marker.style,{position:'absolute',left:`${(b.left-bounds.left)/scale}px`,top:`${(b.top-bounds.top)/scale}px`,width:`${b.width/scale}px`,height:`${b.height/scale}px`,borderRadius:style.borderRadius,background:'rgba(225,0,66,.24)',border:'1px solid rgba(225,0,66,.4)',pointerEvents:'none'});layer.append(marker);
+   const marker=document.createElement('span');marker.className='hotspot-marker';
+   Object.assign(marker.style,{left:`${(b.left-bounds.left)/scale}px`,top:`${(b.top-bounds.top)/scale}px`,width:`${b.width/scale}px`,height:`${b.height/scale}px`,borderRadius:style.borderRadius});layer.append(marker);
   });
   animation=layer.animate([{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.55},{opacity:0}],{duration:550,easing:'ease-out'});
  });

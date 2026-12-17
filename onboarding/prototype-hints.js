@@ -20,8 +20,8 @@
    if(el.closest('[hidden]'))return;
    const b=el.getBoundingClientRect(),style=getComputedStyle(el);
    if(!b.width||!b.height||style.visibility==='hidden'||style.display==='none')return;
-   const marker=document.createElement('span');
-   Object.assign(marker.style,{position:'absolute',left:`${(b.left-bounds.left)/scale}px`,top:`${(b.top-bounds.top)/scale}px`,width:`${b.width/scale}px`,height:`${b.height/scale}px`,borderRadius:style.borderRadius,background:'rgba(225,0,66,.24)',border:'1px solid rgba(225,0,66,.4)',pointerEvents:'none'});layer.append(marker);
+   const marker=document.createElement('span');marker.className='hotspot-marker';
+   Object.assign(marker.style,{left:`${(b.left-bounds.left)/scale}px`,top:`${(b.top-bounds.top)/scale}px`,width:`${b.width/scale}px`,height:`${b.height/scale}px`,borderRadius:style.borderRadius});layer.append(marker);
   });
   animation=layer.animate([{opacity:0},{opacity:1,offset:.2},{opacity:1,offset:.55},{opacity:0}],{duration:550,easing:'ease-out'});
  });

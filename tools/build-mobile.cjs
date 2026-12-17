@@ -60,7 +60,7 @@ for(const name of ['monitor-pages','seat-details','cat-details','assistant','pro
  const url=release+'/'+name+'-'+hash(js)+'.js';write(url,js);chunks[name]=url;
 }
 const worker="if('serviceWorker'in navigator)navigator.serviceWorker.register('SW_PATH',{updateViaCache:'none'}).catch(()=>{});";
-let style=optimize(css(['styles','binding','tabs','detail-generated','cat-details','seat-details','monitor-generated','monitor-pages','channel','assistant-generated','assistant','profile-generated','profile']));
+let style=optimize(css(['styles','hotspot-hints','binding','tabs','detail-generated','cat-details','seat-details','monitor-generated','monitor-pages','channel','assistant-generated','assistant','profile-generated','profile']));
 style=style.replace(/url\(['"]?(assets\/(?:home-figma\/(?:new-background|header-add|header-notice|label-cat)\.svg|fast\/[\da-f]+\.webp))['"]?\)/g,(m,f)=>'url('+inline(f)+')');
 // The preview is painted behind the image only until the full asset is decoded.
 const previews=JSON.parse(read('tools/previews.json'));
@@ -93,6 +93,6 @@ function entryAssets(s){
 }
 let entry=entryAssets(read('tools/entry.html'));
 let script=entryAssets(read('onboarding/app.js')).replace('BUILD_ID',version)+'\n;'+read('onboarding/prototype-hints.js')+'\n;'+read('preview-shortcuts.js')+worker.replace('SW_PATH','../sw.js');
-entry=boot(entry,css(['onboarding/generated','onboarding/app']),script);
+entry=boot(entry,css(['onboarding/generated','onboarding/app','hotspot-hints']),script);
 write('onboarding/index.html',addStartup(entry,'../'));
 console.log({version,entry:Buffer.byteLength(entry),main:Buffer.byteLength(main),chunks});
