@@ -23,7 +23,6 @@
 
 :is(#assistant-18,[data-assistant-exit-frame="assistant-18"]) [data-node-id="131:40627"]{height:0!important;border-top:.5px solid rgba(0,0,0,.07);width:311px}:is(#assistant-18,[data-assistant-exit-frame="assistant-18"]) [data-node-id="131:40627"]>*{display:none}#assistant-22{touch-action:manipulation}#assistant-22 .assistant-sidebar-panel{touch-action:manipulation!important}
 
-:is(#assistant-10-1,[data-assistant-exit-frame="assistant-10-1"]) [data-node-id="152:61852"]{order:-1;margin-right:2px}
 
 /* Opaque panel keeps the underlying conversation from showing through. */
 .assistant-sidebar-panel{background:linear-gradient(to bottom,#e4eefc 0%,#f3f8fc 28%,#f7f7f7 100%)}

@@ -33,8 +33,6 @@ const routes = {
   'seat-buckle-alert': ['.seat-dim', '.seat-dialog', 'seat-detail'],
   'seat-leg-alert': ['.seat-dim', '.seat-dialog', 'seat-detail'],
   'seat-welcome-prompt': [node('52:23664'), node('52:23665'), 'seat-welcome'],
-  'assistant-09': [node('152:61283'), node('152:61284'), 'assistant-08'],
-  'assistant-10': [node('152:61648'), node('152:61652'), 'assistant-08'],
   'assistant-14': [node('131:40945'), node('131:40946'), 'assistant-13'],
   'assistant-15': [node('131:41164'), node('131:41165'), 'assistant-13'],
   'assistant-19': sidebar,
@@ -63,7 +61,7 @@ const entryMotion = new Set([
   'monitor-sleep-confirm', 'monitor-record-confirm', 'monitor-privacy-select', 'monitor-album-date',
   'monitor-report-info', 'monitor-event-date', 'monitor-event-filter', 'monitor-control',
   'scene-condition-sheet', 'scene-action-sheet', 'seat-buckle-alert', 'seat-leg-alert',
-  'seat-welcome-prompt', 'assistant-09', 'assistant-21',
+  'seat-welcome-prompt', 'assistant-21',
 ]);
 const centered = new Set(['monitor-sleep-confirm', 'monitor-record-confirm',
   'seat-buckle-alert', 'seat-leg-alert', 'seat-welcome-prompt', 'assistant-21']);

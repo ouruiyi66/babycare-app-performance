@@ -113,6 +113,10 @@ function requestFeature(key,requested){
  }).finally(()=>clearTimeout(delay));
 }
 function render(afterSeatExit=false){
+  if(['#assistant-09','#assistant-10','#assistant-10-1'].includes(location.hash)){
+    location.replace('#assistant-08');
+    return;
+  }
   const entry=navigation.sync();
   let requested=location.hash.slice(1)||'home';notePrototypeRoute(requested);
   if(requested==='monitor-privacy')requested='monitor-detail';

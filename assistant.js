@@ -2,7 +2,8 @@ import {withIcons} from './embedded-art.js';
 import {typePreset} from './typing-effect.js';
 import templates from './assistant-templates.js?v=mobile-opt-1';
 import {specs} from './assistant-map.js?v=review-1203-r3';
-const byRoute=new Map(specs.map(s=>[`assistant-${s.name}`,s])),routes=Object.fromEntries(specs.map(s=>[s.id,`assistant-${s.name}`]));
+const screens=specs.filter(spec=>!['09','10','10-1'].includes(spec.name));
+const byRoute=new Map(screens.map(s=>[`assistant-${s.name}`,s])),routes=Object.fromEntries(screens.map(s=>[s.id,`assistant-${s.name}`]));
 const node=(root,id)=>root.querySelector(`[data-node-id="${id}"]`);
 let timer=null,holdTimer=null,playerData=null,players=new Map(),voiceReady=null,voiceAnimations=[],transitionToken=0,typingTimer=null,photoTypeCancel=()=>{};
 let sidebarOrigin='assistant-07',sidebarSnapshot=null,sidebarScroll=0;
@@ -16,7 +17,7 @@ export function syncAssistantSidebar(from,to){
  if(to==='assistant-21'&&from==='assistant-20'){const underlay=node(document.getElementById(to),'131:41889'),source=document.getElementById(from)?.firstElementChild;if(underlay&&source){const copy=source.cloneNode(true);copy.inert=true;copy.setAttribute('aria-hidden','true');underlay.replaceChildren(copy);const scroll=copy.querySelector('.assistant-scroll');if(scroll)scroll.scrollTop=sidebarScroll;}}
  if(sidebarRoutes.includes(from)&&to===sidebarOrigin){const page=document.getElementById(to);if(page)page.dataset.sidebarRestoreScroll=String(sidebarScroll);}
 }
-const labelMap={'03':'点击说话','06':'新建对话','07':'选择输入','08':'选择宝宝档案','09':'切换到橙橙','10-1':'输入问题','11':'发送问题','12':'添加照片','13':'选择照片','14':'选择宝宝照片','15':'使用所选照片','16':'输入照片问题','17':'发送照片问题','18':'查看对话记录','20':'删除对话','21':'确认删除'};
+const labelMap={'03':'点击说话','06':'新建对话','07':'选择输入','11':'发送问题','12':'添加照片','13':'选择照片','14':'选择宝宝照片','15':'使用所选照片','16':'输入照片问题','17':'发送照片问题','18':'查看对话记录','20':'删除对话','21':'确认删除'};
 function action(el,target,label){el.dataset.assistantRoute=target;el.dataset.hotspot='';el.setAttribute('role','button');el.tabIndex=0;el.setAttribute('aria-label',label);el.classList.add('assistant-action');}
 const toolbarButtons=[
  {iconId:'node-1_215',asset:'assistant-toolbar-history-figma.png',route:'assistant-19',label:'历史对话'},
@@ -103,12 +104,15 @@ async function setupVoiceWave(page){
 }
 async function playVoiceWave(page){const slot=await voiceReady;if(page.hidden)return;page.dataset.voiceState='recording';const bars=slot.querySelectorAll('mask rect');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;bars.forEach((bar,i)=>{bar.style.transformBox='fill-box';bar.style.transformOrigin='center';const frames=Array.from({length:9},(_,k)=>({transform:`scaleY(${k===0||k===8?1:.55+.9*(.5+.5*Math.sin(k*1.8+i*.67))})`}));voiceAnimations.push(bar.animate(frames,{duration:2000,easing:'ease-in-out'}));});}
 export function mountAssistant(onClose){
- for(const spec of specs){
+ // These Figma frames contain the consultation switch above the text or photo composer.
+ const consultationSwitch={'08':'131:41483','11':'152:61034','13':'131:40727','16':'I131:40778;4641:70904','17':'131:40835'};
+ for(const spec of screens){
   const page=document.createElement('section');page.className='screen assistant-page';page.id=`assistant-${spec.name}`;page.hidden=true;page.dataset.nodeId=spec.id;page.setAttribute('aria-label',`AI助手频道 · ${spec.name}`);page.innerHTML=withIcons(templates[spec.name]).replace(/<img\b(?![^>]*\bloading\s*=)/gi,'<img loading="lazy" decoding="async"');const root=page.firstElementChild;root.classList.add('assistant-root');normalize(root);for(const child of root.children){if(child.className.includes('h-[119px]'))child.classList.add('assistant-fixed-header');if(child.className.includes('bottom-0')&&child.className.includes('h-[128px]'))child.classList.add('assistant-fixed-footer');}makeScroll(page,root,spec);
+  if(consultationSwitch[spec.name])node(page,consultationSwitch[spec.name])?.remove();
+  if(spec.name==='08')action(node(page,'131:41491'),'assistant-11','输入问题');
   for(const link of spec.links){for(const reaction of link.reactions){if(reaction.trigger?.type!=='ON_CLICK'||spec.name==='03')continue;const to=(reaction.actions||[reaction.action]).find(a=>a?.destinationId);if(!routes[to?.destinationId])continue;if(spec.name==='22')continue;if(spec.name==='19'){if(link.id==='131:41673')swipeBack(page,spec,link);else if(link.id==='131:41695')longPress(page,spec,link);continue;}hit(page,link.b,spec,routes[to.destinationId],labelMap[spec.name]||'继续',link.id);}}
   const galleryId={'13':'131:40710','14':'131:40953','15':'131:41167'}[spec.name];if(galleryId){const gallery=node(page,galleryId);gallery.style.width='335px';gallery.style.maxHeight=spec.name==='13'?'217px':'676px';gallery.style.overflowY='auto';gallery.style.scrollbarWidth='none';gallery.style.overscrollBehavior='contain';}
   if(spec.name==='11')setupTextInput(page);if(spec.name==='03')setupVoiceHold(page,spec);if(spec.name==='02')setupLoading(page,spec.name);if(spec.name==='04'){node(page,'131:41417').style.zIndex='4';voiceReady=setupVoiceWave(page);}
-  if(['09','10'].includes(spec.name)){node(page,spec.name==='09'?'152:61283':'152:61648').style.zIndex='8';node(page,spec.name==='09'?'152:61284':'152:61652').style.zIndex='9';}
   if(['14','15'].includes(spec.name)){node(page,spec.name==='14'?'131:40945':'131:41164').style.zIndex='10';node(page,spec.name==='14'?'131:40946':'131:41165').style.zIndex='20';}
   if(spec.name==='14'){
    page.querySelectorAll('[data-assistant-route]').forEach(el=>{delete el.dataset.assistantRoute;delete el.dataset.hotspot;el.removeAttribute('role');el.removeAttribute('tabindex');el.removeAttribute('aria-label');});
@@ -127,14 +131,7 @@ export function mountAssistant(onClose){
    for(const icon of page.querySelectorAll('[id="node-1_212"]')){
     const closesPhoto=photoPanel?.contains(icon);
     if(photoPanel&&!closesPhoto)continue;
-    let close=icon;
-    if(['09','10'].includes(spec.name)){
-     // The dimmer covers the header artwork, so keep its close action above the sheet.
-     close=document.createElement('button');
-     close.type='button';
-     close.className='assistant-close';
-     page.append(close);
-    }
+    const close=icon;
     close.dataset.assistantExit=closesPhoto?'assistant-13':'';
     close.dataset.hotspot='';
     close.setAttribute('role','button');
@@ -229,9 +226,8 @@ export function transitionAssistantScreens(from,to,swap){
  if(from==='assistant-02'&&to==='assistant-03'){const bubble=node(document.getElementById(from),'131:40482'),anim=bubble?.animate([{opacity:1},{opacity:0}],{duration:130,fill:'forwards'});if(!anim)return false;anim.finished.then(()=>{anim.cancel();if(location.hash==='#assistant-03')swap();});return true;}
  if(transitionPhotoReply(from,to,swap))return true;
  if(sidebarTransition(from,to,swap))return true;
- const eligible=new Set(['03>04','04>05','05>06','06>07','07>08','08>09','09>10','10>10-1','10-1>11','11>12','13>14']);
+ const eligible=new Set(['03>04','04>05','05>06','06>07','07>08','08>11','11>12','13>14']);
  const pair=from.slice(10)+'>'+to.slice(10);if(!eligible.has(pair))return false;
- if(pair==='09>10'){swap();return true;}
  if(pair==='07>08'){swap();return true;}
  const old=document.getElementById(from),bounds=new Map(bubbles(old).map(el=>[bubbleKey(el),el.getBoundingClientRect()])),ghost=old.cloneNode(true);ghost.id='assistant-transition-ghost';ghost.className='assistant-page assistant-transition-ghost';ghost.hidden=false;ghost.inert=true;ghost.setAttribute('aria-hidden','true');
  const before=old.querySelectorAll('*'),after=ghost.querySelectorAll('*');
@@ -241,7 +237,6 @@ export function transitionAssistantScreens(from,to,swap){
  if(pair==='03>04')moveIn(node(page,'131:41417'),32);
  if(pair==='06>07'){for(const [i,id]of ['131:40397','131:40412','131:40434','131:40424','131:40427'].entries())moveIn(node(page,id),12,{duration:300,delay:i*30});}
  if(pair==='07>08'){for(const [i,id]of ['131:41508','131:41498','131:41501'].entries())moveIn(node(page,id),358,{duration:430,delay:i*45,bounce:true});moveIn(node(page,'131:41472'),312,{duration:450,delay:70,bounce:true});moveIn(node(page,'131:41471'),336,{duration:380,delay:130});}
- if(pair==='08>09'){moveIn(node(page,'152:61284'),377);}
  if(pair==='13>14'){moveIn(node(page,'131:40946'),756);}
  return true;
 }

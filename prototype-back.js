@@ -1,6 +1,6 @@
 const historyKey = 'babycareNavigation';
 const temporaryRoutes = new Set([
-  'connecting', 'assistant-02', 'assistant-04', 'assistant-05', 'assistant-10',
+  'connecting', 'assistant-02', 'assistant-04', 'assistant-05',
   'monitor-capture', 'monitor-record-saved', 'monitor-event-saved', 'monitor-album-saved',
   'monitor-album-downloading', 'monitor-album-downloaded', 'seat-marking', 'seat-marked',
   'scene-template-toast', 'scene-create-toast', 'scene-save-toast', 'scene-run-toast',
