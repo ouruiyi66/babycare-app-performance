@@ -1,0 +1,109 @@
+.detail-page{isolation:isolate}.detail-scroll{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}.detail-scroll::-webkit-scrollbar{display:none}.detail-content{position:relative;width:375px}.detail-page .detail-content>div,.detail-page .detail-content>a{width:375px;height:100%}.detail-page p,.detail-page h1,.detail-page h2,.detail-page h3{margin:0}.detail-page p{font-size:inherit}.detail-page [class*="PingFang_SC"]{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;font-weight:400}.detail-page [class*="PingFang_SC:Medium"]{font-weight:500}.detail-page [class*="PingFang_SC:Semibold"]{font-weight:600}.detail-page [class*="FZLanTingHei-B-GBK"]{font-family:DesignHeading,"PingFang SC",sans-serif;font-weight:700}.detail-page [class*="FZLanTingHei-DB-GBK"]{font-family:DesignMedium,"PingFang SC",sans-serif;font-weight:600}.detail-page [class*="Babycare_type"]{font-family:"Babycare type TEXT","PingFang SC",sans-serif}.detail-page [class*="Babycare_type_TEXT:Medium"]{font-weight:500}.detail-page [class*="Babycare_type_TEXT:Semibold"]{font-weight:600}.detail-page [class*="Babycare_type_TEXT:Bold"]{font-weight:700}.detail-page .col-1{grid-column:1}.detail-page .row-1{grid-row:1}.detail-page [class~="from-[27.527%]"]{--un-gradient-from-position:27.527%}.detail-header{z-index:5}.detail-back-icon{transform:scaleX(-1)}.detail-action{cursor:pointer}.detail-action:focus-visible{outline:2px solid #e10042;outline-offset:2px}.detail-home-indicator{z-index:45;pointer-events:none}.detail-underlay{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none}.detail-modal-dim{position:absolute;inset:0;background:#0009;z-index:30}.detail-modal-panel{position:absolute;inset:0;z-index:40}.personality-close{position:absolute;left:172px;top:556px;width:32px;height:32px;z-index:40}.personality-close img{width:32px;height:32px}
+
+.detail-back-icon{width:24px;height:24px;flex:none}.detail-diary-hit{position:absolute;left:16px;top:725px;width:343px;height:152px;border-radius:24px;background:transparent;z-index:2}
+
+.detail-header::before{content:"";position:absolute;inset:-44px 0 0;background:#f8f7f3;z-index:-1;pointer-events:none}
+
+.detail-end-reply{position:absolute;left:145px;top:749px;width:214px;height:122px;pointer-events:none}.detail-end-responded{position:absolute;left:118px;top:68px;width:80px;height:38px;border:1px solid #eee;border-radius:30px;display:flex;align-items:center;justify-content:center;color:#ccc;font:500 12px/18px "PingFang SC",sans-serif}.detail-end-paws{position:absolute;left:104px;top:12px;width:110px;height:110px}.detail-end-bubble{position:absolute;left:23px;top:18px;width:175px;height:32px;border-radius:16px;background:white;box-shadow:0 2px 12px #0000000a;color:#7b685a;display:flex;align-items:center;justify-content:center;font:500 14px/20px "PingFang SC",sans-serif;white-space:nowrap}.detail-end-bubble::after{content:"";position:absolute;left:122px;top:31.5px;width:18.187px;height:7.5px;background:white;clip-path:polygon(0 0,100% 0,35% 100%)}
+
+.detail-page .detail-content>.detail-end-reply{width:214px;height:122px}
+
+#cat-history .detail-content{overflow:hidden}
+
+.cat-device-detail:not(.is-scrolled) .detail-header::before{background:transparent}
+
+/* Diary panels follow rendered copy while preserving Figma's 24/16px padding. */
+#cat-diary [data-node-id="32:2991"],#cat-pet [data-node-id="32:2505"]{height:auto;display:flow-root;min-height:0}
+#cat-diary [data-node-id="32:2992"],#cat-pet [data-node-id="32:2506"]{height:auto;bottom:0}
+#cat-diary [data-node-id="32:2993"],#cat-pet [data-node-id="32:2507"]{position:relative;left:auto;top:auto;transform:none;translate:none;width:311px;margin:24px auto 16px}
+
+.detail-pet-hit{position:absolute;left:238px;top:817px;width:105px;height:38px;border:0;border-radius:24px;background:transparent;z-index:3}
+
+#cat-calendar[data-selected-day="5"] [data-node-id="I32:2853;3759:36606"]{background:transparent!important}#cat-calendar[data-selected-day="5"] [data-node-id="I32:2853;3759:36563"]{color:#111!important}#cat-calendar[data-selected-day="5"] [data-node-id="32:2854"]{background:#7292c2;border-radius:1000px;color:white!important;width:32px!important;padding:4px}#cat-calendar[data-selected-day="5"] [data-node-id="I32:2854;3759:36529"]{color:white!important}
+
+#cat-calendar [data-node-id="32:2853"]{background:transparent!important}
+
+.cat-bubble-transition{transition:opacity 360ms ease}.cat-bubble-transition.cat-bubble-faded{opacity:0!important;pointer-events:none!important}@media (prefers-reduced-motion:reduce){.cat-bubble-transition{transition:none}}
+
+/* Gently float the action bubbles while keeping their touch areas aligned. */
+.cat-bubble-float{animation:cat-bubble-float 4.8s ease-in-out infinite}
+@keyframes cat-bubble-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@media (prefers-reduced-motion:reduce){.cat-bubble-float{animation:none}}
+
+.cat-head-guide{position:absolute;inset:0;z-index:90;background:rgba(0,0,0,.6);animation:cat-guide-fade 700ms ease-out both}
+@keyframes cat-guide-fade{from{opacity:0}to{opacity:1}}
+.cat-head-guide-content{position:absolute;width:0;height:0}
+.cat-head-guide-spot{position:absolute;left:0;top:0;width:68px;height:90px;border:0;padding:0;background:none;cursor:pointer;filter:drop-shadow(0 4px 12px #d9d2c24d)}
+.cat-head-guide-label{position:absolute;left:-145px;top:35px;width:140px;color:#fff;font:700 20px/1.5 "PingFang SC",sans-serif;text-align:right;white-space:nowrap}
+.cat-head-guide-label span{display:block}
+.cat-head-guide-sparkle{position:absolute;width:20px;height:11px;left:-15px;top:0;transform:rotate(-40.9deg)}
+.cat-head-guide-underline{position:absolute;width:182.756px;height:21.9235px;right:-4px;top:57px}
+.cat-head-guide-hand{position:absolute;left:-25px;top:37px;width:185.499px;height:185.499px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.cat-head-guide-hand img{width:139px;height:139px;transform:rotate(25.67deg)}
+.cat-head-guide-next{position:absolute;left:-124px;top:133px;width:120px;height:50px;display:flex;align-items:center;justify-content:center;gap:4px;border:1px solid #fff;border-radius:26px;background:#ffffff4d;color:white;font:500 14px/1.5 "PingFang SC",sans-serif;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);cursor:pointer}
+.cat-head-guide-next img{width:24px;height:24px}
+.cat-head-guide-skip{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);width:120px;border:0;background:none;color:#fffc;font:400 14px/1.5 "PingFang SC",sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.cat-head-guide{animation:none}}
+.cat-head-guide-spot img{display:block;width:68px;height:90px}
+/* The selected pill remains 32px wide while occupying the same 24px grid slot. */
+#cat-calendar[data-selected-day="5"] [data-node-id="32:2854"]{margin-inline:-4px}
+
+/* Keep the reply between the diary text and the response button, including at its peak. */
+#cat-pet [data-node-id="32:2540"] { top: 8px; }
+#cat-pet [data-node-id="32:2542"] { padding-block: 4px; }
+#cat-pet [data-node-id="32:2544"] { top: 45.5px; scale: 1 .65; transform-origin: top; }
+
+/* The diary reply springs up from the button, following the existing paw prints. */
+#cat-pet.diary-response-arriving [data-node-id="32:2540"] {
+  transform-origin: 31% 79%;
+  animation: cat-diary-bubble-in 360ms 56ms cubic-bezier(.18,.75,.3,1) backwards;
+}
+#cat-pet.diary-response-arriving [data-node-id="32:2534"] > div {
+  animation: cat-diary-paw-in 210ms var(--paw-delay, 0ms) cubic-bezier(.2,.7,.3,1) backwards;
+}
+#cat-pet [data-node-id="32:2536"] { --paw-delay: 28ms; }
+#cat-pet [data-node-id="32:2537"] { --paw-delay: 58ms; }
+#cat-pet [data-node-id="32:2539"] { --paw-delay: 88ms; }
+@keyframes cat-diary-bubble-in {
+  from { opacity: 0; transform: translateY(15px) scale(.72,.62); }
+  58% { opacity: 1; transform: translateY(-.6px) scaleX(1.045); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes cat-diary-paw-in {
+  from { opacity: 0; transform: translateY(5px) scale(.72); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cat-pet.diary-response-arriving [data-node-id="32:2540"] {
+    animation: cat-response-arrive 120ms ease-out backwards;
+  }
+  #cat-pet.diary-response-arriving [data-node-id="32:2534"] > div { animation: none; }
+}
+
+/* The reply grows from the touch point; pawprints settle in just after it. */
+.detail-end-reply.is-arriving .detail-end-bubble {
+  transform-origin: 75% 100%;
+  animation: cat-reply-arrive 480ms cubic-bezier(.16, 1, .3, 1) both;
+}
+.detail-end-reply.is-arriving .detail-end-paws {
+  transform-origin: 65% 70%;
+  animation: cat-paws-arrive 420ms cubic-bezier(.16, 1, .3, 1) 100ms both;
+}
+.detail-end-reply.is-arriving .detail-end-responded {
+  animation: cat-response-arrive 260ms ease-out 120ms both;
+}
+@keyframes cat-reply-arrive {
+  0% { opacity: 0; transform: translateY(8px) scale(.88); }
+  65% { opacity: 1; transform: translateY(-1px) scale(1.02); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes cat-paws-arrive {
+  from { opacity: 0; transform: translateY(5px) scale(.94); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes cat-response-arrive { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .detail-end-reply.is-arriving :is(.detail-end-bubble, .detail-end-paws, .detail-end-responded) {
+    animation: cat-response-arrive 120ms ease-out both;
+  }
+}

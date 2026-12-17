@@ -1,0 +1,45 @@
+html,body{margin:0;height:100%;background:#e8e8e8;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}*{box-sizing:border-box}p{margin:0}#viewport{width:375px;height:812px;position:relative;margin:0 auto;overflow:hidden}#stage{width:375px;height:812px;position:relative;transform-origin:top left}.screen{position:absolute;inset:0;overflow:hidden}.screen[hidden],.modal[hidden]{display:none!important}.screen>div{width:375px;height:812px}.screen [class*="font-\["]{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif}.screen img{max-width:none}button{font:inherit;cursor:pointer}.hotspot{position:absolute;background:transparent;border:0;padding:0;z-index:10}.native-field{position:absolute;top:262px;height:64px;border:0;outline:0;background:transparent;font:16px -apple-system,BlinkMacSystemFont,'PingFang SC',sans-serif;color:#111;z-index:10}.native-field::placeholder{color:#b8b8b8}.phone-field{left:100px;width:230px}.code-field{left:40px;width:210px}.checkmark{position:absolute;left:24px;top:340px;width:16px;height:16px;border:1px solid #999;border-radius:50%;z-index:11;padding:0;background:white}.checkmark[aria-checked=true]{background:#2f2f2f;color:white;border-color:#2f2f2f}.checkmark[aria-checked=true]::after{content:'✓';font-size:12px;line-height:14px;display:block}.shake{animation:shake .45s}@keyframes shake{25%{translate:-2px 0}50%{translate:2px 0}75%{translate:-1px 0}}.modal{position:absolute;inset:0;z-index:100;background:#0006;display:grid;place-items:center}.alert{width:270px;border-radius:14px;overflow:hidden;background:#f8f8f8f5;text-align:center;padding-top:20px;font:14px -apple-system,sans-serif}.alert p{padding:6px 20px 18px;line-height:1.45}.alert button{width:100%;padding:12px;border:0;border-top:1px solid #ccc;background:transparent;color:#007aff;font-size:17px}.glass-fallback{width:46px;height:46px;border-radius:50%;background:#e1d9d1;border:1px solid #ffffff9c}.intro-animation{position:absolute;width:375px;height:812px;inset:0;pointer-events:none}.tab-hotspot{position:absolute;top:716px;height:60px;width:75px;z-index:15;border:0;background:transparent}.desktop-hotspot{left:201px;top:260px;width:62px;height:74px}.intro-hotspot{left:72px;top:686px;width:231px;height:48px}.send-hotspot{left:24px;top:391px;width:327px;height:48px}.enter-hotspot{left:24px;top:358px;width:327px;height:48px}
+[class*="FZLanTingHei-B-GBK"],[class*="FZLanTingHei-DB-GBK"]{font-weight:700!important}[class*="PingFang_SC:Medium"]{font-weight:500!important}[class*="PingFang_SC:Semibold"]{font-weight:600!important}
+.col-1{grid-column:1}.row-1{grid-row:1}[data-node-id="57:10892"]{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Figma's glass effect has no direct browser equivalent; reproduce its light translucent surface and outline. */
+.screen [data-name="stroke"]{background:rgba(249,249,249,.84);border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 16px 30px rgba(0,0,0,.05)}
+#intro:not([hidden]){animation:intro-fade-in 1s ease-out both}@keyframes intro-fade-in{from{opacity:0}to{opacity:1}}
+
+.sliding-tab-pill{position:absolute;z-index:1;border-radius:40px;background:#2f2f2f;pointer-events:none}
+/* The original Figma glass layer belongs on the 40px add button, not in the card's layout flow. */
+#home [data-node-id="I57:14262;1272:59710"] .glass-fallback{display:none}
+#home [data-node-id="I57:14262;1272:59711"] [data-name="background"]{background:linear-gradient(145deg,#e4ddd9 0%,#f2ede9 100%);border:1px solid rgba(255,255,255,.9);box-shadow:0 0 0 .5px rgba(155,145,138,.26),0 3px 8px rgba(0,0,0,.10),inset 0 1px 2px rgba(255,255,255,.8)}
+/* Fade the transparent lower edge of the supplied animation into the page background. */
+#intro-animation,#intro-poster{-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 76%);mask-image:linear-gradient(to bottom,#000 70%,transparent 76%)}
+/* Remove misplaced fallback layers; the source cards already contain their Figma shadows. */
+#home .glass-fallback{display:none}
+#home [data-node-id="I57:14261;1272:59711"] [data-name="background"],
+#home [data-node-id="I57:14262;1272:59711"] [data-name="background"]{box-shadow:0 7px 13px rgba(0,0,0,.02),0 0 0 .435px #e8e8e8}
+#home [data-node-id="I57:14263;1272:59711"] [data-name="background"]{box-shadow:0 8px 15px rgba(0,0,0,.02),0 0 0 .5px #e8e8e8}
+
+#shared-nav{position:absolute;left:0;bottom:0;width:375px;height:120px;overflow:hidden;z-index:20}
+#shared-nav[hidden]{display:none}
+.persistent-tab-pill{position:absolute;left:36px;top:29px;width:75px;height:48px;border-radius:40px;background:#2f2f2f;z-index:1;pointer-events:none;will-change:transform}
+#shared-nav [data-name="items"]>div{position:relative}
+#shared-nav [data-name="items"]>div>div{position:relative}
+.tab-icon-normal,.tab-icon-selected{transition:opacity 120ms ease;pointer-events:none}
+.tab-icon-selected{position:absolute!important;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0}
+.tab-active .tab-icon-normal{opacity:0}
+.tab-active .tab-icon-selected{opacity:1;transition-delay:100ms}
+.shared-tab-hit{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:3;cursor:pointer}
+/* The shared navigation is already anchored at the left edge of the phone canvas. */
+#shared-nav{transform:none}
+
+.onboarding-transition-ghost{z-index:15;pointer-events:none}
+#intro:not([hidden]){animation:none}
+
+/* The verification message appears after the page transition. */
+#modal:not([hidden]){animation:verification-mask-in 200ms ease-out both}
+#modal:not([hidden]) .alert{animation:verification-alert-in 240ms cubic-bezier(.22,.61,.36,1) both}
+body:has(#modal:not([hidden])) .preview-shortcuts{visibility:hidden}
+@keyframes verification-mask-in{from{opacity:0}to{opacity:1}}
+@keyframes verification-alert-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#modal:not([hidden]),#modal:not([hidden]) .alert{animation:none}}
+
+/* Keep the original layout space while hiding simulated system chrome. */
+[data-name*="Status Bar"],[data-name*="Home Indicator"],.status-bar,.home-indicator{visibility:hidden!important;pointer-events:none!important}

@@ -1,0 +1,29 @@
+<svg width="63" height="42" viewBox="0 0 63 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-10" y="-10" width="82" height="62"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(5px);clip-path:url(#bgblur_0_380_4089_clip_path);height:100%;width:100%"></div></foreignObject><g data-figma-bg-blur-radius="10">
+<path d="M0 21C0 9.40202 9.40202 0 21 0H41C52.598 0 62 9.40202 62 21V21C62 32.598 52.598 42 41 42H21C9.40202 42 0 32.598 0 21V21Z" fill="white" fill-opacity="0.15"/>
+<mask id="stroke0_380_4089" fill="white">
+<path d="M0 21C0 9.40202 9.40202 0 21 0H41C52.598 0 62 9.40202 62 21V21C62 32.598 52.598 42 41 42H21C9.40202 42 0 32.598 0 21V21Z"/>
+</mask>
+<path d="M21 42H41C52.598 42 62 32.598 62 21V21C62 9.40202 52.598 0 41 0H21C9.40202 0 0 9.40202 0 21V21C0 32.598 9.40202 42 21 42Z" stroke-width="2" stroke="url(#paint0_linear_380_4089)" stroke-opacity="0.6" mask="url(#stroke0_380_4089)"/>
+</g>
+<g clip-path="url(#clip1_380_4089)">
+<mask id="stroke1_380_4089" maskUnits="userSpaceOnUse" x="22.333" y="11.7692" width="13" height="18" fill="black">
+<rect fill="white" x="22.333" y="11.7692" width="13" height="18"/>
+<path d="M24.333 23.5047V18.1876C24.333 17.7559 24.6829 17.406 25.1146 17.406C27.0039 17.406 28.8493 16.8354 30.4088 15.7689L31.7685 14.8391C32.4322 14.3852 33.333 14.8605 33.333 15.6645V26.0278C33.333 26.8318 32.4322 27.3071 31.7685 26.8532L30.4088 25.9234C28.8493 24.8569 27.0039 24.2863 25.1146 24.2863C24.6829 24.2863 24.333 23.9364 24.333 23.5047Z"/>
+</mask>
+<path d="M24.333 18.1876V23.5047C24.333 23.9364 24.6829 24.2863 25.1146 24.2863C27.0039 24.2863 28.8493 24.8569 30.4088 25.9234L31.7685 26.8532C32.4322 27.3071 33.333 26.8318 33.333 26.0278V15.6645C33.333 14.8605 32.4322 14.3852 31.7685 14.8391L30.4088 15.7689C28.8493 16.8354 27.0039 17.406 25.1146 17.406C24.6829 17.406 24.333 17.7559 24.333 18.1876Z" stroke-width="4" stroke-linejoin="round" stroke="white" mask="url(#stroke1_380_4089)"/>
+<path d="M38.833 16.4231C40.6443 19.0936 40.6443 22.5987 38.833 25.2692" stroke-width="2" stroke="white" stroke-opacity="0.6"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_380_4089_clip_path" transform="translate(10 10)"><path d="M0 21C0 9.40202 9.40202 0 21 0H41C52.598 0 62 9.40202 62 21C62 32.598 52.598 42 41 42H21C9.40202 42 0 32.598 0 21Z"/>
+</clipPath><linearGradient id="paint0_linear_380_4089" x1="6.2" y1="3.5" x2="60.7539" y2="43.6914" gradientUnits="userSpaceOnUse">
+<stop offset="0.0586758" stop-color="white"/>
+<stop offset="0.350872" stop-color="white" stop-opacity="0"/>
+<stop offset="0.640994" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<clipPath id="clip1_380_4089">
+<rect width="20" height="17.6923" fill="white" transform="translate(21.333 12)"/>
+</clipPath>
+</defs>
+</svg>

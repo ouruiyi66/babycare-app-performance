@@ -1,0 +1,18 @@
+{
+  "name": "babycare-interactive-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Babycare standalone HTML/CSS/JS prototype handoff",
+  "scripts": {
+    "mobile": "node tools/build-mobile.cjs",
+    "build:cat": "node build-details.cjs",
+    "build:assistant": "node build-assistant.cjs",
+    "build:profile": "node build-profile.cjs",
+    "build": "npm run build:cat && npm run build:assistant && npm run build:profile"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "@unocss/core": "66.13.0",
+    "@unocss/preset-wind3": "66.13.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "passed": 8,
+  "response07": 63,
+  "sortAnimations": [
+    650
+  ],
+  "overlays": {
+    "ghost": false,
+    "animations": 0
+  },
+  "centered": true,
+  "errors": []
+}

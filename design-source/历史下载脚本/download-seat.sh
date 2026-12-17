@@ -1,0 +1,15 @@
+#!/bin/sh
+set -e
+curl -f -L --retry 2 -o 'assets/seat-837060903.png' 'https://www.figma.com/api/mcp/asset/e0b6f95f-aee2-4b9a-a3a0-3a55a53a5117.png'
+curl -f -L --retry 2 -o 'assets/seat-1773044060.png' 'https://www.figma.com/api/mcp/asset/04840bc5-eaba-49f0-a781-860371c43113.png'
+curl -f -L --retry 2 -o 'assets/seat-1215750995.png' 'https://www.figma.com/api/mcp/asset/04eeb2c3-89c8-4a2b-a97a-421bbdc45850.png'
+curl -f -L --retry 2 -o 'assets/seat-1032537727.png' 'https://www.figma.com/api/mcp/asset/407cd6e3-6420-4d8c-9ef7-3aba58c5e936.png'
+curl -f -L --retry 2 -o 'assets/seat--1162526026.png' 'https://www.figma.com/api/mcp/asset/d8e08ca3-f2d3-44e2-a318-c268bb1a568a.png'
+curl -f -L --retry 2 -o 'assets/seat--423094564.png' 'https://www.figma.com/api/mcp/asset/8213bc6e-458d-4543-9b16-5cd000f9db36.png'
+curl -f -L --retry 2 -o 'assets/seat-84586848.png' 'https://www.figma.com/api/mcp/asset/1ee3a543-4bb4-40a0-b52a-b87de9ec9639.png'
+curl -f -L --retry 2 -o 'assets/seat-917978676.png' 'https://www.figma.com/api/mcp/asset/778323c0-bfaf-49c4-b176-afb3d08314c6.png'
+curl -f -L --retry 2 -o 'assets/seat--589682046.png' 'https://www.figma.com/api/mcp/asset/98fb1c6c-6418-460c-87e5-f3d8ced0604f.png'
+curl -f -L --retry 2 -o 'assets/seat-1260735845.png' 'https://www.figma.com/api/mcp/asset/ae7670d8-e1fe-4c1a-9592-50dfcd793a10.png'
+curl -f -L --retry 2 -o 'assets/seat--753511957.png' 'https://www.figma.com/api/mcp/asset/b19fcb2b-c8a1-4a2e-b23d-3d00c481cb68.png'
+curl -f -L --retry 2 -o 'assets/seat-1569356447.png' 'https://www.figma.com/api/mcp/asset/578d0cf2-3e2c-434e-8ec3-4065fb6aca19.png'
+curl -f -L --retry 2 -o 'assets/seat--1214970054.png' 'https://www.figma.com/api/mcp/asset/eaab5308-e994-4e4c-b232-4aeaa231ba6f.png'

@@ -1,0 +1,31 @@
+.assistant-page{isolation:isolate;background:#f7f7f7;overflow:hidden}.assistant-root{position:relative!important;width:375px!important;height:812px!important}.assistant-page p,.assistant-page h1,.assistant-page h2{margin:0}.assistant-page [class*="PingFang_SC"]{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,sans-serif;font-weight:400}.assistant-page [class*="PingFang_SC:Medium"]{font-weight:500}.assistant-page [class*="PingFang_SC:Semibold"]{font-weight:600}.assistant-page [class*="FZLanTingHei-B-GBK"]{font-family:DesignHeading,"PingFang SC",sans-serif;font-weight:700}.assistant-page [class*="FZLanTingHei-DB-GBK"]{font-family:DesignMedium,"PingFang SC",sans-serif;font-weight:600}.assistant-page .col-1{grid-column:1}.assistant-page .row-1{grid-row:1}.assistant-page [class~="via-[34.565%]"]{--un-gradient-via-position:34.565%}.assistant-scroll{position:absolute;top:119px;left:0;width:375px;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;overscroll-behavior:contain}.assistant-scroll::-webkit-scrollbar{display:none}.assistant-plane{position:relative;width:375px}.assistant-origin{position:absolute;left:0;width:375px;height:812px}.assistant-hit{position:absolute;z-index:30;cursor:pointer;box-sizing:border-box}.assistant-action:focus-visible{outline:2px solid #e10042;outline-offset:2px}.assistant-close{position:absolute;right:8px;top:64px;width:40px;height:48px;border:0;background:transparent;z-index:31;cursor:pointer}.assistant-lottie{overflow:hidden;pointer-events:none}.assistant-lottie>svg{display:block;width:100%;height:100%}.assistant-swipe{touch-action:pan-y;cursor:default}.assistant-longpress{touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.assistant-page img{user-select:none;-webkit-user-select:none}.assistant-page [data-name="AI频道顶部"]{z-index:5}#ai .suggestions>[data-assistant-route]{cursor:pointer}
+
+.assistant-scroll{z-index:1}.assistant-fixed-header{z-index:5}.assistant-fixed-footer{z-index:3}.assistant-page ul,.assistant-page ol{margin:0;padding-left:0}.assistant-page li{margin:0}
+
+.assistant-native-input{display:block;position:relative;width:100%;height:24px;margin:0;padding:0;border:0;outline:0;background:transparent;color:#111;font:400 16px/24px "PingFang SC",sans-serif}.assistant-native-input::placeholder{color:#999}.assistant-hit[aria-disabled="true"]{cursor:default}
+
+.assistant-page [data-name="描边"]{border-color:transparent;background:linear-gradient(white,white) padding-box,linear-gradient(120deg,#f5b4dd,#ffdfac,#a6ccfe,#c1b2ff) border-box}
+
+.assistant-voice-hold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.assistant-voice-hold.is-holding{background:#00000005}.assistant-wave-svg{position:absolute;left:12px;top:18px;overflow:visible;display:block}.assistant-photo-confirm{position:absolute;left:321px;top:66px;width:44px;height:44px;z-index:40;border:0;padding:0;background:transparent;cursor:pointer}.assistant-transition-ghost{position:absolute!important;inset:0;z-index:19;pointer-events:none!important;overflow:hidden}.assistant-page[data-typing="true"]{pointer-events:none}
+.assistant-page[data-typing="true"] .assistant-fixed-header { pointer-events: auto; }
+
+.assistant-sidebar-base{isolation:isolate;z-index:0}.assistant-sidebar-dim{z-index:6!important}.assistant-sidebar-panel{position:absolute;top:0;bottom:0;left:85px;width:290px;z-index:10;touch-action:pan-y}
+.assistant-sidebar-base { left:0!important; top:0!important; transform:none!important; translate:none!important; width:375px!important; height:812px!important; }
+.assistant-sidebar-snapshot { position:absolute!important; inset:0!important; width:375px!important; height:812px!important; pointer-events:none!important; }
+.assistant-sidebar-dim { position:absolute!important; inset:0!important; width:375px!important; height:812px!important; transform:none!important; translate:none!important; }
+
+.assistant-anchored-background{position:absolute!important;top:0!important;left:0!important;translate:none!important;transform:none!important;width:375px!important;height:812px!important;pointer-events:none}.assistant-typed-question{display:block;color:#111;font:400 16px/24px "PingFang SC",sans-serif;white-space:nowrap}
+.assistant-page [data-name="AI背景"] { overflow: hidden; }
+.assistant-page [data-name="AI背景"] img[src$="updated-ai-background.jpg"] { position: absolute; left: -4px; top: 0; width: 383px !important; height: 812px !important; max-width: none; }
+
+.assistant-action{touch-action:manipulation}.assistant-sidebar-panel,.assistant-sidebar-base{will-change:transform}.assistant-scroll{-webkit-overflow-scrolling:touch;touch-action:pan-y}.assistant-sidebar-panel{user-select:none;-webkit-user-select:none}.assistant-anchored-background img{pointer-events:none}.assistant-page [data-name="IP+云"]{pointer-events:none}
+#assistant-19 [data-node-id="131:41674"], #assistant-22 [data-node-id="169:62906"] { background: linear-gradient(to bottom, #f3f8fc, #f7f7f7); }
+
+:is(#assistant-18,[data-assistant-exit-frame="assistant-18"]) [data-node-id="131:40627"]{height:0!important;border-top:.5px solid rgba(0,0,0,.07);width:311px}:is(#assistant-18,[data-assistant-exit-frame="assistant-18"]) [data-node-id="131:40627"]>*{display:none}#assistant-22{touch-action:manipulation}#assistant-22 .assistant-sidebar-panel{touch-action:manipulation!important}
+
+:is(#assistant-10-1,[data-assistant-exit-frame="assistant-10-1"]) [data-node-id="152:61852"]{order:-1;margin-right:2px}
+
+/* Opaque panel keeps the underlying conversation from showing through. */
+.assistant-sidebar-panel{background:linear-gradient(to bottom,#e4eefc 0%,#f3f8fc 28%,#f7f7f7 100%)}
+.assistant-toolbar-button { position:relative; background:transparent; }
+.assistant-toolbar-button > .assistant-toolbar-art { display:block; width:100%; height:100%; pointer-events:none; }

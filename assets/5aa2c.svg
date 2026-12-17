@@ -1,0 +1,41 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="355.2" height="254.2" viewBox="0 0 355.2 254.2" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<foreignObject x="0" y="-5.8945e-07" width="355.2" height="254.2"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(2px);clip-path:url(#bgblur_0_0_470_clip_path);height:100%;width:100%"></div></foreignObject><g id="Rectangle 346242060" filter="url(#filter0_d_0_470)" data-figma-bg-blur-radius="4">
+<use xlink:href="#stroke0_0_470" fill="url(#paint0_linear_0_470)" shape-rendering="crispEdges"/>
+<use xlink:href="#stroke0_0_470" fill="url(#paint1_linear_0_470)" fill-opacity="0.2" shape-rendering="crispEdges"/>
+<use xlink:href="#stroke0_0_470" fill="url(#paint2_radial_0_470)" fill-opacity="0.2" shape-rendering="crispEdges"/>
+<mask id="stroke1_0_470" fill="white">
+<use xlink:href="#stroke0_0_470"/>
+</mask>
+<path d="M333.1 49.1V195.1C333.1 217.191 315.191 235.1 293.1 235.1H62.1C40.0086 235.1 22.1 217.191 22.1 195.1V49.1C22.1 35.8452 32.8452 25.1 46.1 25.1L309.1 25.1C322.355 25.1 333.1 35.8452 333.1 49.1Z" stroke-width="2" stroke="url(#paint3_linear_0_470)" shape-rendering="crispEdges" mask="url(#stroke1_0_470)"/>
+</g>
+<defs>
+<filter id="filter0_d_0_470" x="0" y="-5.8945e-07" width="355.2" height="254.2" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="-3"/>
+<feGaussianBlur stdDeviation="11.05"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.03 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_470"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_470" result="shape"/>
+</filter>
+<clipPath id="bgblur_0_0_470_clip_path" transform="translate(0 5.8945e-07)"><path d="M333.1 195.1V49.1C333.1 35.8452 322.355 25.1 309.1 25.1L46.1 25.1C32.8452 25.1 22.1 35.8452 22.1 49.1V195.1C22.1 217.191 40.0086 235.1 62.1 235.1H293.1C315.191 235.1 333.1 217.191 333.1 195.1Z"/>
+</clipPath><linearGradient id="paint0_linear_0_470" x1="30.1" y1="25.1" x2="146.697" y2="251.047" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="0.136831" stop-color="white"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_470" x1="22.1" y1="207.671" x2="118.683" y2="81.392" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D5EEF5"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<radialGradient id="paint2_radial_0_470" cx="0" cy="0" r="1" gradientTransform="matrix(-45 108.857 -161.212 -48.9621 310.1 38.8143)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFDFC8"/>
+<stop offset="1" stop-color="white"/>
+</radialGradient>
+<linearGradient id="paint3_linear_0_470" x1="39.6" y1="25.1" x2="305.674" y2="221.294" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="0.119065" stop-color="white"/>
+</linearGradient>
+<path id="stroke0_0_470" d="M333.1 195.1V49.1C333.1 35.8452 322.355 25.1 309.1 25.1L46.1 25.1C32.8452 25.1 22.1 35.8452 22.1 49.1V195.1C22.1 217.191 40.0086 235.1 62.1 235.1H293.1C315.191 235.1 333.1 217.191 333.1 195.1Z"/>
+</defs>
+</svg>

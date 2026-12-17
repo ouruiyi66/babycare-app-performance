@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>看护器视觉检查</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="monitor-generated.css"><link rel="stylesheet" href="monitor-pages.css">
+<style>body{margin:0;padding:0;display:block;background:#fff}#phone{margin:0;box-shadow:none}.screen{display:block}</style></head>
+<body><main id="phone"><section class="screen monitor-page"><div class="monitor-scroll" id="fixture"></div></section></main>
+<script type="module">import templates from './monitor-templates.js'; const id=new URLSearchParams(location.search).get('node')||'1:6622';document.querySelector('#fixture').innerHTML=templates[id]||'';document.querySelectorAll('[id="node-1_4302"]').forEach(icon=>{const corner=document.createElement('img');corner.className='monitor-fullscreen-corner';corner.alt='';corner.src='assets/monitor/fullscreen-corner-2.svg';icon.append(corner)});</script></body></html>

@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="icon_32px/&#230;&#147;&#141;&#228;&#189;&#156;">
+<g id="icon_20px">
+<g id="Rectangle 34627280">
+<use xlink:href="#stroke0_0_879" fill="#111111"/>
+<mask id="stroke1_0_879" maskUnits="userSpaceOnUse" x="9.26954" y="4.88761" width="13" height="18" fill="black">
+<rect fill="white" x="9.26954" y="4.88761" width="13" height="18"/>
+<use xlink:href="#stroke0_0_879"/>
+</mask>
+<path d="M16 19.9876C13.9397 19.9876 12.2695 18.3174 12.2695 16.2572V11.618C12.2695 9.55778 13.9397 7.88761 16 7.88761C18.0602 7.88761 19.7304 9.55779 19.7304 11.618V16.2572C19.7304 18.3174 18.0602 19.9876 16 19.9876Z" stroke-width="4.97391" stroke-linejoin="round" stroke="#111111" mask="url(#stroke1_0_879)"/>
+</g>
+<path id="Vector 86" d="M25.3258 16.6875C25.3258 21.5476 21.3859 25.4875 16.5258 25.4875H15.4736C10.6135 25.4875 6.67362 21.5476 6.67362 16.6875" stroke-width="2.5" stroke-linejoin="round" stroke="#111111"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_879" d="M12.2695 11.618C12.2695 9.55778 13.9397 7.88761 16 7.88761C18.0602 7.88761 19.7304 9.55779 19.7304 11.618V16.2572C19.7304 18.3174 18.0602 19.9876 16 19.9876C13.9397 19.9876 12.2695 18.3174 12.2695 16.2572V11.618Z"/>
+</defs>
+</svg>

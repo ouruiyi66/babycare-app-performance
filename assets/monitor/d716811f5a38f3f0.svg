@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="17.6923" viewBox="0 0 20 17.6923" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon_20px" clip-path="url(#clip0_0_87)">
+<mask id="stroke0_0_87" maskUnits="userSpaceOnUse" x="1" y="-0.230769" width="13" height="18" fill="black">
+<rect fill="white" x="1" y="-0.230769" width="13" height="18"/>
+<path d="M3 11.5047V6.18757C3 5.75591 3.34993 5.40598 3.78159 5.40598C5.67094 5.40598 7.51625 4.83537 9.07582 3.76889L10.4355 2.83907C11.0992 2.38521 12 2.86048 12 3.66452V14.0278C12 14.8318 11.0992 15.3071 10.4355 14.8532L9.07582 13.9234C7.51625 12.8569 5.67094 12.2863 3.78159 12.2863C3.34993 12.2863 3 11.9364 3 11.5047Z"/>
+</mask>
+<path id="Vector 85" d="M3 6.18757V11.5047C3 11.9364 3.34993 12.2863 3.78159 12.2863C5.67094 12.2863 7.51625 12.8569 9.07582 13.9234L10.4355 14.8532C11.0992 15.3071 12 14.8318 12 14.0278V3.66452C12 2.86048 11.0992 2.38521 10.4355 2.83907L9.07582 3.76889C7.51625 4.83537 5.67094 5.40598 3.78159 5.40598C3.34993 5.40598 3 5.75591 3 6.18757Z" stroke-width="4" stroke-linejoin="round" stroke="white" mask="url(#stroke0_0_87)"/>
+<path id="Line 1" d="M17.5 4.42308C19.3113 7.09363 19.3113 10.5987 17.5 13.2692" stroke-width="2" stroke="white" stroke-opacity="0.6"/>
+</g>
+<defs>
+<clipPath id="clip0_0_87">
+<rect width="20" height="17.6923" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><link rel="icon" href="data:,">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Babycare · 交互预览</title>
+  <script>if(!location.hash)location.replace("./onboarding/");</script>
+  <style>/* css */</style></head>
+<body>
+  <aside class="preview-controls" aria-label="预览页面选择">
+    <strong>Babycare</strong><span>375 × 812 · 交互预览</span>
+    <nav><a href="./onboarding/">登录注册 · 起点</a><a href="#home">首页 · 空状态</a><a href="#ai">AI 频道</a><a href="#prepare">绑定前准备</a></nav>
+    <p>左右滑动设备卡片<br>仅玩具猫可点击<br>上下滚动查看完整内容</p>
+  </aside>
+  <main id="phone" aria-label="375×812 手机预览">
+    <section id="home" class="screen" aria-label="首页空状态" data-node-id="1:3894">
+      <div class="scroll-content" tabindex="0" aria-label="首页可滚动内容">
+        <div class="home-content">
+          <img loading="lazy" decoding="async" class="home-bg" src="assets/22c16.svg" alt=""><img loading="lazy" decoding="async" class="home-glow" src="assets/8c291.svg" alt="">
+          <header class="home-header"><img loading="lazy" decoding="async" class="brand" src="assets/3c783.png" alt="Babycare"><div class="header-actions"><span class="pill" aria-label="通知（展示）"><img loading="lazy" decoding="async" src="assets/28899.svg" alt=""></span><span class="pill" aria-label="添加（展示）"><img loading="lazy" decoding="async" src="assets/f029f.svg" alt=""></span></div></header>
+          <div class="welcome"><h1>欢迎来到<span>Babycare</span><br>连接你的智能设备</h1><p>让看护、陪伴与出行，更轻松</p></div>
+          <div id="carousel" class="carousel" role="region" aria-roledescription="轮播" aria-label="智能设备，左右滑动切换" tabindex="0">
+            <article class="device-card" data-position="-1" data-device="seat"><h2>儿童安全汽座</h2></article>
+            <button class="device-card active" data-position="0" data-device="cat" aria-label="添加 AI 智能玩具猫"><h2>AI智能玩具猫</h2></button>
+            <article class="device-card" data-position="1" data-device="monitor"><h2>智能看护器</h2></article>
+          </div>
+          <p id="carousel-status" class="sr-only" aria-live="polite">AI智能玩具猫，2 / 3</p>
+          <section class="explore" aria-labelledby="explore-heading"><img loading="lazy" decoding="async" class="explore-pattern" src="assets/8e28b.svg" alt=""><h2 id="explore-heading">探索更多智能体验</h2><div class="products">
+            <div class="small-product"><div class="product-art"><img loading="lazy" decoding="async" class="product-ground" src="assets/4d0d7.svg" alt=""><div class="mini-monitor"><img loading="lazy" decoding="async" src="assets/5250f.png" alt="智能看护器"></div></div><p>智能看护器</p></div>
+            <div class="small-product large"><div class="product-art"><img loading="lazy" decoding="async" class="product-ground" src="assets/5288f.svg" alt=""><div class="mini-seat"><img loading="lazy" decoding="async" src="assets/34e02.png" alt="儿童安全汽座"></div><span class="new">NEW</span></div><p>儿童安全汽座</p></div>
+            <div class="small-product"><div class="product-art"><img loading="lazy" decoding="async" class="product-ground" src="assets/4d0d7.svg" alt=""><div class="mini-cat"><img loading="lazy" decoding="async" src="assets/3fb59.webp" alt="AI智能玩具猫"></div></div><p>AI智能玩具猫</p></div>
+          </div><div class="pager" aria-hidden="true"></div></section>
+        </div>
+      </div>
+      <footer class="bottom"><nav aria-label="主导航"><a href="#home" class="selected" aria-label="首页" aria-current="page"><img loading="lazy" decoding="async" src="assets/5826d.svg" alt=""></a><span aria-label="智能场景（本次未实现）"><img loading="lazy" decoding="async" src="assets/64626.svg" alt=""></span><a href="#ai" aria-label="AI 频道"><img loading="lazy" decoding="async" src="assets/7c0b0.svg" alt=""></a><span aria-label="个人中心（本次未实现）"><img loading="lazy" decoding="async" src="assets/bf386.svg" alt=""></span></nav><div class="home-indicator"></div></footer>
+    </section>
+    <section id="ai" class="screen" aria-label="AI频道首次进入" data-node-id="1:5931" hidden>
+      <img loading="lazy" decoding="async" class="ai-bg" src="assets/updated-ai-background.jpg" width="375" height="812" alt=""><div class="animation-stage"><img loading="lazy" decoding="async" class="guide-still" src="onboarding/assets/intro-animation-poster.png" alt=""><img decoding="async" hidden id="guide-animation" width="750" height="1624" role="img" aria-label="白贝壳在云朵上轻轻晃动，循环动画"></div>
+      <div class="ai-top"><span class="pill"><img loading="lazy" decoding="async" src="assets/dacbb.svg" alt="历史对话（展示）"></span><span class="pill"><img loading="lazy" decoding="async" src="assets/619b7.svg" alt="新建对话（展示）"></span><button class="close" aria-label="关闭 AI 频道"><img loading="lazy" decoding="async" src="assets/fc5ef.svg" alt=""></button></div>
+      <div class="ai-welcome"><h1>Hi~<br>我是白贝壳</h1><p>陪你守护宝宝每一天～</p></div>
+      <div class="suggestions" aria-label="功能入口展示"><div><img loading="lazy" decoding="async" src="assets/b805e.svg" alt="">猫猫有哪些功能</div><div><img loading="lazy" decoding="async" src="assets/b805e.svg" alt="">看看能帮助做什么</div><section><div><img loading="lazy" decoding="async" src="assets/b805e.svg" alt="">创建宝宝档案</div><div><img loading="lazy" decoding="async" src="assets/b805e.svg" alt="">产品虚拟体验</div></section></div>
+      <footer class="ai-footer"><img loading="lazy" decoding="async" class="footer-light" src="assets/ccf9a.svg" alt=""><img loading="lazy" decoding="async" class="footer-light second" src="assets/e9465.svg" alt=""><div class="chat-preview"><div class="chat-input"><span class="input-plus"><img loading="lazy" decoding="async" src="assets/ade97.svg" alt=""></span><span>想聊什么都可以和我说～</span></div><div class="mic"><img loading="lazy" decoding="async" src="assets/57222.svg" alt="语音（展示）"></div></div><div class="home-indicator"></div></footer>
+    </section>
+    <section id="prepare" class="screen" aria-label="查看绑定前准备工作" data-node-id="1:3564" hidden>
+      <button class="back" aria-label="返回首页"><img loading="lazy" decoding="async" src="assets/dfd2c.svg" alt=""></button><div class="prepare-title"><h1><b>AI</b>智能玩具猫</h1><p>同时长按背部两侧按钮5秒，听到语音提示即可</p></div>
+      <div class="prepare-art"><div class="cat-back"><img loading="lazy" decoding="async" src="assets/0cd6e.lossless.webp" alt="同时按住玩具猫背部两侧按钮"></div><div class="cat-side top"><img loading="lazy" decoding="async" src="assets/0cd6e.lossless.webp" alt="右侧按钮位置"></div><div class="cat-side lower"><img loading="lazy" decoding="async" src="assets/0cd6e.lossless.webp" alt="左侧按钮位置"></div><img loading="lazy" decoding="async" class="dot d1" src="assets/3cc85.svg" alt=""><img loading="lazy" decoding="async" class="dot d2" src="assets/3cc85.svg" alt=""><img loading="lazy" decoding="async" class="dot d3" src="assets/4e0ff.svg" alt=""><img loading="lazy" decoding="async" class="dot d4" src="assets/cc9ed.svg" alt=""></div>
+      <footer class="prepare-footer"><button class="search" aria-describedby="scope-note">开始搜索</button><div class="home-indicator"></div></footer><p id="scope-note" class="sr-only">设备绑定原型演示，扫码和联网为模拟流程。</p>
+    </section>
+    <div class="status-bar" aria-label="9:41"><span>9:41</span><img loading="lazy" decoding="async" class="cellular" src="assets/ed7f6.svg" alt=""><img loading="lazy" decoding="async" class="wifi" src="assets/e5cf7.svg" alt=""><img loading="lazy" decoding="async" class="battery" src="assets/5f32e.svg" alt=""><img loading="lazy" decoding="async" class="capacity" src="assets/7ca4e.svg" alt=""><img loading="lazy" decoding="async" class="cap" src="assets/7de07.svg" alt=""></div>
+  </main>
+  <script type="module">/* boot */</script>
+</body></html>

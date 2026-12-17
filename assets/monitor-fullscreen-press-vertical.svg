@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#228;&#184;&#139;">
+<path id="Intersect" d="M109.255 109.255C97.6732 120.837 81.6731 128 64 128C46.3269 128 30.3268 120.837 18.7451 109.255L49.8574 78.1426C53.4767 81.7619 58.4772 84 64 84C69.5228 84 74.5233 81.7619 78.1426 78.1426L109.255 109.255Z" fill="url(#paint0_linear_0_83)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_83" x1="64" y1="78.1426" x2="64" y2="128" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white" stop-opacity="0.4"/>
+</linearGradient>
+</defs>
+</svg>

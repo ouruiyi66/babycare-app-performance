@@ -1,0 +1,1118 @@
+{
+  "fileKey": "c2NumavrKwYSx4DTF5lDoo",
+  "frameCount": 21,
+  "sourceFixtures": [
+    {
+      "id": "52:23858",
+      "name": "汽座详情页",
+      "actions": [
+        {
+          "id": "52:23884",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:24091",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:24091",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "52:23885",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23979",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23979",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "52:23895",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23368",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23368",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "52:23901",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23485",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23485",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "52:23908",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23666",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23666",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "52:23926",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23762",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23762",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "52:23934",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23551",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23551",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "52:23943",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23567",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23567",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "52:23950",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23583",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23583",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "I52:23968;3645:78278",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "1:5742",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "1:5742",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:23368",
+      "name": "通风",
+      "actions": [
+        {
+          "id": "52:23388",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23394",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23394",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:23394",
+      "name": "通风",
+      "actions": [
+        {
+          "id": "52:25752",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23858",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23858",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "I52:23406;3645:78278",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23858",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23858",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:23485",
+      "name": "加热",
+      "actions": [
+        {
+          "id": "52:23506",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23512",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23512",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:23512",
+      "name": "加热",
+      "actions": [
+        {
+          "id": "52:25764",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23858",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23858",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "I52:23524;3645:78278",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23858",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23858",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:23666",
+      "name": "旋转",
+      "actions": [
+        {
+          "id": "52:23671",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23714",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23714",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "52:23698",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23714",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23714",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:23714",
+      "name": "旋转",
+      "actions": [
+        {
+          "id": "52:25776",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23858",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23858",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "I52:23743;3645:78278",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23858",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23858",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:23762",
+      "name": "倾斜",
+      "actions": [
+        {
+          "id": "52:23767",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23793",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23793",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:23793",
+      "name": "倾斜",
+      "actions": [
+        {
+          "id": "52:23802",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23824",
+                "navigation": "NAVIGATE",
+                "transition": {
+                  "type": "SMART_ANIMATE",
+                  "easing": {
+                    "type": "EASE_OUT"
+                  },
+                  "duration": 0.30000001192092896
+                },
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23824",
+                  "navigation": "NAVIGATE",
+                  "transition": {
+                    "type": "SMART_ANIMATE",
+                    "easing": {
+                      "type": "EASE_OUT"
+                    },
+                    "duration": 0.30000001192092896
+                  },
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "AFTER_TIMEOUT",
+                "timeout": 0.30000001192092896
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:23824",
+      "name": "倾斜",
+      "actions": [
+        {
+          "id": "52:25797",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23858",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23858",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "I52:23833;3645:78278",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23858",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23858",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:23551",
+      "name": "11智能温控",
+      "actions": [
+        {
+          "id": "I52:23552;3645:78431",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23858",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23858",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:23567",
+      "name": "12动态平衡",
+      "actions": [
+        {
+          "id": "I52:23568;3645:78431",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23858",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23858",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:23583",
+      "name": "13迎宾模式",
+      "actions": [
+        {
+          "id": "52:23586",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23637",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23637",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:23637",
+      "name": "13迎宾模式",
+      "actions": [
+        {
+          "id": "I52:23665;3581:73330;3581:73324",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:24212",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:24212",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:23610",
+      "name": "13迎宾模式",
+      "actions": [
+        {
+          "id": "I52:23611;3645:78431",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23858",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23858",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:24212",
+      "name": "3智能迎接设置",
+      "actions": [
+        {
+          "id": "52:24237",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:24243",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:24243",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:24243",
+      "name": "4智能迎接设置",
+      "actions": [
+        {
+          "id": "I52:24261;404:9727",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:24274",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:24274",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        },
+        {
+          "id": "I52:24273;3645:78431",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23583",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23583",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:24274",
+      "name": "标记中toast",
+      "actions": [
+        {
+          "id": "52:24274",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:24297",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:24297",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "AFTER_TIMEOUT",
+                "timeout": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:24297",
+      "name": "6智能迎接设置",
+      "actions": [
+        {
+          "id": "52:24297",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23610",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23610",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "AFTER_TIMEOUT",
+                "timeout": 1.2000000476837158
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:24090",
+      "name": "弹窗",
+      "actions": [
+        {
+          "id": "I52:24090;3581:73330;3581:73324",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23858",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23858",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "52:24202",
+      "name": "弹窗",
+      "actions": [
+        {
+          "id": "I52:24202;3581:73330;3581:73324",
+          "reactions": [
+            {
+              "action": {
+                "type": "NODE",
+                "destinationId": "52:23858",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              },
+              "actions": [
+                {
+                  "type": "NODE",
+                  "destinationId": "52:23858",
+                  "navigation": "NAVIGATE",
+                  "transition": null,
+                  "resetVideoPosition": false
+                }
+              ],
+              "trigger": {
+                "type": "ON_CLICK"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "toastTiming": {
+    "durationMs": 10000,
+    "steps": [
+      {
+        "text": "标记中，请稍候",
+        "observedMs": 0
+      },
+      {
+        "text": "正在确认座椅的位置",
+        "observedMs": 2025
+      },
+      {
+        "text": "让座椅准确找到车门方向",
+        "observedMs": 4046
+      },
+      {
+        "text": "开门自动转向\n抱放宝宝更轻松",
+        "observedMs": 6071
+      },
+      {
+        "text": "即将完成，请稍候",
+        "observedMs": 8001
+      }
+    ],
+    "observedCompleteMs": 10000,
+    "successMs": 1200
+  },
+  "validation": {
+    "desktopViewport": "375x812",
+    "shortViewport": "375x667",
+    "brokenImages": 0,
+    "consoleErrors": 0,
+    "hotspotAlertCount": 1,
+    "method": "Browser click-through and manual source screenshot comparison; no automated pixel diff."
+  }
+}

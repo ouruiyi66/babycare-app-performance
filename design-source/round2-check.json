@@ -1,0 +1,15 @@
+{
+  "cache": 16,
+  "frame1": "8",
+  "frame2": "28",
+  "selectionMs": 32,
+  "historyMs": 54,
+  "diary": {
+    "backgroundBottom": 927.1875,
+    "contentBottom": 911.1875,
+    "height": 659.1875
+  },
+  "errors": [],
+  "warnings": [],
+  "passed": 8
+}

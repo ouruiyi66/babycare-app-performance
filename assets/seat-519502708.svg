@@ -1,0 +1,26 @@
+<svg width="86" height="157" viewBox="0 0 86 157" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g filter="url(#filter0_d_67_3613)">
+<use xlink:href="#stroke0_67_3613" fill="url(#paint0_linear_67_3613)" shape-rendering="crispEdges"/>
+<mask id="stroke1_67_3613" fill="white">
+<use xlink:href="#stroke0_67_3613"/>
+</mask>
+<path d="M18 68.9141C18 56.1077 19.5191 43.7165 22.357 31.9728C22.8307 30.0126 23.14 28.0116 23.6455 26.0593C26.0366 16.8234 34.4589 10 44.4824 10C56.3658 10.0002 65.9988 19.5909 65.999 31.4219C65.999 32.936 65.8401 34.4135 65.54 35.8389C65.4171 36.7322 65.2178 37.6215 64.9355 38.4951C61.8794 47.9535 60.207 58.206 60.207 68.915C60.2071 78.7793 61.626 88.2563 64.2383 97.082C65.3701 99.6871 65.999 102.559 65.999 105.578C65.999 117.409 56.3659 127.001 44.4824 127.001C34.1537 127.001 25.5256 119.755 23.4443 110.091C19.9085 97.1053 18 83.2704 18 68.9141Z" stroke-width="2" stroke="white" shape-rendering="crispEdges" mask="url(#stroke1_67_3613)"/>
+</g>
+<defs>
+<filter id="filter0_d_67_3613" x="-2" y="0" width="87.999" height="157.001" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="10"/>
+<feGaussianBlur stdDeviation="10"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.02 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_67_3613"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_67_3613" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_67_3613" x1="41.9995" y1="10" x2="41.9995" y2="127.001" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.3"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+<path id="stroke0_67_3613" d="M18 68.9141C18 56.1077 19.5191 43.7165 22.357 31.9728C22.8307 30.0126 23.14 28.0116 23.6455 26.0593C26.0366 16.8234 34.4589 10 44.4824 10C56.3658 10.0002 65.9988 19.5908 65.999 31.4219C65.999 32.936 65.8401 34.4135 65.54 35.8389C65.4171 36.7322 65.2178 37.6215 64.9355 38.4951C61.8794 47.9535 60.207 58.206 60.207 68.915C60.2071 78.7793 61.626 88.2563 64.2383 97.082C65.3701 99.6871 65.999 102.559 65.999 105.578C65.999 117.409 56.3659 127.001 44.4824 127.001C34.1537 127.001 25.5256 119.755 23.4443 110.091C19.9085 97.1053 18 83.2704 18 68.9141Z"/>
+</defs>
+</svg>

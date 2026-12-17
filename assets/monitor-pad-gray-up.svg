@@ -1,0 +1,35 @@
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="0" y="0" width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(7.03px);clip-path:url(#bgblur_0_459_34195_clip_path);height:100%;width:100%"></div></foreignObject><circle data-figma-bg-blur-radius="14.0667" cx="100" cy="100" r="100" fill="#FAFAFA"/>
+<path d="M170.711 29.2891C152.614 11.1926 127.614 0 100 0C72.3858 0 47.3855 11.1926 29.2891 29.2891L78.7871 78.7871C84.216 73.3582 91.7157 70 100 70C108.284 70 115.784 73.3582 121.213 78.7871L170.711 29.2891Z" fill="url(#paint0_linear_459_34195)"/>
+<g clip-path="url(#clip1_459_34195)">
+<path d="M97.3183 34.3333C98.473 32.3333 101.36 32.3333 102.514 34.3333L105.401 39.3333C106.556 41.3333 105.113 43.8333 102.803 43.8333H97.0296C94.7202 43.8333 93.2769 41.3333 94.4316 39.3333L97.3183 34.3333Z" fill="#2F2F2F"/>
+</g>
+<g clip-path="url(#clip2_459_34195)">
+<path d="M97.3183 165.667C98.473 167.667 101.36 167.667 102.514 165.667L105.401 160.667C106.556 158.667 105.113 156.167 102.803 156.167H97.0296C94.7202 156.167 93.2769 158.667 94.4316 160.667L97.3183 165.667Z" fill="#2F2F2F"/>
+</g>
+<g clip-path="url(#clip3_459_34195)">
+<path d="M34.3335 102.598C32.3335 101.443 32.3335 98.5567 34.3335 97.402L39.4786 94.4315C41.4786 93.2768 43.9786 94.7202 43.9786 97.0296V102.971C43.9786 105.28 41.4786 106.723 39.4786 105.569L34.3335 102.598Z" fill="#2F2F2F"/>
+</g>
+<g clip-path="url(#clip4_459_34195)">
+<path d="M165.812 97.4018C167.812 98.5565 167.812 101.443 165.812 102.598L160.667 105.569C158.667 106.723 156.167 105.28 156.167 102.97V97.0294C156.167 94.72 158.667 93.2766 160.667 94.4313L165.812 97.4018Z" fill="#2F2F2F"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_459_34195_clip_path" transform="translate(0 0)"><circle cx="100" cy="100" r="100"/>
+</clipPath><linearGradient id="paint0_linear_459_34195" x1="100" y1="78.7871" x2="100" y2="0" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2F2F2F" stop-opacity="0"/>
+<stop offset="1" stop-color="#2F2F2F" stop-opacity="0.15"/>
+</linearGradient>
+<clipPath id="clip1_459_34195">
+<rect width="14" height="14" fill="white" transform="translate(93 31)"/>
+</clipPath>
+<clipPath id="clip2_459_34195">
+<rect width="14" height="14" fill="white" transform="translate(93 155)"/>
+</clipPath>
+<clipPath id="clip3_459_34195">
+<rect width="14" height="14" fill="white" transform="translate(31 93)"/>
+</clipPath>
+<clipPath id="clip4_459_34195">
+<rect width="14" height="14" fill="white" transform="translate(155 93)"/>
+</clipPath>
+</defs>
+</svg>

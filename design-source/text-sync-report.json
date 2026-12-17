@@ -1,0 +1,861 @@
+[
+  {
+    "file": "detail",
+    "key": "32:2123",
+    "changes": 1,
+    "missing": [
+      {
+        "id": "32:2240",
+        "characters": "摸一摸Ta"
+      }
+    ]
+  },
+  {
+    "file": "detail",
+    "key": "32:2261",
+    "changes": 1,
+    "missing": [
+      {
+        "id": "32:2377",
+        "characters": "摸一摸Ta"
+      }
+    ]
+  },
+  {
+    "file": "detail",
+    "key": "32:2399",
+    "changes": 10,
+    "missing": [
+      {
+        "id": "32:2475",
+        "characters": "首页"
+      },
+      {
+        "id": "32:2478",
+        "characters": "场景"
+      },
+      {
+        "id": "32:2481",
+        "characters": "AI助手"
+      },
+      {
+        "id": "32:2484",
+        "characters": "我的"
+      },
+      {
+        "id": "I221:29532;221:26751;699:51557",
+        "characters": "今天·8月5日"
+      },
+      {
+        "id": "I221:29532;221:29108",
+        "characters": "开心"
+      },
+      {
+        "id": "I221:29532;221:29109",
+        "characters": "10分钟前"
+      },
+      {
+        "id": "I221:29532;221:29122",
+        "characters": "今天听到你叫我，我乐得摇了很久尾巴～"
+      },
+      {
+        "id": "I221:29532;221:29123",
+        "characters": "你一直都记得我的名字呀，好开心！我跑向你的时候，也偷偷希望你能多陪我一会儿。"
+      },
+      {
+        "id": "I221:29532;221:29126",
+        "characters": "已回应"
+      },
+      {
+        "id": "I221:29532;221:29136",
+        "characters": "你的摸摸，MI 收到啦～"
+      },
+      {
+        "id": "I221:29532;221:28996",
+        "characters": "难过"
+      },
+      {
+        "id": "I221:29532;221:28997",
+        "characters": "10:30"
+      },
+      {
+        "id": "I221:29532;221:29005",
+        "characters": "忽然觉得有点孤单"
+      },
+      {
+        "id": "I221:29532;221:29006",
+        "characters": "房间安安静静的，没有你的动静。我蜷在小窝里，心里闷闷的，盼着你过来陪陪我。"
+      },
+      {
+        "id": "I221:29532;221:29009",
+        "characters": "已回应"
+      },
+      {
+        "id": "I221:29532;221:29015",
+        "characters": "害怕"
+      },
+      {
+        "id": "I221:29532;221:29016",
+        "characters": "8:30"
+      },
+      {
+        "id": "I221:29532;221:29024",
+        "characters": "窗外的声音让我有点好奇。"
+      },
+      {
+        "id": "I221:29532;221:29025",
+        "characters": "外面突然传来轰隆隆的响声，我赶紧躲到角落。有点慌慌的，好想马上蹭到你身边，有你在我就不怕啦。"
+      },
+      {
+        "id": "I221:29532;221:29028",
+        "characters": "已回应"
+      },
+      {
+        "id": "I221:29532;221:29034",
+        "characters": "生气"
+      },
+      {
+        "id": "I221:29532;221:29035",
+        "characters": "7:30"
+      },
+      {
+        "id": "I221:29532;221:29043",
+        "characters": "我有点不高兴啦"
+      },
+      {
+        "id": "I221:29532;221:29044",
+        "characters": "刚刚想找你玩，你却没有理我。尾巴重重甩了两下，我要小小闹一下脾气。"
+      },
+      {
+        "id": "I221:29532;221:29047",
+        "characters": "已回应"
+      },
+      {
+        "id": "I221:29532;221:29053",
+        "characters": "开心"
+      },
+      {
+        "id": "I221:29532;221:29054",
+        "characters": "7:30"
+      },
+      {
+        "id": "I221:29532;221:29062",
+        "characters": "被抚摸的时候好幸福"
+      },
+      {
+        "id": "I221:29532;221:29063",
+        "characters": "我蹲在原地等你摸摸脑袋，风里都是你的味道。要是能一直这样靠着你就好啦。"
+      }
+    ]
+  },
+  {
+    "file": "detail",
+    "key": "32:2816",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "detail",
+    "key": "32:2885",
+    "changes": 10,
+    "missing": [
+      {
+        "id": "32:2961",
+        "characters": "首页"
+      },
+      {
+        "id": "32:2964",
+        "characters": "场景"
+      },
+      {
+        "id": "32:2967",
+        "characters": "AI助手"
+      },
+      {
+        "id": "32:2970",
+        "characters": "我的"
+      },
+      {
+        "id": "I221:29352;221:26572;699:51557",
+        "characters": "今天·8月5日"
+      },
+      {
+        "id": "I221:29352;221:26579",
+        "characters": "开心"
+      },
+      {
+        "id": "I221:29352;221:26580",
+        "characters": "10分钟前"
+      },
+      {
+        "id": "I221:29352;221:26584",
+        "characters": "今天听到你叫我，我乐得摇了很久尾巴～"
+      },
+      {
+        "id": "I221:29352;221:26585",
+        "characters": "你一直都记得我的名字呀，好开心！我跑向你的时候，也偷偷希望你能多陪我一会儿。"
+      },
+      {
+        "id": "I221:29352;221:26589",
+        "characters": "摸一摸Ta"
+      },
+      {
+        "id": "I221:29352;221:26605",
+        "characters": "难过"
+      },
+      {
+        "id": "I221:29352;221:26606",
+        "characters": "10:30"
+      },
+      {
+        "id": "I221:29352;221:26614",
+        "characters": "忽然觉得有点孤单"
+      },
+      {
+        "id": "I221:29352;221:26615",
+        "characters": "房间安安静静的，没有你的动静。我蜷在小窝里，心里闷闷的，盼着你过来陪陪我。"
+      },
+      {
+        "id": "I221:29352;221:26618",
+        "characters": "已回应"
+      },
+      {
+        "id": "I221:29352;221:26624",
+        "characters": "害怕"
+      },
+      {
+        "id": "I221:29352;221:26625",
+        "characters": "8:30"
+      },
+      {
+        "id": "I221:29352;221:26633",
+        "characters": "窗外的声音让我有点好奇。"
+      },
+      {
+        "id": "I221:29352;221:26634",
+        "characters": "外面突然传来轰隆隆的响声，我赶紧躲到角落。有点慌慌的，好想马上蹭到你身边，有你在我就不怕啦。"
+      },
+      {
+        "id": "I221:29352;221:26637",
+        "characters": "已回应"
+      },
+      {
+        "id": "I221:29352;221:26643",
+        "characters": "生气"
+      },
+      {
+        "id": "I221:29352;221:26644",
+        "characters": "7:30"
+      },
+      {
+        "id": "I221:29352;221:26652",
+        "characters": "我有点不高兴啦"
+      },
+      {
+        "id": "I221:29352;221:26653",
+        "characters": "刚刚想找你玩，你却没有理我。尾巴重重甩了两下，我要小小闹一下脾气。"
+      },
+      {
+        "id": "I221:29352;221:26656",
+        "characters": "已回应"
+      },
+      {
+        "id": "I221:29352;221:26662",
+        "characters": "开心"
+      },
+      {
+        "id": "I221:29352;221:26663",
+        "characters": "7:30"
+      },
+      {
+        "id": "I221:29352;221:26671",
+        "characters": "被抚摸的时候好幸福"
+      },
+      {
+        "id": "I221:29352;221:26672",
+        "characters": "我蹲在原地等你摸摸脑袋，风里都是你的味道。要是能一直这样靠着你就好啦。"
+      },
+      {
+        "id": "32:3139",
+        "characters": "你的摸摸，MI收到啦～"
+      }
+    ]
+  },
+  {
+    "file": "detail",
+    "key": "32:3142",
+    "changes": 6,
+    "missing": [
+      {
+        "id": "32:3218",
+        "characters": "首页"
+      },
+      {
+        "id": "32:3221",
+        "characters": "场景"
+      },
+      {
+        "id": "32:3224",
+        "characters": "AI助手"
+      },
+      {
+        "id": "32:3227",
+        "characters": "我的"
+      },
+      {
+        "id": "I221:30902;699:51557",
+        "characters": "8月4日"
+      },
+      {
+        "id": "221:30909",
+        "characters": "开心"
+      },
+      {
+        "id": "221:30910",
+        "characters": "14:30"
+      },
+      {
+        "id": "221:30918",
+        "characters": "和你在一起好快乐"
+      },
+      {
+        "id": "221:30919",
+        "characters": "你愿意停下来陪我玩耍，我开心得不停晃尾巴。愿意一直黏在你的身边。"
+      },
+      {
+        "id": "221:30922",
+        "characters": "已回应"
+      },
+      {
+        "id": "221:30928",
+        "characters": "难过"
+      },
+      {
+        "id": "221:30929",
+        "characters": "10:30"
+      },
+      {
+        "id": "221:30937",
+        "characters": "提不起精神啦"
+      },
+      {
+        "id": "221:30938",
+        "characters": "原本期待能和你玩耍，结果落空了。我安安静静窝着，心里闷闷的，提不起劲儿。"
+      },
+      {
+        "id": "221:30941",
+        "characters": "已回应"
+      },
+      {
+        "id": "221:30947",
+        "characters": "害怕"
+      },
+      {
+        "id": "221:30948",
+        "characters": "8:30"
+      },
+      {
+        "id": "221:30956",
+        "characters": "这个声音好吓人"
+      },
+      {
+        "id": "221:30957",
+        "characters": "突然响起陌生的动静，让我心神不安。好想躲到你的旁边，有你在就踏实很多。"
+      },
+      {
+        "id": "221:30960",
+        "characters": "已回应"
+      },
+      {
+        "id": "32:3343",
+        "characters": "你的摸摸，MI收到啦～"
+      }
+    ]
+  },
+  {
+    "file": "detail",
+    "key": "32:3346",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "detail",
+    "key": "32:3752",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "detail",
+    "key": "32:4083",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "detail",
+    "key": "32:4392",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "10",
+    "changes": 4,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "11",
+    "changes": 1,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "12",
+    "changes": 1,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "13",
+    "changes": 2,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "14",
+    "changes": 1,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "15",
+    "changes": 1,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "16",
+    "changes": 2,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "17",
+    "changes": 2,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "18",
+    "changes": 1,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "19",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "20",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "21",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "22",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "02",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "03",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "04",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "05",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "06",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "07",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "08",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "09",
+    "changes": 4,
+    "missing": []
+  },
+  {
+    "file": "assistant",
+    "key": "10-1",
+    "changes": 1,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63076",
+    "changes": 0,
+    "missing": [
+      {
+        "id": "I169:63087;4129:89254",
+        "characters": "黑卡"
+      },
+      {
+        "id": "169:63139",
+        "characters": "黑金会员权益"
+      }
+    ]
+  },
+  {
+    "file": "profile",
+    "key": "169-63201",
+    "changes": 4,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63209",
+    "changes": 5,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63229",
+    "changes": 5,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63249",
+    "changes": 4,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63261",
+    "changes": 5,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63273",
+    "changes": 5,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63283",
+    "changes": 1,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63295",
+    "changes": 2,
+    "missing": [
+      {
+        "id": "I169:63308;3581:73330;3581:73319;404:9713",
+        "characters": "取消"
+      }
+    ]
+  },
+  {
+    "file": "profile",
+    "key": "169-63331",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63344",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63359",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63372",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63399",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63431",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63463",
+    "changes": 1,
+    "missing": [
+      {
+        "id": "I169:63478;3581:73330;3581:73319;404:9713",
+        "characters": "取消"
+      }
+    ]
+  },
+  {
+    "file": "profile",
+    "key": "169-63479",
+    "changes": 0,
+    "missing": [
+      {
+        "id": "169:63486",
+        "characters": "沉浸式互动体验"
+      },
+      {
+        "id": "169:63491",
+        "characters": "无法扫描二维码"
+      }
+    ]
+  },
+  {
+    "file": "profile",
+    "key": "169-63523",
+    "changes": 4,
+    "missing": [
+      {
+        "id": "221:32593",
+        "characters": "儿童安全座椅"
+      },
+      {
+        "id": "221:32595",
+        "characters": "SN DBA0605007365"
+      }
+    ]
+  },
+  {
+    "file": "profile",
+    "key": "169-63571",
+    "changes": 0,
+    "missing": [
+      {
+        "id": "I169:63585;3935:48061",
+        "characters": "设备连接与管理"
+      }
+    ]
+  },
+  {
+    "file": "profile",
+    "key": "169-63596",
+    "changes": 0,
+    "missing": [
+      {
+        "id": "I169:63610;3935:48061",
+        "characters": "设备连接与管理"
+      }
+    ]
+  },
+  {
+    "file": "profile",
+    "key": "169-63621",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63654",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63687",
+    "changes": 0,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63707",
+    "changes": 1,
+    "missing": [
+      {
+        "id": "I169:63733;3577:48257;622:80814",
+        "characters": "请具体描述你的建议，感谢你的支持～"
+      },
+      {
+        "id": "I169:63733;3577:48258",
+        "characters": "0/200字"
+      }
+    ]
+  },
+  {
+    "file": "profile",
+    "key": "169-63743",
+    "changes": 3,
+    "missing": [
+      {
+        "id": "I169:63772;3577:48257;622:80814",
+        "characters": "请具体描述你的建议，感谢你的支持～"
+      },
+      {
+        "id": "I169:63772;3577:48258",
+        "characters": "0/200字"
+      }
+    ]
+  },
+  {
+    "file": "profile",
+    "key": "169-63783",
+    "changes": 3,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63822",
+    "changes": 3,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63863",
+    "changes": 4,
+    "missing": []
+  },
+  {
+    "file": "profile",
+    "key": "169-63906",
+    "changes": 1,
+    "missing": [
+      {
+        "id": "I169:63932;3577:48257;622:80814",
+        "characters": "请具体描述你的建议，感谢你的支持～"
+      },
+      {
+        "id": "I169:63932;3577:48258",
+        "characters": "0/200字"
+      },
+      {
+        "id": "221:33409",
+        "characters": "选择设备"
+      },
+      {
+        "id": "I221:33419;6317:96056",
+        "characters": "AI智能玩具猫"
+      },
+      {
+        "id": "I221:33419;6317:96057",
+        "characters": "SN DBA0605002263"
+      },
+      {
+        "id": "I221:33416;6317:96056",
+        "characters": "智能看护器"
+      },
+      {
+        "id": "I221:33416;6317:96057",
+        "characters": "SN DBA0605001937"
+      },
+      {
+        "id": "I221:33423;6317:96056",
+        "characters": "儿童安全座椅"
+      },
+      {
+        "id": "I221:33423;6317:96057",
+        "characters": "SN DBA0605007365"
+      },
+      {
+        "id": "I221:33427;404:9727;404:9683",
+        "characters": "确认"
+      }
+    ]
+  },
+  {
+    "file": "profile",
+    "key": "169-63961",
+    "changes": 1,
+    "missing": [
+      {
+        "id": "I169:63987;3577:48257;622:80814",
+        "characters": "请具体描述你的建议，感谢你的支持～"
+      },
+      {
+        "id": "I169:63987;3577:48258",
+        "characters": "0/200字"
+      },
+      {
+        "id": "I221:33184;6317:96056",
+        "characters": "智能婴儿看护器"
+      },
+      {
+        "id": "I221:33184;6317:96057",
+        "characters": "SN DBA0605001937"
+      },
+      {
+        "id": "I221:32698;6317:96056",
+        "characters": "AI智能玩具猫"
+      },
+      {
+        "id": "I221:32698;6317:96057",
+        "characters": "SN DBA0605002263"
+      },
+      {
+        "id": "I221:33203;6317:96056",
+        "characters": "儿童安全座椅"
+      },
+      {
+        "id": "I221:33203;6317:96057",
+        "characters": "SN DBA0605007365"
+      }
+    ]
+  },
+  {
+    "file": "profile",
+    "key": "169-64016",
+    "changes": 1,
+    "missing": [
+      {
+        "id": "169:64070",
+        "characters": "摸一摸Ta"
+      }
+    ]
+  }
+]

@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="8" height="8" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Component 49">
+<g id="Polygon 8">
+<use xlink:href="#stroke0_0_204" fill="#E10042"/>
+<mask id="stroke1_0_204" maskUnits="userSpaceOnUse" x="-0.333333" y="-0.493333" width="9" height="8" fill="black">
+<rect fill="white" x="-0.333333" y="-0.493333" width="9" height="8"/>
+<use xlink:href="#stroke0_0_204"/>
+</mask>
+<path d="M2.05218 6.50667H5.94782C6.73341 6.50667 7.21222 5.64242 6.79564 4.97639L4.84782 1.86218C4.4561 1.23589 3.5439 1.23588 3.15218 1.86218L1.20436 4.97639C0.787776 5.64242 1.26659 6.50667 2.05218 6.50667Z" stroke-width="2" stroke="white" mask="url(#stroke1_0_204)"/>
+</g>
+</g>
+<defs>
+<path id="stroke0_0_204" d="M3.15218 1.86218C3.5439 1.23588 4.4561 1.23589 4.84782 1.86218L6.79564 4.97639C7.21222 5.64242 6.73341 6.50667 5.94782 6.50667H2.05218C1.26659 6.50667 0.787776 5.64242 1.20436 4.97639L3.15218 1.86218Z"/>
+</defs>
+</svg>

@@ -1,0 +1,29 @@
+{
+  "out": [
+    {
+      "from": "09",
+      "to": "10",
+      "elapsed": 1659.699999988079,
+      "hash": "#assistant-10-1",
+      "shown": false,
+      "nodes": 16349
+    },
+    {
+      "from": "18",
+      "to": "19",
+      "elapsed": 52.5,
+      "hash": "#assistant-19",
+      "shown": true,
+      "nodes": 16334
+    },
+    {
+      "from": "21",
+      "to": "22",
+      "elapsed": 199.80000001192093,
+      "hash": "#assistant-22",
+      "shown": true,
+      "nodes": 16179
+    }
+  ],
+  "errors": []
+}

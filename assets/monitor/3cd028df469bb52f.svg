@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="168.362" height="168.357" viewBox="0 0 168.362 168.357" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="&#231;&#188;&#150;&#231;&#187;&#132; 12">
+<mask id="mask0_0_344" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="168" height="168">
+<circle id="Ellipse 251275" cx="83.769" cy="83.769" r="83.769" transform="matrix(0.999988 0.00490016 -0.00493112 0.999988 0.826151 4.47504e-07)" fill="url(#paint0_linear_0_344)"/>
+</mask>
+<g mask="url(#mask0_0_344)">
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_344" x1="89.7084" y1="13.6407" x2="50.7414" y2="206.527" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D9D9D9" stop-opacity="0"/>
+<stop offset="0.348893" stop-color="#737373"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="7.15" height="11.9" viewBox="0 0 7.15 11.9" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2053139985">
+<mask id="stroke0_0_848" maskUnits="userSpaceOnUse" x="-0.8" y="-0.8" width="8" height="13" fill="black">
+<rect fill="white" x="-0.8" y="-0.8" width="8" height="13"/>
+<path d="M2.15 6.42483V2.625C2.15 1.83799 2.788 1.2 3.575 1.2C4.362 1.2 5 1.83799 5 2.625V6.42483C5.57686 6.85813 5.95 7.54799 5.95 8.325C5.95 9.63666 4.88667 10.7 3.575 10.7C2.26333 10.7 1.2 9.63666 1.2 8.325C1.2 7.54799 1.57314 6.85813 2.15 6.42483Z"/>
+</mask>
+<path id="Vector" d="M2.15 6.42483V2.625C2.15 1.83799 2.788 1.2 3.575 1.2C4.362 1.2 5 1.83799 5 2.625V6.42483C5.57686 6.85813 5.95 7.54799 5.95 8.325C5.95 9.63666 4.88666 10.7 3.575 10.7C2.26334 10.7 1.2 9.63666 1.2 8.325C1.2 7.54799 1.57314 6.85813 2.15 6.42483Z" stroke-width="2.4" stroke-linejoin="round" stroke="white" mask="url(#stroke0_0_848)"/>
+<path id="Vector_2" d="M3.57407 4.28727V7.37477" stroke-linejoin="round" stroke="#FFAE75"/>
+<path id="Vector_3" d="M3.57383 9.27457C4.09849 9.27457 4.52383 8.84923 4.52383 8.32457C4.52383 7.79991 4.09849 7.37457 3.57383 7.37457C3.04917 7.37457 2.62383 7.79991 2.62383 8.32457C2.62383 8.84923 3.04917 9.27457 3.57383 9.27457Z" stroke-linejoin="round" stroke="#FFAE75"/>
+</g>
+</svg>

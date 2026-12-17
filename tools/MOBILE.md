@@ -1,0 +1,10 @@
+# 手机预览维护
+
+入口保持为 `/babycare-app-prototype/onboarding/`。源页面在 `tools/entry.html` 和 `tools/main.html`，交互与样式继续编辑项目中的 JS 和 CSS。构建会覆盖根目录与 onboarding 目录中的两个 index.html。
+
+1. 安装项目依赖，使用 Node 20 或更新版本和 package.json 中的 esbuild。
+2. 更换图片时先将原图纳入 Git，再在装有 Pillow 和 WebP 支持的 Python 3 环境运行 `python3 tools/pack-images.py`。只修改逻辑或样式时跳过这步。
+3. 在项目根目录运行 `npm run mobile`，然后执行 `python3 tools/build-preload.py --check`。用 HTTP 服务打开 onboarding/，验证登录、设备绑定、设备详情、场景、AI 和我的。
+4. 同一提交包含源码、图片映射、预览图、assets/fast、release 和两个 HTML。发布后先保留上一版哈希资源，避免正在打开的旧页面失效。
+
+`route-preload.js` 只为相邻流程准备主图。新增页面时按实际路径加入少量资源。不要恢复全站下载队列或等待图片全部成功后再响应点击。sw.js 只缓存有内容哈希的资源，HTML 使用普通浏览器缓存。浏览器禁用 Service Worker 时仍能正常打开。

@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="169" height="86" viewBox="0 0 169 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Rectangle 346241894">
+<path d="M0 24C0 10.7452 10.7452 0 24 0H159C164.523 0 169 4.47715 169 10V76C169 81.5229 164.523 86 159 86H10C4.47716 86 0 81.5229 0 76V24Z" fill="url(#paint0_linear_0_247)"/>
+<mask id="stroke0_0_247" fill="white">
+<path d="M0 24C0 10.7452 10.7452 0 24 0H159C164.523 0 169 4.47715 169 10V76C169 81.5229 164.523 86 159 86H10C4.47716 86 0 81.5229 0 76V24Z"/>
+</mask>
+<path d="M10 86H159C164.523 86 169 81.5228 169 76V10C169 4.47715 164.523 0 159 0H24C10.7452 0 0 10.7452 0 24V76C0 81.5228 4.47716 86 10 86Z" stroke-width="2" stroke="white" mask="url(#stroke0_0_247)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_247" x1="0" y1="0" x2="171.382" y2="14.1561" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EBEBFB"/>
+<stop offset="1" stop-color="#FAFAFA"/>
+</linearGradient>
+</defs>
+</svg>

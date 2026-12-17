@@ -1,0 +1,25 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2053139490">
+<foreignObject x="-10" y="-10" width="148" height="148"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(5px);clip-path:url(#bgblur_0_0_102_clip_path);height:100%;width:100%"></div></foreignObject><g id="Ellipse 2853" data-figma-bg-blur-radius="10">
+<circle cx="64" cy="64" r="64" fill="white" fill-opacity="0.15"/>
+<circle cx="64" cy="64" r="63.5" stroke="url(#paint0_linear_0_102)" stroke-opacity="0.6"/>
+</g>
+<g id="Frame 2116768865">
+<path id="Vector" d="M64 24C67.3137 24 70 22.8137 70 19.5C70 16.1863 67.3137 12 64 12C60.6863 12 58 16.1863 58 19.5C58 22.8137 60.6863 24 64 24Z" fill="white"/>
+<path id="Vector_2" d="M64 104C67.3137 104 70 105.186 70 108.5C70 111.814 67.3137 116 64 116C60.6863 116 58 111.814 58 108.5C58 105.186 60.6863 104 64 104Z" fill="white"/>
+</g>
+<g id="Frame 2116768866">
+<path id="Vector_3" d="M11.9999 64C11.9999 67.3137 16.1861 70 19.4999 70C22.8136 70 23.9999 67.3137 23.9999 64C23.9999 60.6863 22.8136 58 19.4999 58C16.1861 58 11.9999 60.6863 11.9999 64Z" fill="white"/>
+<path id="Vector_4" d="M104 64C104 67.3137 105.186 70 108.5 70C111.814 70 116 67.3137 116 64C116 60.6863 111.814 58 108.5 58C105.186 58 104 60.6863 104 64Z" fill="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_102_clip_path" transform="translate(10 10)"><circle cx="64" cy="64" r="64"/>
+</clipPath><linearGradient id="paint0_linear_0_102" x1="12.8" y1="10.6667" x2="151.909" y2="80.0926" gradientUnits="userSpaceOnUse">
+<stop offset="0.0586758" stop-color="white"/>
+<stop offset="0.350872" stop-color="white" stop-opacity="0"/>
+<stop offset="0.640994" stop-color="white" stop-opacity="0"/>
+<stop offset="1" stop-color="white"/>
+</linearGradient>
+</defs>
+</svg>

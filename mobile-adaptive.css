@@ -1,0 +1,16 @@
+/* Mobile viewport follows the available window height; artwork keeps the design width. */
+@media (max-width:720px){
+ html,body{width:100%;height:100%;min-height:0;margin:0;padding:0;overflow:hidden;overscroll-behavior:none}
+ body{display:block;background:#f7f7f7}
+ .phone-shell.preview-mobile{width:calc(375px * var(--preview-scale));height:calc(var(--preview-height) * var(--preview-scale));margin:0 auto;overflow:hidden}
+ .phone-shell.preview-mobile #phone{height:var(--preview-height);box-shadow:none}
+ .phone-shell.preview-mobile .scroll-content{height:100%}
+ .phone-shell.preview-mobile .status-bar,.phone-shell.preview-mobile .home-indicator{visibility:hidden!important;pointer-events:none!important}
+ .phone-shell.preview-mobile .bottom nav{bottom:max(16px,calc(env(safe-area-inset-bottom,0px) / var(--preview-scale)))}
+ .phone-shell.preview-mobile .bottom{height:calc(78px + max(16px,env(safe-area-inset-bottom,0px) / var(--preview-scale)))}
+ .phone-shell.preview-mobile .flow-footer,.phone-shell.preview-mobile .prepare-footer{padding-bottom:max(16px,calc(env(safe-area-inset-bottom,0px) / var(--preview-scale)))}
+ .phone-shell.preview-mobile .flow-scroll{bottom:102px}
+ .phone-shell.preview-mobile #found .flow-scroll{bottom:128px}
+ .phone-shell.preview-mobile #connecting .flow-scroll,.phone-shell.preview-mobile #scan .flow-scroll{bottom:0}
+ .phone-shell.preview-mobile .seat-scroll,.phone-shell.preview-mobile .channel-scroll{height:100%}
+}

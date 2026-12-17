@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 2116769685">
+<foreignObject x="0" y="0" width="0" height="0"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(7.03px);clip-path:url(#bgblur_0_0_599_clip_path);height:100%;width:100%"></div></foreignObject><circle id="Ellipse 2853" data-figma-bg-blur-radius="14.0667" cx="100" cy="100" r="100" fill="#FAFAFA"/>
+<g id="Frame 2116768865">
+<path id="Vector" d="M100 45C103.314 45 106 44.3137 106 41C106 37.6863 103.314 33 100 33C96.6863 33 94 37.6863 94 41C94 44.3137 96.6863 45 100 45Z" fill="#666666"/>
+<path id="Vector_2" d="M100 167C103.314 167 106 162.314 106 159C106 155.686 103.314 155 100 155C96.6863 155 94 155.686 94 159C94 162.314 96.6863 167 100 167Z" fill="#666666"/>
+</g>
+<g id="Frame 2116768866">
+<path id="Vector_3" d="M33 100C33 103.314 37.6863 106 41 106C44.3137 106 45 103.314 45 100C45 96.6863 44.3137 94 41 94C37.6863 94 33 96.6863 33 100Z" fill="#666666"/>
+<path id="Vector_4" d="M155 100C155 103.314 155.686 106 159 106C162.314 106 167 103.314 167 100C167 96.6863 162.314 94 159 94C155.686 94 155 96.6863 155 100Z" fill="#666666"/>
+</g>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_599_clip_path" transform="translate(0 0)"><circle cx="100" cy="100" r="100"/>
+</clipPath></defs>
+</svg>

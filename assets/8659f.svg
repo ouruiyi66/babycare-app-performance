@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame">
+<path id="Vector" d="M2 5V3.33333C2 2.59695 2.59695 2 3.33333 2H5" stroke-width="1.2" stroke-linejoin="round" stroke="#999999"/>
+<path id="Vector_2" d="M5 14H3.33333C2.59695 14 2 13.403 2 12.6667V11" stroke-width="1.2" stroke-linejoin="round" stroke="#999999"/>
+<path id="Vector_3" d="M14 11V12.6667C14 13.403 13.403 14 12.6667 14H11" stroke-width="1.2" stroke-linejoin="round" stroke="#999999"/>
+<path id="Vector_4" d="M11 2H12.6667C13.403 2 14 2.59695 14 3.33333V5" stroke-width="1.2" stroke-linejoin="round" stroke="#999999"/>
+<path id="Vector_5" d="M3.33301 8H12.6663" stroke-width="1.2" stroke-linejoin="round" stroke="#999999"/>
+</g>
+</svg>

@@ -1,0 +1,411 @@
+@font-face { font-family: 'PingFang SC:Regular'; src: local('PingFang SC Regular'), local('PingFang SC'); font-weight: 400; }
+@font-face { font-family: 'PingFang SC:Medium'; src: local('PingFang SC Medium'), local('PingFang SC'); font-weight: 500; }
+@font-face { font-family: 'PingFang SC:Semibold'; src: local('PingFang SC Semibold'), local('PingFang SC'); font-weight: 600; }
+@font-face { font-family: 'Babycare type TEXT:Bold'; src: local('Babycare type TEXT Bold'), local('BabycaretypeTEXT-Bold'); }
+@font-face { font-family: 'Babycare type TEXT:Medium'; src: local('Babycare type TEXT Medium'), local('BabycaretypeTEXT-Medium'); }
+@font-face { font-family: 'Babycare type TEXT:Semibold'; src: local('Babycare type TEXT Semibold'), local('BabycaretypeTEXT-Semibold'); }
+@font-face { font-family: 'FZLanTingHei-DB-GBK:Regular'; src: local('FZLanTingHei-DB-GBK'); }
+@font-face { font-family: 'FZLanTingHei-B-GBK:Regular'; src: local('FZLanTingHei-B-GBK'); }
+@font-face { font-family: 'FZLanTingHeiS-DB1-GBK:Regular'; src: local('FZLanTingHeiS-DB1-GBK'); }
+@font-face { font-family: 'FZLanTingHeiS-R-GB:Regular'; src: local('FZLanTingHeiS-R-GB'); }
+.monitor-page { overflow: hidden; background: #f7f7f7; }
+#phone:has(> .monitor-page:not([hidden])) > .status-bar { display: none; }
+.monitor-page p, .monitor-page h1, .monitor-page h2, .monitor-page h3 { margin: 0; }
+.monitor-page [data-name="icon_24px/箭头"] { width: 24px; height: 24px; }
+/* The shared top-navigation icon is exported facing right; back navigation faces left. */
+.monitor-page [data-node-id="1:604"] > img { transform: scaleX(-1); }
+.monitor-page .monitor-privacy-layer { pointer-events: none; }
+.monitor-page .monitor-timer-dialog { position: absolute; inset: 0; z-index: 40; }
+.monitor-music-play-icon { display: grid; place-items: center; flex: none; width: 20px; height: 20px; }
+.monitor-music-play-icon::before { content: ''; width: 13px; height: 14px; background: #111; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+[data-music-playing] .monitor-music-play-icon::before { clip-path: none; background: linear-gradient(to right, #111 36%, transparent 36% 64%, #111 64%); }
+[data-music-bound] :is(.monitor-music-play-icon, [data-music-original-icon], [data-name="标签-身份标签"])[hidden] { display: none !important; }
+.album-date-wheel { position: relative; display: flex !important; flex-direction: row !important; width: 252px; height: 210px; overflow: visible; }
+.album-date-wheel::before { border-radius: 21px; content: ''; position: absolute; inset: 84px -45.5px auto; height: 42px; background: white; pointer-events: none; }
+.album-date-column {
+  position: relative;
+  flex: 1;
+  height: 210px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  padding: 84px 0;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+}
+.album-date-column.is-dragging { scroll-snap-type: none; cursor: grabbing; }
+.album-date-column::-webkit-scrollbar { display: none; }
+.album-date-item { display: block; width: 100%; height: 42px; scroll-snap-align: center; color: #999; font: 400 15px/42px 'PingFang SC', sans-serif; text-align: center; cursor: inherit; }
+.album-date-item.selected { color: #111; font-weight: 600; }
+#monitor-detail .monitor-floating-screen { top: 0; left: 0; z-index: 5; }
+#monitor-detail .monitor-floating-window { position: absolute; left: auto; right: 20px; top: auto; bottom: 72px; z-index: 25; animation: monitor-floating-in .35s ease-out both; }
+#monitor-detail .monitor-floating-window :is([data-node-id="97:39972"], [data-node-id="97:39974"]) { width:28px; height:28px; border:1px solid #fff; border-radius:26px; background:rgba(255,255,255,.15); -webkit-backdrop-filter:blur(5px); backdrop-filter:blur(5px); }
+@keyframes monitor-floating-in { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { #monitor-detail .monitor-floating-window { animation: none; } }
+.monitor-replay-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+#monitor-detail .monitor-detail-header-placeholder { width: 375px; height: 88px; flex: none; }
+#monitor-detail .monitor-detail-fixed-header { position: absolute; left: 0; top: 0; width: 375px; z-index: 30; background: #f7f7f7; }
+#monitor-settings .monitor-settings-header-placeholder { width: 375px; height: 88px; flex: none; }
+#monitor-settings .monitor-settings-fixed-header { position: absolute; left: 0; top: 0; width: 375px; z-index: 30; background: #f7f7f7; }
+#monitor-settings .monitor-settings-content { padding-bottom: 54px; }
+#monitor-settings .monitor-settings-fixed-indicator { position: absolute; bottom: 0; left: 0; z-index: 30; background: #f7f7f7; pointer-events: none; }
+.monitor-page [id="node-1_156"] img { clip-path: circle(50% at 50% 50%); }
+/* Red rectangles in the Figma file mark tap regions; they are not visible UI. */
+.monitor-page [class~="bg-[red]"] { background: transparent !important; opacity: 1 !important; pointer-events: none; }
+.monitor-page [class~="bg-[red]"][data-hotspot] { pointer-events: auto; }
+/* Leave the event row's trailing more button separately tappable. */
+#monitor-events [data-node-id="25:20761"] { width: 260px; }
+/* Reassemble the three vector layers exported from Figma component 1:4302. */
+.monitor-page [id="node-1_4302"] > * { visibility: hidden; }
+.monitor-page [id="node-1_4302"]::before,
+.monitor-page [id="node-1_4302"]::after { content: ''; position: absolute; pointer-events: none; }
+.monitor-page [id="node-1_4302"]::before {
+  left: 6.5px; top: 7.212px; width: 19px; height: 17.27px;
+  background: url('assets/monitor/fullscreen-outline.svg') no-repeat;
+}
+.monitor-page [id="node-1_4302"]::after {
+  left: 15.5px; top: 10.423px; width: 5.5px; height: 4.981px;
+  background: url('assets/monitor/fullscreen-corner-1.svg') no-repeat;
+  box-shadow: none;
+}
+.monitor-page [id="node-1_4302"] > .monitor-fullscreen-corner { visibility: visible; position: absolute; left: 10px; top: 15.288px; width: 5.5px; height: 4.981px; transform: rotate(180deg); pointer-events: none; }
+/* Full source component, instead of separately positioned icon fragments. */
+#monitor-detail [id="node-1_4302"] { background: url('assets/monitor/fullscreen-figma.svg') center / 32px 32px no-repeat; }
+#monitor-detail [id="node-1_4302"]::before, #monitor-detail [id="node-1_4302"]::after { content: none; }
+#monitor-detail [id="node-1_4302"] > .monitor-fullscreen-corner { visibility: hidden; }
+.monitor-scroll { position: absolute; inset: 0; overflow: auto; scrollbar-width: none; overscroll-behavior: contain; }
+.monitor-scroll::-webkit-scrollbar { display: none; }
+#monitor-event-date [data-node-id="97:53483"] {
+  left: 0;
+  width: 100%;
+  transform: none;
+  background: #fff;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.monitor-page .monitor-date-selected { background: transparent; position: relative; isolation: isolate; }
+.monitor-page .monitor-date-selected::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 42px; height: 30px; transform: translate(-50%, -50%); background: #e10042; border-radius: 30px; pointer-events: none; }
+.monitor-page .monitor-date-selected::after { content: ""; position:absolute; left:50%; top:calc(50% + 8px); width:3px; height:3px; transform:translateX(-50%); border-radius:50%; background:#fff; pointer-events:none; }
+.monitor-page[data-node-id="96:39488"] .monitor-scroll,
+.monitor-page[data-node-id="101:73094"] .monitor-scroll {
+  inset: auto; left: 0; top: 0; width: 812px; height: 375px;
+  transform: translateX(375px) rotate(90deg); transform-origin: top left;
+}
+.monitor-page [data-hotspot] { cursor: pointer; }
+.monitor-page [data-hotspot]:focus-visible { outline: 2px solid #e10042; outline-offset: 2px; }
+/* Each guide mask exposes part of the same overview underneath. */
+.monitor-guide-backdrop { position: absolute; inset: 0; isolation: isolate; pointer-events: none; }
+.monitor-guide-backdrop .monitor-overview-event-video { visibility: hidden; }
+.monitor-guide-filter { position: absolute; inset: 0; background: transparent; }
+.monitor-page.monitor-guide { background: transparent; z-index: 1; }
+.monitor-guide .monitor-guide-shade {
+  left: var(--spotlight-left);
+  top: var(--spotlight-top);
+  width: var(--spotlight-width);
+  height: var(--spotlight-height);
+  border-radius: var(--spotlight-radius);
+  background: transparent;
+  opacity: 1;
+  box-shadow: 0 0 0 900px rgb(0 0 0 / .6);
+}
+#monitor-guide-1 {
+  --spotlight-left: 16px; --spotlight-top: 561px;
+  --spotlight-width: 343px; --spotlight-height: 85px; --spotlight-radius: 24px;
+}
+#monitor-guide-1 .monitor-guide-shade { box-shadow: 0 0 0 3px #fff, 0 0 0 900px rgb(0 0 0 / .6); }
+#monitor-guide-2 {
+  --spotlight-left: 13px; --spotlight-top: 352px;
+  --spotlight-width: 349px; --spotlight-height: 108px; --spotlight-radius: 24px;
+}
+:is(#monitor-guide-3, #monitor-guide-4) {
+  --spotlight-top: 299px; --spotlight-width: 54px; --spotlight-height: 54px; --spotlight-radius: 24px;
+}
+#monitor-guide-3 { --spotlight-left: 278px; }
+#monitor-guide-4 { --spotlight-left: 318px; }
+#monitor-guide-3 [data-node-id="91:28988"] { z-index: 10; pointer-events: auto; }
+#monitor-guide-3 [data-node-id="91:28989"],
+#monitor-guide-3 [data-node-id="91:28998"] { pointer-events: none; }
+.monitor-page .col-1 { grid-column: 1; }
+.monitor-page .row-1 { grid-row: 1; }
+/* The selected timer icon export includes a rectangular outline outside the circle. */
+#monitor-music-timer-options [id="node-67_25779"] img { clip-path: circle(50% at 50% 50%); }
+
+@keyframes monitor-toast-fade {
+  0%, 75% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.monitor-page .monitor-toast-fading { animation: monitor-toast-fade 1s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .monitor-page .monitor-toast-fading { animation: none; }
+}
+#monitor-album-manage [data-node-id="105:78291"],
+#monitor-album-manage [data-node-id="105:78334"] { display: grid; grid-template-columns: repeat(3, 98px); gap: 8px; width: 311px; justify-content: end; }
+#monitor-album-manage [data-node-id="105:78291"] > div,
+#monitor-album-manage [data-node-id="105:78334"] > div { display: contents; }
+#monitor-album-manage .monitor-action-enabled { background: #2f2f2f; }
+#monitor-album-manage .monitor-action-enabled p { color: white; }
+#monitor-album-grid [data-node-id="100:69621"],
+#monitor-album-grid [data-node-id="100:69655"] { display: grid; grid-template-columns: repeat(3, 98px); gap: 8px; width: 311px; justify-content: end; }
+#monitor-album-grid [data-node-id="100:69621"] > div,
+#monitor-album-grid [data-node-id="100:69655"] > div { display: contents; }
+
+.monitor-dynamic-toast { position:absolute; left:50%; bottom:110px; transform:translateX(-50%); z-index:100; padding:10px 18px; border-radius:24px; background:rgba(35,35,35,.86); color:#fff; font:14px/20px "PingFang SC",sans-serif; white-space:nowrap; pointer-events:none; }
+#monitor-fence [data-node-id="101:73120"] { min-width:64px; min-height:44px; cursor:pointer; }
+/* Guide artwork sits over the navigation button in the exported frame. */
+#monitor-guide-2 [data-node-id="97:52709"] { pointer-events: none; }
+#monitor-guide-4 [data-node-id="91:28929"] { pointer-events: none; }
+/* The exported next icon is mirrored relative to its intended direction. */
+#monitor-event-playing [id="node-23_13451"] img,
+#monitor-event-ended [id="node-23_13451"] img,
+#monitor-event-next [id="node-23_13451"] img { transform: scaleX(-1); }
+#monitor-sleep-confirm [data-name="内容"], #monitor-record-confirm [data-name="内容"] { white-space: normal; text-align: center; padding: 0 12px; }
+#monitor-sleep-confirm [data-name="内容"] p, #monitor-record-confirm [data-name="内容"] p { white-space: normal; overflow-wrap: anywhere; }
+.monitor-fixed-indicator { position: absolute !important; left: 0; bottom: 0; top: auto !important; z-index: 35; pointer-events: none; }
+#monitor-report .monitor-scroll { padding-bottom: 44px; }
+.monitor-capture-thumb { position: absolute; z-index: 100; object-fit: cover; border-radius: 12px; transform-origin: top left; pointer-events: none; box-shadow: 0 4px 16px #0003; }
+.monitor-track-selected [data-music-index] { color: #111 !important; }
+/* The original Figma return rectangle is only a visual marker. */
+#scene-action-sheet [data-node-id="94:28861"] { pointer-events: none; }
+/* The report content extends past its exported frame; reserve room for its last line. */
+#monitor-report .monitor-scroll::after { content: ''; position: absolute; top: 1769px; width: 1px; height: 56px; pointer-events: none; }
+/* Match the 16px pin component in the music list design. */
+.monitor-page [data-node-id="60:23495"] { width: 16px; height: 16px; flex: none; }
+
+/* Match the guide's bold text and translucent, outlined buttons in the design. */
+#monitor-guide-1 [data-node-id="91:28773"],
+#monitor-guide-2 [data-node-id="97:52689"] { font-weight: 700 !important; }
+#monitor-guide-1 [data-node-id="91:28779"],
+#monitor-guide-2 [data-node-id="97:52687"],
+#monitor-guide-3 [data-node-id="91:28988"],
+#monitor-guide-4 [data-node-id="91:28919"] {
+  background: rgba(255, 255, 255, .3) !important;
+  border: 1px solid #fff !important;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+/* The date picker opens downward; the next-event control points forward. */
+.monitor-page [data-node-id$="97:45048"] [data-node-id="1:165"] img { transform: rotate(-90deg); }
+#monitor-events [id="node-23_13414"] { translate: -16px 0; }
+#monitor-events [id="node-23_13451"] img { transform: scaleX(-1); }
+/* The final playback control is fullscreen, not a second volume icon. */
+.monitor-page [id="node-97_56660"] { background: url('assets/monitor/fullscreen-figma.svg') center / 32px 32px no-repeat; }
+.monitor-page [id="node-97_56660"] > * { visibility: hidden; }
+.monitor-event-zoom-icon { background: url('assets/monitor/event-zoom-2x.svg') center / 32px 32px no-repeat; }
+
+/* Filter selection uses the square checkbox shown in the design. */
+:is(#monitor-event-filter, .monitor-guide-filter) [data-name="选项"] [data-name="icon_16px/select"] { box-sizing: border-box; width: 16px; height: 16px; border: 1px solid #aaa; border-radius: 3px; }
+:is(#monitor-event-filter, .monitor-guide-filter) [data-name="选项"] [data-name="icon_16px/select"] img { visibility: hidden; }
+:is(#monitor-event-filter, .monitor-guide-filter) [data-name="选项"][data-checked="true"] [data-name="icon_16px/select"] { background: #303030; border-color: #303030; }
+:is(#monitor-event-filter, .monitor-guide-filter) [data-name="选项"][data-checked="true"] [data-name="icon_16px/select"]::after { content: ''; position: absolute; left: 4px; top: 2px; width: 5px; height: 8px; border: solid white; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+
+/* Give the entire directional pad a forgiving touch margin. */
+#monitor-control [data-node-id="I97:43219;7805:138553"] { overflow: visible; touch-action: none; }
+#monitor-control [data-node-id="I97:43219;7805:138553"]::before { content: ''; position: absolute; inset: -20px; }
+.monitor-capture-thumb { overflow: hidden; }
+.monitor-capture-picture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Tracking settings: move the thumb and change the track together. */
+#monitor-tracking .monitor-tracking-switch { border-radius: 14px; background: rgba(190, 190, 190, .3); box-shadow: inset 0 0 0 1px rgba(190, 190, 190, .2); transition: background-color 220ms ease; }
+#monitor-tracking .monitor-tracking-switch img { visibility: hidden; }
+#monitor-tracking .monitor-tracking-switch::after { content: ''; position: absolute; left: 4px; top: 4px; width: 20px; height: 20px; background: #fff; border-radius: 50%; transform: translateX(0); transition: transform 220ms cubic-bezier(.2, .7, .2, 1); }
+#monitor-tracking [data-checked="true"] .monitor-tracking-switch { background: #e10042; }
+#monitor-tracking [data-checked="true"] .monitor-tracking-switch::after { transform: translateX(18px); }
+@media (prefers-reduced-motion: reduce) { #monitor-tracking .monitor-tracking-switch, #monitor-tracking .monitor-tracking-switch::after { transition: none; } }
+
+/* Draw pressed states inline, ready before the first touch. */
+#monitor-control .monitor-pad-active { position:absolute; inset:0; border-radius:50%; overflow:hidden; pointer-events:none; opacity:0; }
+#monitor-control .monitor-pad-active::before { content:''; position:absolute; inset:0; clip-path:polygon(0 0,100% 0,50% 50%); background:linear-gradient(to bottom,rgba(120,120,120,.24),rgba(150,150,150,0) 52%); }
+#monitor-control [data-pressed-direction] .monitor-pad-active { opacity:1; }
+#monitor-control [data-pressed-direction="right"] .monitor-pad-active { transform:rotate(90deg); }
+#monitor-control [data-pressed-direction="down"] .monitor-pad-active { transform:rotate(180deg); }
+#monitor-control [data-pressed-direction="left"] .monitor-pad-active { transform:rotate(270deg); }
+#monitor-control [data-node-id="I97:43219;7805:138553"] { touch-action: none; user-select: none; }
+
+/* Center the playback pill on the timeline even when its side controls differ in width. */
+.monitor-page [data-node-id$="97:45086;173:20683"],
+#monitor-event-playing [data-node-id="97:55738"],
+#monitor-event-ended [data-node-id="97:55830"],
+#monitor-event-next [data-node-id="97:56170"] { translate: -16px 0; }
+
+/* Exact 32px control artwork exported from the monitor detail design. */
+#monitor-detail [id="node-1_4245"],
+#monitor-detail [id="node-1_4258"],
+#monitor-detail [id="node-1_4306"],
+#monitor-detail [id="node-1_4302"],
+#monitor-detail [data-node-id="1:4910"] { background-position:center; background-size:32px 32px; background-repeat:no-repeat; }
+#monitor-detail [id="node-1_4245"] { background-image:url('assets/monitor-figma-power.svg'); }
+#monitor-detail [id="node-1_4258"] { background-image:url('assets/monitor-figma-sound.svg'); }
+.monitor-page :is([id="node-1_4272"], [id="node-68_32008"], [data-node-id="I97:40995;7798:137458"]) { background: url('assets/monitor-figma-4k.svg') center / 32px 32px no-repeat; }
+#monitor-detail [id="node-1_4306"] { background-image:url('assets/monitor-figma-mirror.svg'); }
+#monitor-detail [id="node-1_4302"] { background-image:url('assets/monitor-figma-fullscreen.svg'); }
+#monitor-detail [data-node-id="1:4910"] { background-image:url('assets/monitor-figma-microphone.svg'); }
+#monitor-detail [id="node-1_4245"] > *,
+#monitor-detail [id="node-1_4258"] > *,
+#monitor-detail [id="node-1_4306"] > *,
+#monitor-detail [data-node-id="1:4910"] > * { visibility:hidden; }
+.monitor-page :is([id="node-1_4272"], [id="node-68_32008"], [data-node-id="I97:40995;7798:137458"]) > * { visibility:hidden; }
+
+/* Keep the fence event image visible while its replay is paused. */
+.monitor-fence-paused-picture { pointer-events:none; z-index:3; }
+.monitor-fence-paused-picture[hidden] { display:none !important; }
+
+/* Full-screen camera controls: the SVG direction pad cannot blur its backdrop by itself. */
+#monitor-fullscreen [data-node-id="96:39508"] {
+  border-radius: 50%;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+#monitor-fullscreen [data-node-id="96:39521"],
+#monitor-fullscreen [data-node-id="96:39524"],
+#monitor-fullscreen [data-node-id="96:39527"],
+#monitor-fullscreen [data-node-id="96:39530"] {
+  /* The Figma SVG uses a 60%-opacity gradient stroke, not a solid white border. */
+  border: 0;
+  background: rgba(255,255,255,.15);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  pointer-events: none;
+}
+#monitor-fullscreen :is([data-node-id="96:39521"], [data-node-id="96:39524"], [data-node-id="96:39527"], [data-node-id="96:39530"])::after {
+  content: ''; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(126.4deg, rgba(255,255,255,.6) 14.77%, rgba(255,255,255,0) 41.23%, rgba(255,255,255,0) 67.42%, rgba(255,255,255,.6) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* Directional pressed artwork from the fullscreen monitor design. */
+#monitor-fullscreen [data-node-id="96:39508"] { touch-action:none; user-select:none; }
+#monitor-fullscreen [data-node-id="96:39508"]::before {
+  content:''; position:absolute; inset:0; pointer-events:none; opacity:0;
+  background:url('assets/monitor-fullscreen-press-vertical.svg') center / 128px 128px no-repeat;
+}
+#monitor-fullscreen [data-node-id="96:39508"][data-pressed-direction]::before { opacity:1; }
+#monitor-fullscreen [data-node-id="96:39508"][data-pressed-direction="up"]::before { transform:rotate(180deg); }
+#monitor-fullscreen [data-node-id="96:39508"][data-pressed-direction="left"]::before { transform:rotate(90deg); }
+#monitor-fullscreen [data-node-id="96:39508"][data-pressed-direction="right"]::before { transform:rotate(-90deg); }
+
+/* The SVG contains the exact artwork; CSS supplies backdrop blur behind it. */
+#monitor-album-item [data-node-id="100:69480"],
+#monitor-album-item [data-node-id="100:69483"] {
+  border-radius: 26px;
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+#monitor-album-item [data-node-id="100:69480"] > img,
+#monitor-album-item [data-node-id="100:69483"] > img { display:block; width:62px; height:42px; }
+
+/* The report notice is static; do not display the decorative scroll thumb. */
+#monitor-report-info [data-node-id="97:60406"]{display:none!important}
+
+/* Keep replay controls in place while the event list scrolls independently. */
+#monitor-events .monitor-scroll { overflow: hidden; }
+#monitor-events [role="slider"] { touch-action: pan-y; cursor: ew-resize; user-select: none; }
+#monitor-events .monitor-overview-track { position: absolute; inset: 0; pointer-events: none; }
+#monitor-events .monitor-overview-tick,
+#monitor-events .monitor-overview-time,
+#monitor-events .monitor-overview-event-marker { position: absolute; }
+#monitor-events .monitor-overview-tick { top: 34.61px; width: 1px; height: 9px; background: #d9d9d9; translate: -50% 0; }
+#monitor-events .monitor-overview-time { top: 14.61px; color: #999; font-size: 10px; line-height: 15px; white-space: nowrap; translate: -50% 0; }
+#monitor-events .monitor-overview-event-marker { top: 34.61px; height: 14px; background: #e1004226; border-radius: 2px; }
+
+#monitor-events [data-node-id="97:45273"] { height: 100% !important; }
+#monitor-events [data-node-id="97:45059"] { bottom: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 20px; }
+#monitor-events [data-node-id="97:45059"]::-webkit-scrollbar { display: none; }
+#monitor-events [data-node-id="I97:45057;6372:251318"] { background: #e7e1d8; }
+#monitor-events :is(.monitor-overview-event-picture, .monitor-overview-event-video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+#monitor-events .monitor-overview-event-video[hidden] { display: none; }
+
+/* Keep the Figma backdrop in page coordinates while the timeline scrolls over it. */
+#monitor-album {
+  --album-header-height: 176px;
+  --album-fade-height: 12px;
+}
+.monitor-album-backdrop { pointer-events: none; }
+.monitor-album-header {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--album-header-height);
+  z-index: 1;
+}
+/* The scroll layer puts the fade above the photos and below their badges. */
+.monitor-album-fade {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.monitor-album-fade::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--album-fade-height);
+  background: linear-gradient(to bottom, #f7f7f7, transparent);
+}
+#monitor-album > .monitor-scroll {
+  top: var(--album-header-height);
+  scroll-padding-top: var(--album-fade-height);
+  z-index: 0;
+}
+#monitor-album .monitor-scroll > [data-node-id="100:69315"] { background: transparent; }
+#monitor-album [data-node-id="100:69340"] {
+  left: 16px;
+  transform: none;
+  top: var(--album-fade-height);
+  padding-bottom: 24px;
+}
+#monitor-album [data-node-id="100:69321"] { top: calc(var(--album-fade-height) + 8px); }
+
+/* Keep the badge outside the photo's image clipping and effects. */
+.monitor-album-photo { position: relative; width: fit-content; }
+.monitor-album-photo > :first-child { isolation: isolate; }
+#monitor-album-date .monitor-album-photo { isolation: isolate; }
+.monitor-album-age-badge {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 52px;
+  height: 17px;
+  z-index: 3;
+  background: url('assets/monitor/album-age-badge.svg') center / contain no-repeat;
+  pointer-events: none;
+}
+#monitor-album [data-name="时间"] { z-index: 3; }
+
+/* The Figma export offsets this drawer by 1px, leaving a visible seam. */
+#monitor-album-date [data-node-id="31:41606"] {
+  left: 0;
+  width: 100%;
+  transform: none;
+}
+
+/* Center the save confirmation on the photo in the moment viewer. */
+#monitor-album-item .monitor-dynamic-toast {
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+}
+
+/* The exported selection SVG contains a square stroke outside the circular control. */
+#monitor-album-manage [data-name="icon_16px/select"] img { clip-path: circle(50%); }
+
+/* Keep batch-save feedback centered in the visible management page. */
+#monitor-album-manage .monitor-dynamic-toast {
+  top: 50%;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+}

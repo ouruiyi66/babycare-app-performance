@@ -1,0 +1,729 @@
+[
+  {
+    "id": "1:5742",
+    "name": "1.首页",
+    "reactions": [],
+    "links": [
+      {
+        "id": "1:5813",
+        "name": "Rectangle 346242138",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "1:5816",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "1:5816",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1:5814",
+        "name": "Rectangle 346242139",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "1:5931",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "1:5931",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1:5815",
+        "name": "Rectangle 346242140",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "1:5976",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "1:5976",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      },
+      {
+        "id": "1:6928",
+        "name": "首页设备小卡",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:2261",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:2261",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "32:2261",
+    "name": "1AI猫详情页",
+    "reactions": [
+      {
+        "action": {
+          "type": "NODE",
+          "destinationId": "32:4254",
+          "navigation": "NAVIGATE",
+          "transition": null,
+          "resetVideoPosition": false
+        },
+        "actions": [
+          {
+            "type": "NODE",
+            "destinationId": "32:4254",
+            "navigation": "NAVIGATE",
+            "transition": null,
+            "resetVideoPosition": false
+          }
+        ],
+        "trigger": {
+          "type": "ON_CLICK"
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "I32:2296;3644:78111",
+        "name": "Frame 2116769094",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "1:5742",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "1:5742",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "32:4254",
+    "name": "升级弹窗",
+    "reactions": [],
+    "links": [
+      {
+        "id": "I32:4475;3581:73311",
+        "name": "btn",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:2123",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:2123",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "32:2123",
+    "name": "1AI猫详情页",
+    "reactions": [],
+    "links": [
+      {
+        "id": "32:2225",
+        "name": "Group 2053140560",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:2885",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:2885",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "32:2885",
+    "name": "2心情日记",
+    "reactions": [],
+    "links": [
+      {
+        "id": "32:3009",
+        "name": "Frame 2116768943",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:2399",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:2399",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "32:2399",
+    "name": "3摸一摸",
+    "reactions": [],
+    "links": [
+      {
+        "id": "32:2490",
+        "name": "Frame 2116768669",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:2607",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:2607",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      },
+      {
+        "id": "I32:2606;3645:78432",
+        "name": "icon_24px/箭头",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "46:8640",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "46:8640",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "32:2607",
+    "name": "3摸一摸",
+    "reactions": [],
+    "links": [
+      {
+        "id": "I32:2884;3581:73324",
+        "name": "btn",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:3142",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:3142",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "32:3142",
+    "name": "5心情日记非今日",
+    "reactions": [],
+    "links": [
+      {
+        "id": "32:3237",
+        "name": "Frame 2116768670",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:2399",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:2399",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      },
+      {
+        "id": "32:3247",
+        "name": "Component 76",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:2399",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:2399",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      },
+      {
+        "id": "I32:3345;3645:78431",
+        "name": "Frame 2116769094",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "46:8640",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "46:8640",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "32:3346",
+    "name": "1成长档案",
+    "reactions": [],
+    "links": [
+      {
+        "id": "32:3427",
+        "name": "Frame 2116768737",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:3550",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:3550",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      },
+      {
+        "id": "I32:3544;3645:78476",
+        "name": "Frame 2116769094",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "46:8640",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "46:8640",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      },
+      {
+        "id": "I32:3544;3645:78479",
+        "name": "Frame 1321321931",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:3881",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:3881",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "32:3550",
+    "name": "2性格变化总览",
+    "reactions": [],
+    "links": [
+      {
+        "id": "32:3880",
+        "name": "Frame 2116769520",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:3346",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:3346",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "32:3881",
+    "name": "3分享弹窗",
+    "reactions": [],
+    "links": [
+      {
+        "id": "32:4248",
+        "name": "icon_32px/叉",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:3346",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:3346",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "46:8640",
+    "name": "1AI猫详情页end",
+    "reactions": [],
+    "links": [
+      {
+        "id": "46:8644",
+        "name": "成长阶段",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:3346",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:3346",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      },
+      {
+        "id": "I46:8676;3644:78111",
+        "name": "Frame 2116769094",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "1:5742",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "1:5742",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      },
+      {
+        "id": "46:8976",
+        "name": "Group 2053140561",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:2399",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:2399",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      },
+      {
+        "id": "46:8677",
+        "name": "Frame 2116768716",
+        "reactions": [
+          {
+            "action": {
+              "type": "NODE",
+              "destinationId": "32:3346",
+              "navigation": "NAVIGATE",
+              "transition": null,
+              "resetVideoPosition": false
+            },
+            "actions": [
+              {
+                "type": "NODE",
+                "destinationId": "32:3346",
+                "navigation": "NAVIGATE",
+                "transition": null,
+                "resetVideoPosition": false
+              }
+            ],
+            "trigger": {
+              "type": "ON_CLICK"
+            }
+          }
+        ]
+      }
+    ]
+  }
+]

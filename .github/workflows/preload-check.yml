@@ -1,0 +1,11 @@
+name: Check prototype resources
+on:
+  push:
+  pull_request:
+jobs:
+  preload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify preload manifest and required images
+        run: python3 tools/build-preload.py --check

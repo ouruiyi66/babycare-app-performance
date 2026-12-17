@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="217.095" height="196.235" viewBox="0 0 217.095 196.235" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Rectangle 346242063" filter="url(#filter0_f_0_165)">
+<path d="M17.6321 27.0738L48.1097 21.0392L81.3807 21.0388L110.705 24.8064H134.715L142.784 29.1887L159.336 24.8064L199.463 17.6321L193.953 178.603H28.6399L17.6321 27.0738Z" fill="url(#paint0_linear_0_165)"/>
+</g>
+<defs>
+<filter id="filter0_f_0_165" x="0" y="0" width="217.095" height="196.235" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="0" result="effect1_foregroundBlur_0_165"/>
+</filter>
+<linearGradient id="paint0_linear_0_165" x1="108.808" y1="25.7043" x2="108.808" y2="182.52" gradientUnits="userSpaceOnUse">
+<stop stop-color="#EDF4FA"/>
+<stop offset="0.514423" stop-color="#EFF4FF"/>
+<stop offset="1" stop-color="#CBDEF9"/>
+</linearGradient>
+</defs>
+</svg>
