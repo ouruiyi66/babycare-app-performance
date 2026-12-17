@@ -21,7 +21,7 @@ const petMotionDurations={look:5088,pet:5547};
 let catIntroTimer=0;
 let petMotionSerial=0,pendingPetResponse=false;
 const petMotionLoading=new Map(),petMotionStates=new Map();
-const petMotionURL=kind=>kind==='look'?'assets/cat-idle-look-smooth-v2.webp':'assets/cat-pet-smile-smooth-v2.webp';
+const petMotionURL=kind=>kind==='look'?'assets/cat-idle-look-mobile-v3.webp':'assets/cat-pet-smile-mobile-v3.webp';
 const isCatPreviewHash=hash=>hash==='#cat-preview'||hash==='#profile-64016';
 function isActiveCatPage(page){
  return !page.hidden&&(location.hash==='#'+page.id||(page.id==='cat-preview'&&isCatPreviewHash(location.hash)));
@@ -172,7 +172,7 @@ export function mountCatDetails(){
  for(const route of catOverviewRoutes){
   const page=document.getElementById(route),cat=node(page,route==='cat-entry'?'32:2384':'32:2247'),original=cat?.querySelector('img');
   if(!cat||!original)continue;
-  const idle=document.createElement('img');idle.className='cat-motion-idle';idle.alt='';idle.draggable=false;
+  const idle=document.createElement('img');idle.className='cat-motion-idle';idle.loading='lazy';idle.decoding='async';idle.alt='';idle.draggable=false;
   Object.assign(idle.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'contain',maxWidth:'none',pointerEvents:'none',visibility:'hidden',transform:'translate(7%,-6%) scale(.96)',transformOrigin:'50% 100%'});
   idle.onload=()=>{original.style.visibility='hidden';idle.style.visibility=petMotionStates.has(page)?'hidden':'visible';};
   idle.src='assets/cat-motion-idle-smooth-v2.webp';

@@ -37,20 +37,26 @@ export function mountTabScreens(){
 }
 
 export function mountSceneCarousel(page){
- const content=page.querySelector('.scenes-content'),cards=['left','center','right'].map(role=>content.querySelector(`.scene-banner.${role}`));
+ const content=page.querySelector('.scenes-content'),cards=['left','center','right'].map(role=>content.querySelector(`.scene-art-${role}`));
  const carousel=document.createElement('div');carousel.className='scene-carousel';carousel.tabIndex=0;carousel.setAttribute('role','region');carousel.setAttribute('aria-label','场景卡片，左右滑动切换');
  const old=content.querySelector('.scene-carousel');content.append(carousel);cards.forEach(card=>{carousel.append(card);card.querySelectorAll('img').forEach(im=>im.draggable=false);});
  old?.remove();const indicator=page.querySelector('.scene-page-indicator');indicator.setAttribute('role','status');indicator.setAttribute('aria-live','polite');
  let position=1,selected=1,origin=null,frame=0;
  const step=10*Math.PI/180,radius=305/Math.sin(step),reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ cards.forEach((card, i) => {
+  card.style.left = '47px';
+  card.style.top = '16px';
+  card.setAttribute('aria-label', `场景卡片 ${i+1} / 3`);
+ });
  function layout(){
   cards.forEach((card,i)=>{
    const d=((i-position+1.5)%3+3)%3-1.5,angle=d*step;
    const side=Math.abs(d)<.5?'center':d<0?'left':'right';
    if(!card.classList.contains(side)){card.classList.remove('left','center','right');card.classList.add(side);}
-   Object.assign(card.style,{left:'47px',top:'16px',transform:`translate(${radius*Math.sin(angle)}px, ${radius*(1-Math.cos(angle))}px) rotate(${angle}rad)`,zIndex:String(10-Math.round(Math.abs(d)*3))});
-   card.setAttribute('aria-label',`场景卡片 ${i+1} / 3`);
+   Object.assign(card.style,{transform:`translate3d(${radius*Math.sin(angle)}px, ${radius*(1-Math.cos(angle))}px, 0) rotate(${angle}rad)`,zIndex:String(10-Math.round(Math.abs(d)*3))});
+
   });
+  if (carousel.dataset.selected === String(selected)) return;
   carousel.dataset.selected=String(selected);indicator.setAttribute('aria-label',`场景卡片 ${selected+1} / 3`);indicator.style.setProperty('--scene-indicator-x',`${selected*5.5}px`);
  }
  function settle(target,instant=false){
@@ -61,8 +67,10 @@ export function mountSceneCarousel(page){
   frame=requestAnimationFrame(tick);
  }
  function move(delta,instant=false){settle(Math.round(position)+delta,instant);}
- carousel.addEventListener('pointerdown',e=>{if(e.button!==0)return;cancelAnimationFrame(frame);carousel.dataset.dragged='false';origin={x:e.clientX,y:e.clientY,id:e.pointerId,axis:null,start:position};});
- carousel.addEventListener('pointermove',e=>{if(!origin)return;const dx=e.clientX-origin.x,dy=e.clientY-origin.y;if(!origin.axis&&Math.hypot(dx,dy)>8)origin.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';if(origin.axis==='x'){carousel.dataset.dragged='true';carousel.setPointerCapture(e.pointerId);const scale=document.querySelector('#phone').getBoundingClientRect().width/375;position=origin.start-Math.max(-305,Math.min(305,dx/scale))/305;layout();}});
+ carousel.addEventListener('pointerdown',e=>{if(e.button!==0)return;cancelAnimationFrame(frame);frame=0;carousel.dataset.dragged='false';origin={x:e.clientX,y:e.clientY,id:e.pointerId,axis:null,start:position,scale:carousel.getBoundingClientRect().width/375};});
+ carousel.addEventListener('pointermove',e=>{if(!origin)return;const dx=e.clientX-origin.x,dy=e.clientY-origin.y;if(!origin.axis&&Math.hypot(dx,dy)>8)origin.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';if(origin.axis==='x'){carousel.dataset.dragged='true';if (!carousel.hasPointerCapture(e.pointerId)) carousel.setPointerCapture(e.pointerId);
+   position=origin.start-Math.max(-305,Math.min(305,dx/origin.scale))/305;
+   if (!frame) frame=requestAnimationFrame(()=>{frame=0;layout();});}});
  function release(e){if(!origin)return;const dx=e.clientX-origin.x,axis=origin.axis,start=origin.start;origin=null;const target=axis==='x'&&Math.abs(dx)>35?Math.round(start)+(dx<0?1:-1):Math.round(start);settle(target);}
  carousel.addEventListener('pointerup',release);carousel.addEventListener('pointercancel',()=>{if(!origin)return;const target=Math.round(origin.start);origin=null;settle(target);});
  carousel.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();move(e.key==='ArrowRight'?1:-1,true);}});

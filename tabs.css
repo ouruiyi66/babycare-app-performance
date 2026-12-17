@@ -61,3 +61,8 @@
 
 /* Match the selected Figma banner crop and shading. */
 .scene-art-center:before,.scene-art-right:before{display:none}.scene-art-right:after{background:linear-gradient(to bottom,#4b4b4b 0%,transparent 41.24%),linear-gradient(to right,rgba(0,0,0,.28),transparent 38%)}
+
+/* The strip sits over a fixed photograph. Reuse its rendered glass surface when the card moves. */
+.scene-art-center .updated-scene-strip { background: url('assets/scene-glass-center.webp') center / 100% 100%; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.scene-art-left .updated-scene-strip { background: url('assets/scene-glass-left.webp') center / 100% 100%; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.scene-art-right .updated-scene-strip { background: url('assets/scene-glass-right.webp') center / 100% 100%; -webkit-backdrop-filter: none; backdrop-filter: none; }

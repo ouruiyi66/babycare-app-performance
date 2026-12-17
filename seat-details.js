@@ -51,6 +51,15 @@ function rawProduct(el,key){
  el.style.mixBlendMode='normal';el.style.overflow='hidden';
  if(key==='52:23490')el.style.maskImage='linear-gradient(to bottom,#000 74%,transparent 84%)';
  if(['52:23802','52:23834'].includes(key))el.style.maskImage='linear-gradient(to bottom,#000 72%,transparent 80%)';
+ const combined = {'52:23963':'assets/seat-layer-detail.webp','52:23490':'assets/seat-layer-front.webp'}[key];
+ if (combined) {
+  const image = new Image();
+  image.alt = '';
+  image.decoding = 'async';
+  image.src = combined;
+  el.append(image);
+  return true;
+ }
  for(const part of geometry){const box=document.createElement('div'),im=document.createElement('img'),m=part.fill.imageTransform,t=part.t;
  im.loading='lazy';im.decoding='async';
  Object.assign(box.style,{position:'absolute',left:'0',top:'0',width:`${part.w}px`,height:`${part.h}px`,overflow:'hidden',transformOrigin:'0 0',transform:`matrix(${t[0][0]},${t[1][0]},${t[0][1]},${t[1][1]},${t[0][2]},${t[1][2]})`});
@@ -346,7 +355,11 @@ function showTiltFrame(route,index){
  ensureTiltEdgeFilter();
  const container=document.querySelector(`#${route} [data-name="产品主视觉"]`);if(!container)return;
  container.dataset.pendingTiltFrame=String(index);const frame=getTiltFrame(index);
- for(let offset=1;offset<=3;offset++){const next=index+offset;if(next<=30)getTiltFrame(next);}
+ const direction = tiltPress ? tiltPress.step : index === tiltLimits.up ? -1 : 1;
+ for (let offset = 1; offset <= 4; offset++) {
+  const next = index + direction * offset;
+  if (next >= tiltLimits.down && next <= tiltLimits.up) getTiltFrame(next);
+ }
  const paint=()=>{if(container.dataset.pendingTiltFrame!==String(index))return;let image=container.querySelector('.seat-tilt-frame');if(!image){container.replaceChildren();image=document.createElement('img');image.className='seat-tilt-frame';image.alt='';container.append(image);}container.style.maskImage="url('assets/seat-tilt-mask-figma.svg')";container.style.maskSize='100% 100%';container.style.maskRepeat='no-repeat';container.style.webkitMaskImage=container.style.maskImage;container.style.webkitMaskSize='100% 100%';container.style.webkitMaskRepeat='no-repeat';image.src=frame.src;};
  if(frame.complete&&frame.naturalWidth)paint();else frame.addEventListener('load',paint,{once:true});
 }
@@ -368,7 +381,7 @@ function startSeatTilt(button,route,target,input){
  if(tiltPress||tiltIndex===target)return false;
  const startIndex=tiltIndex,step=Math.sign(target-startIndex),distance=Math.abs(target-startIndex);
  let start=null;
- const press={button,route,input,frame:0};
+ const press={button,route,input,step,frame:0};
  tiltPress=press;
  paintTiltSelection();
  const tick=now=>{
@@ -395,7 +408,7 @@ export function enterSeatScreen(route){
  if(!route.startsWith('seat-')){tiltFrames.clear();return;}
  refreshSeatSwitches();paintSeatLevels();if(route!==lastSeatClimateRoute&&!document.querySelector('#phone').classList.contains('seat-transitioning'))revealSeatClimate(route);lastSeatClimateRoute=route;if(route==='seat-rotate'||route==='seat-rotate-set')paintSeatDirection();
  if(route==='seat-detail')getTiltFrame(tiltIndex);
- if(route==='seat-tilt'||route==='seat-tilt-set'){showTiltFrame(route,tiltIndex);paintTiltSelection();for(let i=0;i<=tiltLimits.up;i++)getTiltFrame(i);}
+ if(route==='seat-tilt'||route==='seat-tilt-set'){showTiltFrame(route,tiltIndex);paintTiltSelection();}
  if(route==='seat-marking'){
   const text=document.querySelector('#seat-marking [data-node-id="52:24296"]'),toast=document.querySelector('#seat-marking [data-node-id="52:24294"]');
   toast.getAnimations().forEach(a=>a.cancel());toast.classList.add('seat-toast');text.classList.add('seat-toast-copy');
