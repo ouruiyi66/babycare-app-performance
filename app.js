@@ -1,5 +1,5 @@
 import {animateTabChange} from './tab-motion.js';
-import {mountPrototypeState,notePrototypeRoute,resolvePrototypeRoute,applyPrototypeState,showFirstDeviceGuide,showSceneCompletionGuide,showSceneTaskGuide} from './prototype-state.js?v=feedback-20261214-1';
+import {mountPrototypeState,notePrototypeRoute,resolvePrototypeRoute,applyPrototypeState,showFirstDeviceGuide,showSceneTaskGuide} from './prototype-state.js?v=feedback-20261214-1';
 import {mountBindingScreens,wireBindingScreens,enterBindingScreen} from './binding.js?v=welcome-wave-1';
 import {mountTabScreens} from './tabs.js?v=scene-copy-restore-1';
 import {fitPhonePreview} from './preview-viewport.js?v=viewport-restore-1';
@@ -281,7 +281,6 @@ function render(afterSeatExit=false){
   updateTopBack(page,hasOverlayMotion(route));
   if(route!=='home')document.querySelector('.first-device-guide')?.remove();
   showFirstDeviceGuide(route,openCatBinding);
-  showSceneCompletionGuide(route);
   showSceneTaskGuide(route);
 }
 addEventListener('hashchange',render);

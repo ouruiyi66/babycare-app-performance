@@ -5,7 +5,7 @@ import {specs} from './assistant-map.js?v=review-1203-r3';
 const screens=specs.filter(spec=>!['09','10','10-1'].includes(spec.name));
 const byRoute=new Map(screens.map(s=>[`assistant-${s.name}`,s])),routes=Object.fromEntries(screens.map(s=>[s.id,`assistant-${s.name}`]));
 const node=(root,id)=>root.querySelector(`[data-node-id="${id}"]`);
-let timer=null,holdTimer=null,playerData=null,players=new Map(),voiceReady=null,voiceAnimations=[],transitionToken=0,typingTimer=null,photoTypeCancel=()=>{};
+let timer=null,playerData=null,players=new Map(),voiceReady=null,voiceAnimations=[],transitionToken=0,typingTimer=null,photoTypeCancel=()=>{};
 let sidebarOrigin='assistant-07',sidebarSnapshot=null,sidebarScroll=0;
 export function getAssistantSidebarOrigin(){return sidebarOrigin;}
 export function syncAssistantSidebar(from,to){
@@ -89,12 +89,37 @@ function typeQuestion(page){
 function anchorAiBackgrounds(page){
  const root=page.firstElementChild;for(const bg of root.querySelectorAll('[data-name="AI背景"]')){if(bg.closest('.assistant-scroll'))root.prepend(bg);if(bg.parentElement===root)bg.classList.add('assistant-anchored-background');}
 }
-function setupVoiceHold(page,spec){
- const link=spec.links.find(l=>l.reactions.some(r=>(r.actions||[r.action]).some(a=>a?.destinationId===routesInverse('assistant-04'))));if(!link)return;
- const target=hit(page,link.b,spec,'assistant-04','点击说话',link.id);target.classList.add('assistant-voice-hold');
- page.querySelectorAll('p,span').forEach(el=>{if(el.textContent.includes('按住说话'))el.textContent=el.textContent.replaceAll('按住说话','点击说话');});
+const composerIds={
+ '03':'I131:40522;6247:39755',
+ '06':'1:3171',
+ '07':'I131:40438;6247:38006',
+ '12':'I131:40600;6247:38006',
+ '18':'1:3195'
+};
+const replyBabyRows={
+ '06':'131:41364','12':'131:40577','13':'131:40652',
+ '14':'131:40866','15':'131:41085','18':'131:40614'
+};
+function wireComposer(page,name){
+ const input=node(page,composerIds[name]);
+ if(!input)return;
+ const voiceMode=Boolean(node(input,'1:3127'));
+ const plus=input.querySelector('[data-name="icon_36px添加"]');
+ action(plus,'assistant-13','添加照片');
+ if(voiceMode)input.querySelector('p').textContent='点击说话';
+
+ // The left field follows its label. The right switch follows the icon drawn in this variant.
+ for(const [position,target,label] of [
+  ['field',voiceMode?'assistant-04':'assistant-08',voiceMode?'点击说话':'文字输入'],
+  ['switch',voiceMode?'assistant-08':'assistant-04',voiceMode?'切换文字输入':'语音输入']
+ ]){
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='assistant-composer-'+position;
+  action(button,target,label);
+  input.append(button);
+ }
 }
-function routesInverse(route){return byRoute.get(route)?.id;}
 async function setupVoiceWave(page){
  const slot=node(page,'131:41420'),text=await fetch('assets/b2939.svg').then(r=>r.text()),svg=new DOMParser().parseFromString(text,'image/svg+xml').documentElement,ns='http://www.w3.org/2000/svg';
  const create=(tag,attrs)=>{const el=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);return el;};
@@ -116,6 +141,7 @@ function setupPhotoComposers(){
  emptyInput.querySelector('p').textContent='';
  node(empty,'I131:40778;6247:37744').replaceWith(emptyInput);
  action(emptyInput,'assistant-17','输入照片问题');
+ action(node(empty,'131:40779'),'assistant-17','键盘输入照片问题');
 
  const sendIcon=node(filledInput,'1:3148');
  const send=document.createElement('button');
@@ -148,12 +174,16 @@ export function mountAssistant(onClose){
  for(const spec of screens){
   const page=document.createElement('section');page.className='screen assistant-page';page.id=`assistant-${spec.name}`;page.hidden=true;page.dataset.nodeId=spec.id;page.setAttribute('aria-label',`AI助手频道 · ${spec.name}`);page.innerHTML=withIcons(templates[spec.name]).replace(/<img\b(?![^>]*\bloading\s*=)/gi,'<img loading="lazy" decoding="async"');const root=page.firstElementChild;root.classList.add('assistant-root');normalize(root);for(const child of root.children){if(child.className.includes('h-[119px]'))child.classList.add('assistant-fixed-header');if(child.className.includes('bottom-0')&&child.className.includes('h-[128px]'))child.classList.add('assistant-fixed-footer');}makeScroll(page,root,spec);
   if(consultationSwitch[spec.name])node(page,consultationSwitch[spec.name])?.remove();
+  if(replyBabyRows[spec.name])node(page,replyBabyRows[spec.name])?.remove();
   const textComposer={'08':'131:41472','11':'152:61023'}[spec.name];
   if(textComposer)styleTextComposer(node(page,textComposer),'assets/assistant-text-input-background.svg');
-  if(spec.name==='08')action(node(page,'131:41491'),'assistant-11','输入问题');
-  for(const link of spec.links){for(const reaction of link.reactions){if(reaction.trigger?.type!=='ON_CLICK'||['03','16','17'].includes(spec.name))continue;const to=(reaction.actions||[reaction.action]).find(a=>a?.destinationId);if(!routes[to?.destinationId])continue;if(spec.name==='22')continue;if(spec.name==='19'){if(link.id==='131:41673')swipeBack(page,spec,link);else if(link.id==='131:41695')longPress(page,spec,link);continue;}hit(page,link.b,spec,routes[to.destinationId],labelMap[spec.name]||'继续',link.id);}}
+  if(spec.name==='08'){
+   action(node(page,'131:41491'),'assistant-11','输入问题');
+   action(node(page,'131:41471'),'assistant-11','键盘输入问题');
+  }
+  for(const link of spec.links){for(const reaction of link.reactions){if(reaction.trigger?.type!=='ON_CLICK'||['03','07','12','16','17'].includes(spec.name))continue;const to=(reaction.actions||[reaction.action]).find(a=>a?.destinationId);if(!routes[to?.destinationId])continue;if(spec.name==='22')continue;if(spec.name==='19'){if(link.id==='131:41673')swipeBack(page,spec,link);else if(link.id==='131:41695')longPress(page,spec,link);continue;}hit(page,link.b,spec,routes[to.destinationId],labelMap[spec.name]||'继续',link.id);}}
   const galleryId={'13':'131:40710','14':'131:40953','15':'131:41167'}[spec.name];if(galleryId){const gallery=node(page,galleryId);gallery.style.width='335px';gallery.style.maxHeight=spec.name==='13'?'217px':'676px';gallery.style.overflowY='auto';gallery.style.scrollbarWidth='none';gallery.style.overscrollBehavior='contain';}
-  if(spec.name==='11')setupTextInput(page);if(spec.name==='03')setupVoiceHold(page,spec);if(spec.name==='02')setupLoading(page,spec.name);if(spec.name==='04'){node(page,'131:41417').style.zIndex='4';voiceReady=setupVoiceWave(page);}
+  if(spec.name==='11')setupTextInput(page);if(spec.name==='02')setupLoading(page,spec.name);if(spec.name==='04'){node(page,'131:41417').style.zIndex='4';voiceReady=setupVoiceWave(page);}
   if(['14','15'].includes(spec.name)){node(page,spec.name==='14'?'131:40945':'131:41164').style.zIndex='10';node(page,spec.name==='14'?'131:40946':'131:41165').style.zIndex='20';}
   if(spec.name==='14'){
    page.querySelectorAll('[data-assistant-route]').forEach(el=>{delete el.dataset.assistantRoute;delete el.dataset.hotspot;el.removeAttribute('role');el.removeAttribute('tabindex');el.removeAttribute('aria-label');});
@@ -180,18 +210,9 @@ export function mountAssistant(onClose){
     close.tabIndex=0;
    }
   }
-  if(['03','06','12','18'].includes(spec.name)){
-   for(const [label,target,left,width] of [['添加照片','assistant-13',32,36],['点击说话','assistant-04',72,207],['切换文字输入','assistant-08',295,60]]){
-    const control=document.createElement('button');control.type='button';control.className='assistant-hit';Object.assign(control.style,{left:`${left}px`,top:label==='添加照片'?'720px':'708px',width:`${width}px`,height:label==='添加照片'?'36px':'60px',zIndex:'35',border:0,background:'transparent'});action(control,target,label);page.append(control);
-   }
-  }
-  if(spec.name==='07'){
-   const bind=(el,to,label)=>{if(el)action(el,to,label);};
-   bind(node(page,'131:40434'),'assistant-02','看看能帮助做什么');
-   bind(node(page,'I131:40438;6247:38006;6247:34016'),'assistant-13','添加照片');
-   const photoHit=document.createElement('button');photoHit.type='button';photoHit.className='assistant-hit';Object.assign(photoHit.style,{left:'32px',top:'720px',width:'36px',height:'36px',zIndex:'30',border:'0',background:'transparent',padding:'0'});action(photoHit,'assistant-13','添加照片');page.append(photoHit);
-   bind(node(page,'1:3118'),'assistant-04','语音输入');
-  }
+  wireComposer(page,spec.name);
+  if(spec.name==='07')action(node(page,'131:40434'),'assistant-02','看看能帮助做什么');
+  if(spec.name==='13')action(node(page,'1:3118'),'assistant-04','语音输入');
   anchorAiBackgrounds(page);
   setupSidebar(page,spec);
   if(spec.name==='21')node(page,'131:41889').style.isolation='isolate';
@@ -216,7 +237,7 @@ export function mountAssistant(onClose){
 }
 async function animateLoading(page){const slot=page.querySelector('.assistant-lottie');if(!slot)return;const data=await playerData;if(page.hidden||!data||!window.lottie)return;let player=players.get(page.id);if(!player){player=window.lottie.loadAnimation({container:slot,renderer:'svg',loop:true,autoplay:false,animationData:structuredClone(data),rendererSettings:{preserveAspectRatio:'xMidYMid slice'}});player.setSubframe(false);player.addEventListener('enterFrame',e=>slot.dataset.frame=String(Math.floor(e.currentTime)));players.set(page.id,player);}if(matchMedia('(prefers-reduced-motion: reduce)').matches)player.goToAndStop(0,true);else player.goToAndPlay(0,true);}
 export function enterAssistantScreen(route){
- clearTimeout(timer);clearTimeout(holdTimer);clearTimeout(typingTimer);photoTypeCancel();document.querySelectorAll('.assistant-page[data-typing]').forEach(p=>{p.inert=false;delete p.dataset.typing;p.removeAttribute('aria-busy');});document.querySelectorAll('.assistant-page[data-typing]').forEach(p=>delete p.dataset.typing);voiceAnimations.forEach(a=>a.cancel());voiceAnimations=[];for(const [id,p]of players)if(id!==route)p.pause();
+ clearTimeout(timer);clearTimeout(typingTimer);photoTypeCancel();document.querySelectorAll('.assistant-page[data-typing]').forEach(p=>{p.inert=false;delete p.dataset.typing;p.removeAttribute('aria-busy');});document.querySelectorAll('.assistant-page[data-typing]').forEach(p=>delete p.dataset.typing);voiceAnimations.forEach(a=>a.cancel());voiceAnimations=[];for(const [id,p]of players)if(id!==route)p.pause();
  const spec=byRoute.get(route);if(!spec)return;const page=document.getElementById(route),scroll=page.querySelector('.assistant-scroll'),restored=page.dataset.sidebarRestoreScroll!==undefined;if(scroll){scroll.scrollTop=Number(page.dataset.sidebarRestoreScroll??page.dataset.initialScroll??0);delete page.dataset.sidebarRestoreScroll;if(spec.name==='03'){const last=node(page,'131:40520'),plane=scroll.querySelector('.assistant-plane');if(last&&plane){const scale=document.querySelector('#phone').getBoundingClientRect().width/375;const bottom=(last.getBoundingClientRect().bottom-scroll.getBoundingClientRect().top)/scale+scroll.scrollTop;plane.style.height=`${Math.max(scroll.clientHeight,bottom+20)}px`;plane.style.overflow='hidden';if(!restored)scroll.scrollTop=scroll.scrollHeight;}}}
  if(scroll&&['06','12','18'].includes(spec.name)){
   const plane=scroll.querySelector('.assistant-plane'),bounds=scroll.getBoundingClientRect(),scale=document.querySelector('#phone').getBoundingClientRect().width/375||1;
@@ -258,8 +279,8 @@ function transitionPhotoReply(from,to,swap){
  for(const {target,rect}of sent){const el=node(page,target);if(!el||!rect)continue;const end=el.getBoundingClientRect();el.animate([{translate:`${(rect.x-end.x)/scale}px ${(rect.y-end.y)/scale}px`,opacity:.7,scale:'.96'},{translate:'0 0',opacity:1,scale:'1'}],{duration:380,easing:'cubic-bezier(.2,.75,.25,1)'});}
  const fade=ghost.animate([{opacity:1},{opacity:0}],{duration:260,easing:'ease-out'});fade.finished.finally(()=>ghost.remove());
  const reply=node(page,'131:40606');reply.animate([{opacity:0,clipPath:'inset(0 0 96% 0)',translate:'0 14px'},{opacity:1,clipPath:'inset(0 0 0 0)',translate:'0 0'}],{delay:420,duration:620,fill:'backwards',easing:'cubic-bezier(.2,.65,.2,1)'});
- // Thinking header, baby context, answer, then each list row arrive in order.
- const parts=[node(page,'131:40608'),node(page,'131:40614'),node(page,'131:40622'),node(page,'131:40624'),...node(page,'131:40625').children,node(page,'131:40626'),node(page,'131:40631')];
+ // Thinking header, answer, and list rows arrive in order.
+ const parts=[node(page,'131:40608'),node(page,'131:40622'),node(page,'131:40624'),...node(page,'131:40625').children,node(page,'131:40626'),node(page,'131:40631')];
  parts.forEach((el,i)=>moveIn(el,8,{duration:360,delay:460+i*90}));
  return true;
 }

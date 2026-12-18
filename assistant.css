@@ -50,3 +50,17 @@
   border:0; padding:0; background:transparent; border-radius:50%; cursor:pointer;
 }
 .assistant-page .assistant-photo-send > div { position:relative; inset:auto; width:24px; height:24px; }
+
+.assistant-composer-field, .assistant-composer-switch {
+  position: absolute;
+  top: 0;
+  height: 60px;
+  border: 0;
+  padding: 0;
+  border-radius: 32px;
+  background: transparent;
+  cursor: pointer;
+}
+.assistant-composer-field { left: 52px; width: 207px; }
+.assistant-composer-switch { right: 0; width: 60px; }
+.assistant-page [data-name="键盘"].assistant-action { cursor: pointer; }

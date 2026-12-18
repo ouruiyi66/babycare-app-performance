@@ -1,13 +1,13 @@
 import {withIcons} from './embedded-art.js';
 const BOUND='prototype-cat-bound',EXPERIENCED='scene-channel-complete';
-const SCENE_STAGE='babycare-test:scene-guide-stage',SCENE_GUIDE_PENDING='babycare-test:scene-completion-guide-pending';
+const SCENE_STAGE='babycare-test:scene-guide-stage';
 export function sceneGuideStage(){const template=localStorage.getItem('babycare-test:scene-task-template')==='1',custom=localStorage.getItem('babycare-test:scene-task-custom')==='1';if(template&&custom)return 2;return template||localStorage.getItem(SCENE_STAGE)==='1'?1:0;}
 const SCENE_TASK_TEMPLATE='babycare-test:scene-task-template',SCENE_TASK_CUSTOM='babycare-test:scene-task-custom',SCENE_TASK_PENDING='babycare-test:scene-task-guide-pending';
 function sceneTaskDone(key){if(localStorage.getItem(key)==='1')return true;const stage=sceneGuideStage();return stage===2||(key===SCENE_TASK_TEMPLATE&&stage===1);}
 function markSceneTask(key,other){
  if(sceneTaskDone(key))return;
  const otherDone=sceneTaskDone(other);localStorage.setItem(key,'1');
- if(otherDone){localStorage.setItem(other,'1');localStorage.setItem(SCENE_STAGE,'2');sessionStorage.setItem(EXPERIENCED,'1');sessionStorage.removeItem(SCENE_TASK_PENDING);sessionStorage.setItem(SCENE_GUIDE_PENDING,'1');}
+ if(otherDone){localStorage.setItem(other,'1');localStorage.setItem(SCENE_STAGE,'2');sessionStorage.setItem(EXPERIENCED,'1');sessionStorage.removeItem(SCENE_TASK_PENDING);}
  else {if(key===SCENE_TASK_TEMPLATE)localStorage.setItem(SCENE_STAGE,'1');sessionStorage.setItem(SCENE_TASK_PENDING,other===SCENE_TASK_CUSTOM?'create':'template');}
 }
 export function markSceneTemplateCreated(){markSceneTask(SCENE_TASK_TEMPLATE,SCENE_TASK_CUSTOM);}
@@ -121,13 +121,6 @@ export function showFirstDeviceGuide(route,onConnect){
   });
   next.focus({preventScroll:true});
  }
-}
-export function showSceneCompletionGuide(route){
- if(!route||route.endsWith('-toast')||sessionStorage.getItem(SCENE_GUIDE_PENDING)!=='1')return;
- const phone=document.querySelector('#phone');if(!phone||phone.querySelector('.first-device-guide'))return;
- const guide=document.createElement('div');guide.className='first-device-guide';guide.setAttribute('role','dialog');guide.setAttribute('aria-modal','true');guide.setAttribute('aria-label','探索更多功能');
- guide.innerHTML=withIcons('<div class="first-device-guide-content"><p>试着和AI助手聊一聊，<br>或前往「我的」看看吧</p><img class="first-device-guide-underline" src="assets/home-guide-underline.svg" alt=""><button type="button">我知道了</button></div>');
- phone.append(guide);guide.querySelector('button').addEventListener('click',()=>{sessionStorage.removeItem(SCENE_GUIDE_PENDING);guide.remove();});
 }
 export function mountPrototypeState(){
  const phone=document.querySelector('#phone');
