@@ -138,12 +138,93 @@ function revealSeatClimate(route){
   : [{opacity:0},{opacity:1}];
  image.animate(keyframes,{duration:650,easing:'cubic-bezier(.2,.7,.25,1)'});
 }
-function paintSeatLevels(){const state=readSeatControls();for(const page of document.querySelectorAll('[data-seat-level-key]')){const level=Number(state[page.dataset.seatLevelKey]||0),previous=page.querySelector('.seat-level-selected'),next=page.querySelector(`[data-seat-level="${level}"]`);let delta=0;if(previous&&next&&previous!==next&&!page.hidden){const a=previous.getBoundingClientRect(),b=next.getBoundingClientRect();if(b.width)delta=(a.left-b.left)*next.offsetWidth/b.width;}page.querySelectorAll('[data-seat-level]').forEach(el=>{const selected=Number(el.dataset.seatLevel)===level;el.classList.toggle('seat-level-selected',selected);el.setAttribute('aria-pressed',String(selected));});if(delta&&!matchMedia('(prefers-reduced-motion: reduce)').matches)next.animate([{transform:`translateX(${delta}px)`},{transform:'translateX(0)'}],{duration:260,easing:'cubic-bezier(.2,.7,.25,1)',pseudoElement:'::before'});const badge=page.querySelector('[data-seat-level-badge]');if(badge){badge.textContent=level?String(level):'';badge.style.visibility=level?'visible':'hidden';}const glow=page.querySelector('.seat-climate-effect');if(glow)glow.style.opacity=level?'1':'0';const toggle=page.querySelector('[data-seat-climate-toggle]');if(toggle){toggle.setAttribute('aria-pressed',String(level>0));toggle.setAttribute('aria-label',`${level?'关闭':'开启'}${page.dataset.seatLevelKey==='vent'?'通风':'加热'}`);}}}
-function setupSeatLevels(frame,built,page){const config=levelFrames[frame.id];if(!config)return;page.dataset.seatLevelKey=config.key;
- config.ids.forEach((id,index)=>{const el=built.elements.get(id);if(!el)return;delete el.dataset.seatRoute;el.dataset.seatLevel=String(index+1);el.classList.add('seat-action','seat-level-option');el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',`${config.key==='vent'?'通风':'加热'}${index+1}档`);const activate=event=>{event.stopPropagation();const state=readSeatControls(),level=index+1;writeSeatControls({[config.key]:level,...(level?{[`${config.key}Last`]:level}:{})});paintSeatLevels();if(level&&page.id!==config.on)location.replace('#'+config.on);else if(level&&!Number(state[config.key]||0))revealSeatClimate(page.id);};el.addEventListener('click',activate);el.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activate(event);}});});
- if(config.badge){const badge=built.elements.get(config.badge);if(badge)badge.dataset.seatLevelBadge='';}
+const seatClimateLabels={vent:'通风',heat:'加热'};
+const nextSeatLevel=level=>(level+1)%4;
+function paintSeatLevels(){
+ const state=readSeatControls();
+ for(const page of document.querySelectorAll('[data-seat-level-key]')){
+  const key=page.dataset.seatLevelKey;
+  const level=Number(state[key]||0);
+  const previous=page.querySelector('.seat-level-selected');
+  const next=page.querySelector(`[data-seat-level="${level}"]`);
+  let delta=0;
+  if(previous&&next&&previous!==next&&!page.hidden){
+   const start=previous.getBoundingClientRect(),end=next.getBoundingClientRect();
+   if(end.width)delta=(start.left-end.left)*next.offsetWidth/end.width;
+  }
+  page.querySelectorAll('[data-seat-level]').forEach(el=>{
+   const selected=Number(el.dataset.seatLevel)===level;
+   el.classList.toggle('seat-level-selected',selected);
+   el.setAttribute('aria-pressed',String(selected));
+  });
+  if(delta&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   next.animate([{transform:`translateX(${delta}px)`},{transform:'translateX(0)'}],{
+    duration:260,easing:'cubic-bezier(.2,.7,.25,1)',pseudoElement:'::before'
+   });
+  }
+  const badge=page.querySelector('[data-seat-level-badge]');
+  if(badge){
+   badge.textContent=level?String(level):'';
+   badge.style.visibility=level?'visible':'hidden';
+  }
+  const glow=page.querySelector('.seat-climate-effect');
+  if(glow)glow.style.opacity=level?'1':'0';
+  const toggle=page.querySelector('[data-seat-climate-toggle]');
+  if(toggle){
+   const nextLevel=nextSeatLevel(level);
+   const currentLabel=level?`${level}档`:'关闭';
+   const nextLabel=nextLevel?`切换到${nextLevel}档`:'关闭';
+   toggle.setAttribute('aria-label',`${seatClimateLabels[key]}，当前${currentLabel}，点击${nextLabel}`);
+  }
+ }
+}
+function setupSeatLevels(frame,built,page){
+ const config=levelFrames[frame.id];
+ if(!config)return;
+ const {key,on}=config;
+ page.dataset.seatLevelKey=key;
+
+ function selectLevel(level,current){
+  writeSeatControls({[key]:level,[`${key}Last`]:level||current});
+  paintSeatLevels();
+  if(level&&page.id!==on)location.replace('#'+on);
+  else if(level&&!current)revealSeatClimate(page.id);
+ }
+ function bindLevelControl(el,action){
+  delete el.dataset.seatRoute;
+  el.classList.add('seat-action');
+  el.tabIndex=0;
+  el.setAttribute('role','button');
+  el.addEventListener('click',event=>{
+   event.stopPropagation();
+   action(Number(readSeatControls()[key]||0));
+  });
+  el.addEventListener('keydown',event=>{
+   if(event.key!=='Enter'&&event.key!==' ')return;
+   event.preventDefault();
+   el.click();
+  });
+ }
+
+ config.ids.forEach((id,index)=>{
+  const el=built.elements.get(id);
+  if(!el)return;
+  const level=index+1;
+  el.dataset.seatLevel=String(level);
+  el.classList.add('seat-level-option');
+  el.setAttribute('aria-label',`${seatClimateLabels[key]}${level}档`);
+  bindLevelControl(el,current=>selectLevel(level,current));
+ });
+ if(config.badge){
+  const badge=built.elements.get(config.badge);
+  if(badge)badge.dataset.seatLevelBadge='';
+ }
  if(config.glow)built.elements.get(config.glow)?.classList.add('seat-climate-effect');
- const toggle=built.elements.get(config.icon);if(toggle){delete toggle.dataset.seatRoute;toggle.dataset.seatClimateToggle='';toggle.classList.add('seat-action');toggle.tabIndex=0;toggle.setAttribute('role','button');const activate=event=>{event.stopPropagation();const state=readSeatControls(),current=Number(state[config.key]||0),level=current?0:1;writeSeatControls({[config.key]:level,...(current?{[`${config.key}Last`]:current}:{})});paintSeatLevels();if(level&&page.id!==config.on)location.replace('#'+config.on);else if(level&&!Number(state[config.key]||0))revealSeatClimate(page.id);};toggle.addEventListener('click',activate);toggle.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();activate(event);}});}
+ const toggle=built.elements.get(config.icon);
+ if(toggle){
+  toggle.dataset.seatClimateToggle='';
+  bindLevelControl(toggle,current=>selectLevel(nextSeatLevel(current),current));
+ }
 }
 const directions={forward:0,left:90,reverse:180,right:-90};
 let seatDirectionAngle=directions[readSeatControls().direction]??0;
