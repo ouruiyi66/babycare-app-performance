@@ -49,6 +49,7 @@ export function applyPrototypeState(){
 const homeGuidePending='babycare-test:home-guide-pending';
 const homeGuideSeen='babycare-test:home-guide-seen';
 const homeGuideStep='babycare-test:home-guide-step';
+let cancelHomeGuideReveal=()=>{};
 const homeGuideHotspots=`
   <img class="home-guide-mask" src="assets/home-guide-hotspots-mask.svg" alt="">
   <span class="hotspot-marker home-guide-spot home-guide-cat-spot"></span>
@@ -75,6 +76,7 @@ export function showFirstDeviceGuide(route,onConnect){
  const eligible=route==='home'&&overallState()===0&&
    sessionStorage.getItem(homeGuidePending)==='1'&&sessionStorage.getItem(homeGuideSeen)!=='1';
  if(!eligible){
+  cancelHomeGuideReveal();
   if(existing){existing.remove();home.inert=false;}
   return;
  }
@@ -85,10 +87,12 @@ export function showFirstDeviceGuide(route,onConnect){
  guide.setAttribute('aria-modal','true');
  guide.setAttribute('aria-labelledby','home-guide-title');
  home.querySelector('.scroll-content').scrollTop=0;
- home.inert=true;
+ guide.hidden=true;
  phone.append(guide);
 
  function showConnect(){
+  guide.hidden=false;
+  home.inert=true;
   guide.dataset.step='connect';
   guide.innerHTML=withIcons(homeGuideConnect);
   guide.setAttribute('aria-describedby','home-guide-description');
@@ -119,7 +123,27 @@ export function showFirstDeviceGuide(route,onConnect){
    sessionStorage.setItem(homeGuideStep,'connect');
    showConnect();
   });
-  next.focus({preventScroll:true});
+  function revealAfterPreview(){
+   const timer=setTimeout(()=>{
+    cancelHomeGuideReveal=()=>{};
+    guide.hidden=false;
+    home.inert=true;
+    next.focus({preventScroll:true});
+   },500);
+   cancelHomeGuideReveal=()=>clearTimeout(timer);
+  }
+
+  // Start the delay when the homepage is no longer covered by the loader.
+  const startup=document.getElementById('media-startup');
+  if(startup){
+   const observer=new MutationObserver(()=>{
+    if(startup.isConnected)return;
+    observer.disconnect();
+    revealAfterPreview();
+   });
+   observer.observe(startup.parentNode,{childList:true});
+   cancelHomeGuideReveal=()=>observer.disconnect();
+  }else revealAfterPreview();
  }
 }
 export function mountPrototypeState(){

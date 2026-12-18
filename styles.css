@@ -105,8 +105,15 @@ body:has(#phone > [data-route-overlay]:not([hidden]), #phone > .first-device-gui
 .home-guide-bind { left: 81px; top: 318px; width: 214px; height: 257px; border-radius: 26px; }
 .home-guide button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 @media (prefers-reduced-motion: no-preference) {
+  .home-guide[data-step="hotspots"]:not([hidden]) {
+    animation: home-guide-reveal .4s cubic-bezier(.25,.75,.25,1) both;
+  }
   .home-guide-spot { animation: home-guide-flash .52s ease-in-out; }
   .home-guide-arrow-connect { animation: home-guide-point .3s ease-out; }
+}
+@keyframes home-guide-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 @keyframes home-guide-flash {
   0%,100% { opacity: 1; }
