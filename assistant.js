@@ -1,4 +1,4 @@
-import {withIcons} from './embedded-art.js';
+import {artwork,withIcons} from './embedded-art.js';
 import {typePreset} from './typing-effect.js';
 import templates from './assistant-templates.js?v=mobile-opt-1';
 import {specs} from './assistant-map.js?v=review-1203-r3';
@@ -109,6 +109,14 @@ export function mountAssistant(onClose){
  for(const spec of screens){
   const page=document.createElement('section');page.className='screen assistant-page';page.id=`assistant-${spec.name}`;page.hidden=true;page.dataset.nodeId=spec.id;page.setAttribute('aria-label',`AI助手频道 · ${spec.name}`);page.innerHTML=withIcons(templates[spec.name]).replace(/<img\b(?![^>]*\bloading\s*=)/gi,'<img loading="lazy" decoding="async"');const root=page.firstElementChild;root.classList.add('assistant-root');normalize(root);for(const child of root.children){if(child.className.includes('h-[119px]'))child.classList.add('assistant-fixed-header');if(child.className.includes('bottom-0')&&child.className.includes('h-[128px]'))child.classList.add('assistant-fixed-footer');}makeScroll(page,root,spec);
   if(consultationSwitch[spec.name])node(page,consultationSwitch[spec.name])?.remove();
+  const textComposer={'08':'131:41472','11':'152:61023'}[spec.name];
+  if(textComposer){
+   const composer=node(page,textComposer);
+   composer.classList.add('assistant-text-composer');
+   const [background,glow]=composer.querySelectorAll('img');
+   background.src=artwork('assets/assistant-text-input-background.svg');
+   glow.src=artwork('assets/assistant-text-input-glow.svg');
+  }
   if(spec.name==='08')action(node(page,'131:41491'),'assistant-11','输入问题');
   for(const link of spec.links){for(const reaction of link.reactions){if(reaction.trigger?.type!=='ON_CLICK'||spec.name==='03')continue;const to=(reaction.actions||[reaction.action]).find(a=>a?.destinationId);if(!routes[to?.destinationId])continue;if(spec.name==='22')continue;if(spec.name==='19'){if(link.id==='131:41673')swipeBack(page,spec,link);else if(link.id==='131:41695')longPress(page,spec,link);continue;}hit(page,link.b,spec,routes[to.destinationId],labelMap[spec.name]||'继续',link.id);}}
   const galleryId={'13':'131:40710','14':'131:40953','15':'131:41167'}[spec.name];if(galleryId){const gallery=node(page,galleryId);gallery.style.width='335px';gallery.style.maxHeight=spec.name==='13'?'217px':'676px';gallery.style.overflowY='auto';gallery.style.scrollbarWidth='none';gallery.style.overscrollBehavior='contain';}

@@ -28,3 +28,11 @@
 .assistant-sidebar-panel{background:linear-gradient(to bottom,#e4eefc 0%,#f3f8fc 28%,#f7f7f7 100%)}
 .assistant-toolbar-button { position:relative; background:transparent; }
 .assistant-toolbar-button > .assistant-toolbar-art { display:block; width:100%; height:100%; pointer-events:none; }
+
+/* Figma's 100px composer without a consultation switch. The input stays 20px above the keyboard. */
+.assistant-page .assistant-text-composer,
+.assistant-page .assistant-text-composer > :not([data-name="Input"]) { height: 100px; }
+.assistant-page .assistant-text-composer > [data-name="Input"] { top: 20px; }
+.assistant-page :is([data-node-id="131:41508"],[data-node-id="152:61059"]) { top: 202px; }
+.assistant-page :is([data-node-id="131:41498"],[data-node-id="152:61049"]) { top: 256px; }
+.assistant-page :is([data-node-id="131:41501"],[data-node-id="152:61052"]) { top: 310px; }
