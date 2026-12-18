@@ -71,6 +71,23 @@ body:has(#phone > [data-route-overlay]:not([hidden]), #phone > .first-device-gui
  .scene-custom-overlay,.scene-period-overlay,.scene-delay-overlay,.channel-delete-dialog):not([hidden]))
  .preview-shortcuts{visibility:hidden}
 
+/* Shared Figma homepage artwork behind both guide steps. */
+#home[data-guide-art] .home-bg {
+  content: url('assets/home-guide-base.svg');
+}
+#home[data-guide-art] .home-glow {
+  content: url('assets/home-guide-base-texture.svg');
+}
+#home[data-guide-art] .explore-pattern { display: block; }
+#home[data-guide-art="hotspots"] .explore-pattern {
+  content: url('assets/home-guide-explore-hotspots.svg');
+}
+#home[data-guide-art] .home-header .pill {
+  background: #fff9 center / 24px 24px no-repeat;
+}
+#home[data-guide-art] .home-header .pill:first-child { background-image: url('assets/home-guide-notice.svg'); }
+#home[data-guide-art] .home-header .pill:last-child { background-image: url('assets/home-guide-add.svg'); }
+
 .home-guide {
   position: absolute;
   inset: 0;
@@ -78,31 +95,53 @@ body:has(#phone > [data-route-overlay]:not([hidden]), #phone > .first-device-gui
   touch-action: manipulation;
   color: white;
 }
-.home-guide img, .home-guide p { position: absolute; pointer-events: none; }
-.home-guide img { display: block; }
+.home-guide img { position: absolute; display: block; pointer-events: none; }
+.home-guide-chrome { position: absolute; inset: 0; pointer-events: none; }
+.home-guide-time { left: 24px; top: 17px; }
+.home-guide-indicator {
+  position: absolute;
+  left: 121px;
+  top: 794px;
+  width: 134px;
+  height: 5px;
+  background: black;
+  border-radius: 100px;
+}
 .home-guide-mask { inset: 0; }
 .home-guide p {
-  left: 77px;
   margin: 0;
   font: 700 20px/30px DesignHeading, "PingFang SC", sans-serif;
   white-space: nowrap;
+  pointer-events: none;
 }
-.home-guide[data-step="hotspots"] p { top: 624px; }
-.home-guide[data-step="connect"] p { top: 230px; }
-.home-guide[data-step="connect"] #home-guide-description { top: 273px; }
+.home-guide[data-step="hotspots"] #home-guide-title { position: absolute; left: 77px; top: 616px; }
+.home-guide-connect-copy {
+  position: absolute;
+  left: 184px;
+  top: 598px;
+  translate: -50% 0;
+  text-align: center;
+  pointer-events: none;
+}
 .home-guide-spot { top: 721px; width: 53px; height: 45px; border-radius: 22px; }
 .home-guide-cat-spot { left: 91px; top: 327px; width: 194px; height: 238px; }
 .home-guide-scenes-spot { left: 123px; }
 .home-guide-ai-spot { left: 198px; }
 .home-guide-profile-spot { left: 275px; }
-.home-guide-arrow-card { left: 66.75px; top: 574.63px; }
-.home-guide-arrow-tabs { left: 297.2px; top: 654.4px; transform: rotate(176.64deg); }
-.home-guide-underline { left: 78.73px; top: 255.12px; }
-.home-guide-sparkle { left: 206px; top: 222px; }
-.home-guide-arrow-connect { left: 51.2px; top: 252px; transform: rotate(-16.7deg); }
+.home-guide-arrow-card { left: 47.47px; top: 574.93px; }
+.home-guide-arrow-tabs, .home-guide-arrow-connect {
+  position: absolute;
+  transform: rotate(176.64deg);
+  pointer-events: none;
+}
+.home-guide-arrow-tabs { left: 298.41px; top: 655.38px; width: 14.499px; height: 48.5px; }
+.home-guide-arrow-tabs img { left: -10.53px; top: -1.07px; }
+.home-guide-arrow-connect { left: 302.19px; top: 569.13px; width: 15.955px; height: 60.955px; }
+.home-guide-arrow-connect img { left: -5.64px; top: -1.34px; }
 .home-guide-next, .home-guide-bind { position: absolute; background: transparent; }
 .home-guide-next { inset: 0; }
 .home-guide-bind { left: 81px; top: 318px; width: 214px; height: 257px; border-radius: 26px; }
+.home-guide:focus { outline: none; }
 .home-guide button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
 @media (prefers-reduced-motion: no-preference) {
   .home-guide[data-step="hotspots"]:not([hidden]) {

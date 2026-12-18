@@ -50,26 +50,38 @@ const homeGuidePending='babycare-test:home-guide-pending';
 const homeGuideSeen='babycare-test:home-guide-seen';
 const homeGuideStep='babycare-test:home-guide-step';
 let cancelHomeGuideReveal=()=>{};
+const homeGuideChrome=`
+  <div class="home-guide-chrome" aria-hidden="true">
+    <img class="home-guide-time" src="assets/home-guide-status-time.svg" alt="">
+    <img class="cellular" src="assets/home-guide-status-cellular.svg" alt="">
+    <img class="wifi" src="assets/home-guide-status-wifi.svg" alt="">
+    <img class="battery" src="assets/home-guide-status-battery-outline.svg" alt="">
+    <img class="capacity" src="assets/home-guide-status-battery-fill.svg" alt="">
+    <img class="cap" src="assets/home-guide-status-battery-cap.svg" alt="">
+    <span class="home-guide-indicator"></span>
+  </div>`;
 const homeGuideHotspots=`
-  <img class="home-guide-mask" src="assets/home-guide-hotspots-mask.svg" alt="">
+  ${homeGuideChrome}
   <span class="hotspot-marker home-guide-spot home-guide-cat-spot"></span>
   <span class="hotspot-marker home-guide-spot home-guide-scenes-spot"></span>
   <span class="hotspot-marker home-guide-spot home-guide-ai-spot"></span>
   <span class="hotspot-marker home-guide-spot home-guide-profile-spot"></span>
+  <img class="home-guide-mask" src="assets/home-guide-hotspots-mask.svg" alt="">
   <p id="home-guide-title">浅蓝色区域代表功能可点击</p>
   <img class="home-guide-arrow-card" src="assets/home-guide-hotspots-arrow-card.svg" alt="">
-  <img class="home-guide-arrow-tabs" src="assets/home-guide-hotspots-arrow-tabs.svg" alt="">
+  <span class="home-guide-arrow-tabs"><img src="assets/home-guide-hotspots-arrow-tabs.svg" alt=""></span>
   <button class="home-guide-next" type="button" aria-label="继续新手引导"></button>`;
 const homeGuideConnect=`
+  ${homeGuideChrome}
   <img class="home-guide-mask" src="assets/home-guide-connect-mask.svg" alt="">
-  <p id="home-guide-title">连接第一台设备</p>
-  <p id="home-guide-description">开启设备控制与智能场景体验</p>
-  <img class="home-guide-underline" src="assets/home-guide-connect-underline.svg" alt="">
-  <img class="home-guide-sparkle" src="assets/home-guide-connect-sparkle.svg" alt="">
-  <img class="home-guide-arrow-connect" src="assets/home-guide-connect-arrow.svg" alt="">
+  <div class="home-guide-connect-copy">
+    <p id="home-guide-title">点击卡片</p>
+    <p id="home-guide-description">连接你的第一台智能设备</p>
+  </div>
+  <span class="home-guide-arrow-connect"><img src="assets/home-guide-connect-arrow.svg" alt=""></span>
   <button class="home-guide-bind" type="button" aria-label="连接 AI 智能玩具猫"></button>`;
 
-export function showFirstDeviceGuide(route,onConnect){
+export function showFirstDeviceGuide(route,onConnect,centerCatCard){
  const home=document.querySelector('#home');
  const phone=document.querySelector('#phone');
  const existing=phone.querySelector('.home-guide');
@@ -77,12 +89,17 @@ export function showFirstDeviceGuide(route,onConnect){
    sessionStorage.getItem(homeGuidePending)==='1'&&sessionStorage.getItem(homeGuideSeen)!=='1';
  if(!eligible){
   cancelHomeGuideReveal();
-  if(existing){existing.remove();home.inert=false;}
+  if(existing){
+   existing.remove();
+   home.inert=false;
+   delete home.dataset.guideArt;
+  }
   return;
  }
  if(existing)return;
  const guide=document.createElement('div');
  guide.className='home-guide';
+ guide.tabIndex=-1;
  guide.setAttribute('role','dialog');
  guide.setAttribute('aria-modal','true');
  guide.setAttribute('aria-labelledby','home-guide-title');
@@ -90,10 +107,19 @@ export function showFirstDeviceGuide(route,onConnect){
  guide.hidden=true;
  phone.append(guide);
 
- function showConnect(){
-  guide.hidden=false;
+ function showGuide(step){
+  if(guide.hidden){
+   home.querySelector('.scroll-content').scrollTop=0;
+   centerCatCard();
+  }
+  home.dataset.guideArt=step;
   home.inert=true;
-  guide.dataset.step='connect';
+  guide.dataset.step=step;
+  guide.hidden=false;
+ }
+
+ function showConnect(){
+  showGuide('connect');
   guide.innerHTML=withIcons(homeGuideConnect);
   guide.setAttribute('aria-describedby','home-guide-description');
   const bind=guide.querySelector('button');
@@ -103,6 +129,7 @@ export function showFirstDeviceGuide(route,onConnect){
    sessionStorage.removeItem(homeGuideStep);
    guide.remove();
    home.inert=false;
+   delete home.dataset.guideArt;
    onConnect();
   });
   bind.focus({preventScroll:true});
@@ -126,9 +153,8 @@ export function showFirstDeviceGuide(route,onConnect){
   function revealAfterPreview(){
    const timer=setTimeout(()=>{
     cancelHomeGuideReveal=()=>{};
-    guide.hidden=false;
-    home.inert=true;
-    next.focus({preventScroll:true});
+    showGuide('hotspots');
+    guide.focus({preventScroll:true});
    },500);
    cancelHomeGuideReveal=()=>clearTimeout(timer);
   }
