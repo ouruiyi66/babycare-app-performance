@@ -1,5 +1,5 @@
 const storageKey='babycare-test:assistant-conversation';
-const replyInterval=800;
+const replyGap=450;
 const prompts={
  help:'看看能帮助做什么？',
  text:'睡觉出汗多是缺钙吗？',
@@ -40,7 +40,7 @@ export function createAssistantConversation(){
  scroll.setAttribute('aria-label','对话内容，可上下滚动');
  scroll.tabIndex=0;
 
- let turns=readTurns(),history=[],activePage,replyTimer;
+ let turns=readTurns(),history=[],activePage,replyTimer,newQuestion;
  const answers=new Map();
  const seed=route=>{
   if(turns.length)return;
@@ -55,7 +55,10 @@ export function createAssistantConversation(){
   article.className='assistant-turn';
   article.dataset.kind=kind;
   article.dataset.replyAt=String(readyAt);
-  const question=message('assistant-question',prompts[kind]);
+  const question=message('assistant-question');
+  const prompt=document.createElement('p');
+  prompt.textContent=prompts[kind];
+  question.append(prompt);
   question.setAttribute('aria-label',kind==='voice'?`语音消息：${prompts[kind]}`:`你的消息：${prompts[kind]}`);
   if(kind==='photo'){
    const image=document.querySelector('#assistant-17 [data-node-id="131:40821"] img');
@@ -70,6 +73,7 @@ export function createAssistantConversation(){
   reply.dataset.pending='';
   article.append(question,reply);
   scroll.append(article);
+  return question;
  }
  function answer(kind){
   if(!answers.has(kind)){
@@ -124,19 +128,26 @@ export function createAssistantConversation(){
   const root=page.querySelector('.assistant-root')||page;
   if(scroll.parentElement!==root)root.append(scroll);
   settle();
-  if(changed)scroll.scrollTop=scroll.scrollHeight;
+  if(changed||newQuestion)scroll.scrollTop=scroll.scrollHeight;
+  if(newQuestion&&['assistant-06','assistant-12','assistant-18'].includes(page.id)){
+   const kind=newQuestion.parentElement.dataset.kind;
+   if(kind!=='photo'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    newQuestion.animate([{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],{duration:300,easing:'ease-out'});
+   }
+   newQuestion=undefined;
+  }
  }
- function send(page,kind){
+ function send(kind){
   if(!turns.length){
    turns=history.map(kind=>({kind,readyAt:0}));
    turns.forEach(appendTurn);
   }
-  const turn={kind,readyAt:Math.max(Date.now(),turns.at(-1)?.readyAt||0)+replyInterval};
+  const replyDelay=kind==='voice'?2600:1800;
+  const readyAt=Math.max(Date.now()+replyDelay,(turns.at(-1)?.readyAt||0)+replyGap);
+  const turn={kind,readyAt};
   turns.push(turn);
   save();
-  appendTurn(turn);
-  show(page);
-  scroll.scrollTop=scroll.scrollHeight;
+  newQuestion=appendTurn(turn);
  }
  function reset(){
   clearTimeout(replyTimer);
@@ -145,6 +156,7 @@ export function createAssistantConversation(){
   scroll.replaceChildren();
   turns=[];
   history=[];
+  newQuestion=undefined;
   save();
  }
  turns.forEach(appendTurn);
