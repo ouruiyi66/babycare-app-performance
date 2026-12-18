@@ -10,6 +10,20 @@
 #media-startup progress::-moz-progress-bar{background:#e10042}
 #media-startup button{margin-top:20px;padding:8px 16px;min-height:44px;appearance:none;-webkit-appearance:none;border:0;outline:0;box-shadow:none;background:transparent;text-decoration:underline;text-underline-offset:3px;color:#615953;font:inherit;font-size:14px;cursor:pointer}
 #media-startup button:focus-visible{text-decoration-thickness:2px}
+#media-startup .startup-tips{width:min(288px,calc(100vw - 40px));margin-top:24px;color:#66615e;font-size:13px;line-height:20px}
+#media-startup .startup-tips h2{margin:0 0 6px;color:#4b4642;font-size:14px;font-weight:600}
+#media-startup .startup-tip-window{height:44px;overflow:hidden}
+#media-startup .startup-tip-track p{display:grid;place-items:center;height:44px;margin:0;text-wrap:balance}
+#media-startup[open] .startup-tip-track{animation:startup-tip-roll 12s ease-in-out infinite}
+@keyframes startup-tip-roll{
+  0%,30%{transform:translateY(0)}
+  33.333%,63.333%{transform:translateY(-25%)}
+  66.667%,96.667%{transform:translateY(-50%)}
+  100%{transform:translateY(-75%)}
+}
+@media(prefers-reduced-motion:reduce){
+  #media-startup[open] .startup-tip-track{animation-timing-function:steps(1,end)}
+}
 </style>
 <dialog id="media-startup" aria-labelledby="media-startup-label">
   <svg role="img" aria-label="Babycare" width="100" height="20" viewBox="0 0 100 20" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
@@ -18,4 +32,15 @@
   <label id="media-startup-label" for="media-startup-progress">正在准备图片和动图 <span>0%</span></label>
   <progress id="media-startup-progress" max="100" value="0"></progress>
   <button type="button">先进入</button>
+  <section class="startup-tips" aria-labelledby="startup-tips-title">
+    <h2 id="startup-tips-title">温馨提示</h2>
+    <div class="startup-tip-window">
+      <div class="startup-tip-track">
+        <p>本 Demo 仅用于演示交互流程，部分功能暂未开放</p>
+        <p>轻点页面空白处，浅蓝色高亮会标出可点击的位置</p>
+        <p>网络较慢时，图片加载可能需要多一点时间，请耐心等待</p>
+        <p aria-hidden="true">本 Demo 仅用于演示交互流程，部分功能暂未开放</p>
+      </div>
+    </div>
+  </section>
 </dialog>
