@@ -46,7 +46,6 @@ const parentByRoute = {
   'scene-devices': 'scene-condition-sheet', 'scene-state-selected': 'scene-devices',
   'scene-device-state': 'scene-devices', 'scene-notification': 'scene-action-sheet',
   'scene-notification-filled': 'scene-notification',
-  'scene-edit': 'scene-detail', 'scene-reordered': 'scene-edit',
   'cat-entry': 'dashboard', 'cat-end': 'dashboard',
   'cat-upgrade': 'cat-entry',
   'cat-calendar': 'cat-pet', 'cat-personality': 'cat-growth',

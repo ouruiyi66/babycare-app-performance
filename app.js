@@ -117,6 +117,10 @@ function render(afterSeatExit=false){
     location.replace('#assistant-08');
     return;
   }
+  if(['#scene-edit','#scene-reordered'].includes(location.hash)){
+    location.replace('#scene-detail');
+    return;
+  }
   const entry=navigation.sync();
   let requested=location.hash.slice(1)||'home';notePrototypeRoute(requested);
   if(requested==='monitor-privacy')requested='monitor-detail';
