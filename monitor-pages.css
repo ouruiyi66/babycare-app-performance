@@ -16,16 +16,21 @@
 .monitor-page [data-node-id="1:604"] > img { transform: scaleX(-1); }
 .monitor-page .monitor-privacy-layer { pointer-events: none; }
 .monitor-page .monitor-timer-dialog { position: absolute; inset: 0; z-index: 40; }
+.monitor-page .monitor-music-panel-content { bottom: 0; }
 .monitor-page .monitor-music-list {
+  height: 388px;
   overflow: hidden auto;
   overscroll-behavior: contain;
-  padding-bottom: 12px;
   scrollbar-width: none;
 }
 .monitor-music-list::-webkit-scrollbar { display: none; }
-.monitor-music-play-icon { display: grid; place-items: center; flex: none; width: 20px; height: 20px; }
-.monitor-music-play-icon::before { content: ''; width: 13px; height: 14px; background: #111; clip-path: polygon(0 0, 100% 50%, 0 100%); }
-[data-music-playing] .monitor-music-play-icon::before { clip-path: none; background: linear-gradient(to right, #111 36%, transparent 36% 64%, #111 64%); }
+.monitor-music-track-label { display: flex; align-items: center; gap: 8px; }
+.monitor-music-play-icon { display: block; flex: none; }
+[data-music-pin] .monitor-music-play-icon { margin-right: 4.47px; transform: rotate(180deg); }
+.monitor-music-track-play, .monitor-music-track-pin { position: absolute; inset: 0; }
+.monitor-music-track-pin { left: auto; width: 48px; }
+[data-music-pin] .monitor-music-track-play { right: 48px; }
+[data-music-bound] [data-music-index] { color: #666; }
 [data-music-bound] [data-name="标签-身份标签"][hidden] { display: none !important; }
 .album-date-wheel { position: relative; display: flex !important; flex-direction: row !important; width: 252px; height: 210px; overflow: visible; }
 .album-date-wheel::before { border-radius: 21px; content: ''; position: absolute; inset: 84px -45.5px auto; height: 42px; background: white; pointer-events: none; }

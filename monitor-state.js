@@ -8,6 +8,7 @@ const initial = () => ({
   quality: '4K',
   musicCategory: 0,
   musicTrack: 0,
+  musicPinnedTracks: {},
   musicLoop: 'list',
   musicTimer: null,
   eventDate: '2026-08-04',

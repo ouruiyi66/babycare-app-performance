@@ -111,6 +111,12 @@ const musicListIds = {
   'monitor-music-timer': '97:66009',
   'monitor-music-timed': '99:66973',
 };
+const musicTrackIcons = {
+  play: 'assets/monitor/3a38fcb57020f1e0.svg',
+  pause: 'assets/monitor/c854d23c943e7517.svg',
+  pin: 'assets/monitor/1a73ed13426ea84e.svg',
+};
+const musicBadgeSelector = '[data-name="标签-身份标签"]';
 const musicPreviewDuration = 12000;
 let musicPlaybackTimer;
 let musicPlaybackEndsAt;
@@ -127,19 +133,28 @@ function refreshMusicPreview() {
   if (route === 'monitor-detail' || route.startsWith('monitor-music')) refreshMonitorScreen(route);
 }
 
+function musicTrackOrder({ musicCategory, musicPinnedTracks }) {
+  const tracks = musicTracks[musicCategory] ?? musicTracks[0];
+  const pinned = musicPinnedTracks[musicCategory];
+  const order = tracks.map((_, index) => index);
+  return order.includes(pinned) ? [pinned, ...order.filter(index => index !== pinned)] : order;
+}
+
 function startMusicPreview(index, duration = musicPreviewDuration) {
   stopMusicPreview();
   updateMonitorState({ musicTrack: index });
   musicPlaybackEndsAt = Date.now() + duration;
   // The prototype has no song audio, so the preview clock simulates track completion.
   musicPlaybackTimer = setTimeout(() => {
-    const { musicCategory, musicTrack, musicLoop } = readMonitorState();
-    const trackCount = (musicTracks[musicCategory] ?? musicTracks[0]).length;
+    const state = readMonitorState();
+    const { musicTrack, musicLoop } = state;
+    const order = musicTrackOrder(state);
+    const position = order.indexOf(musicTrack);
     let next = musicTrack;
     if (musicLoop === 'shuffle') {
-      next = (musicTrack + 1 + Math.floor(Math.random() * (trackCount - 1))) % trackCount;
+      next = order[(position + 1 + Math.floor(Math.random() * (order.length - 1))) % order.length];
     } else if (musicLoop !== 'single') {
-      next = (musicTrack + 1) % trackCount;
+      next = order[(position + 1) % order.length];
     }
     startMusicPreview(next);
   }, duration);
@@ -161,12 +176,14 @@ function toggleMusicPreview(index) {
 function mountMusicList(page, listId) {
   const list = page.querySelector(`[data-node-id="${listId}"]`);
   list.classList.add('monitor-music-list');
+  list.parentElement.parentElement.classList.add('monitor-music-panel-content');
   const rows = [...list.children].filter(row => row.querySelector('p'));
   // Some exported states put another track before the active track.
   const firstTrack = rows.find(row => row.querySelector('p').textContent.trim() === musicTracks[0][0]);
   rows.splice(rows.indexOf(firstTrack), 1);
   rows.unshift(firstTrack);
   list.prepend(...rows);
+  const badgeTemplate = firstTrack.querySelector(musicBadgeSelector);
   rows.forEach((row, index) => {
     if (index >= musicTracks[0].length) {
       row.remove();
@@ -176,13 +193,69 @@ function mountMusicList(page, listId) {
     title.dataset.musicIndex = String(index);
     row.dataset.musicBound = '';
     const content = row.firstElementChild;
-    content.querySelector('[data-name="icon_20px/播放器"], [data-node-id="60:23495"]')?.remove();
-    const icon = document.createElement('span');
+    const label = document.createElement('div');
+    label.className = 'monitor-music-track-label';
+    const badge = row.querySelector(musicBadgeSelector) ?? badgeTemplate.cloneNode(true);
+    badge.querySelectorAll('[data-node-id]').forEach(node => node.removeAttribute('data-node-id'));
+    badge.removeAttribute('data-node-id');
+    label.append(title.parentElement, badge);
+    const icon = document.createElement('img');
     icon.className = 'monitor-music-play-icon';
-    icon.setAttribute('aria-hidden', 'true');
-    content.append(icon);
-    bindTarget(row, () => toggleMusicPreview(index), `播放${musicTracks[0][index]}`);
+    icon.alt = '';
+    content.replaceChildren(label, icon);
+
+    const play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'monitor-music-track-play';
+    play.addEventListener('click', () => toggleMusicPreview(index));
+
+    const pin = document.createElement('button');
+    pin.type = 'button';
+    pin.className = 'monitor-music-track-pin';
+    pin.addEventListener('click', () => {
+      updateMonitorState(state => {
+        state.musicPinnedTracks = { ...state.musicPinnedTracks, [state.musicCategory]: index };
+        return state;
+      });
+      refreshMusicPreview();
+      list.scrollTop = 0;
+      play.focus({ preventScroll: true });
+    });
+    row.append(play, pin);
   });
+  const playableRows = rows.slice(0, musicTracks[0].length);
+  page.refreshMusicTracks = state => {
+    const tracks = musicTracks[state.musicCategory] ?? musicTracks[0];
+    const order = musicTrackOrder(state);
+    order.forEach((index, position) => {
+      const row = playableRows[index];
+      if (row !== list.children[position]) list.insertBefore(row, list.children[position]);
+      const title = tracks[index];
+      const selected = index === state.musicTrack;
+      const playing = selected && musicPlaybackTimer !== undefined;
+      const showPin = !selected && position !== 0;
+      const element = row.querySelector('[data-music-index]');
+      if (element.textContent !== title) element.textContent = title;
+      row.classList.toggle('monitor-track-selected', selected);
+      row.toggleAttribute('data-music-playing', playing);
+      row.toggleAttribute('data-music-pin', showPin);
+      const play = row.querySelector('.monitor-music-track-play');
+      play.setAttribute('aria-label', `${playing ? '暂停' : '播放'}${title}`);
+      const pin = row.querySelector('.monitor-music-track-pin');
+      pin.hidden = !showPin;
+      pin.setAttribute('aria-label', `置顶${title}`);
+      const icon = row.querySelector('.monitor-music-play-icon');
+      icon.hidden = !selected && !showPin;
+      if (!icon.hidden) {
+        const mode = showPin ? 'pin' : playing ? 'pause' : 'play';
+        const source = artwork(musicTrackIcons[mode]);
+        if (icon.getAttribute('src') !== source) icon.src = source;
+      }
+      const badge = row.querySelector(musicBadgeSelector);
+      badge.hidden = !selected;
+      badge.querySelector('p').textContent = playing ? '当前' : '上次播放';
+    });
+  };
   return list;
 }
 
@@ -1672,26 +1745,8 @@ export function refreshMonitorScreen(route, page = document.getElementById(route
     page.refreshMusicTimerOptions?.(timer);
   }
   if (route.startsWith('monitor-music') && route !== 'monitor-music-timer-options') {
+    page.refreshMusicTracks(state);
     const categories = ['摇篮曲', '欢快儿歌', '睡前小故事'];
-    const tracks = musicTracks[state.musicCategory] ?? musicTracks[0];
-    page.querySelectorAll('[data-music-index]').forEach(element => {
-      const index = Number(element.dataset.musicIndex);
-      const title = tracks[index];
-      if (element.textContent !== title) element.textContent = title;
-      const row = element.closest('[data-music-bound]');
-      if (!row) return;
-      const selected = index === state.musicTrack;
-      const playing = selected && musicPlaybackTimer !== undefined;
-      row.classList.toggle('monitor-track-selected', selected);
-      row.toggleAttribute('data-music-playing', playing);
-      row.setAttribute('aria-label', `${playing ? '暂停' : '播放'}${title}`);
-      const badge = row.querySelector('[data-name="标签-身份标签"]');
-      if (badge) {
-        badge.hidden = !selected;
-        const badgeLabel = badge.querySelector('p');
-        if (badgeLabel) badgeLabel.textContent = playing ? '当前' : '上次播放';
-      }
-    });
     for (const element of page.querySelectorAll('p')) {
       const index = categories.indexOf(element.textContent.trim());
       if (index < 0) continue;
