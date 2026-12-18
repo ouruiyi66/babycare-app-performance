@@ -70,3 +70,49 @@ body:has(#phone > [data-route-overlay]:not([hidden]), #phone > .first-device-gui
  .screen:not([hidden]) :is(.cat-head-guide,.monitor-timer-dialog,.scene-inline-menu,.scene-time-overlay,
  .scene-custom-overlay,.scene-period-overlay,.scene-delay-overlay,.channel-delete-dialog):not([hidden]))
  .preview-shortcuts{visibility:hidden}
+
+.home-guide {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  touch-action: manipulation;
+  color: white;
+}
+.home-guide img, .home-guide p { position: absolute; pointer-events: none; }
+.home-guide img { display: block; }
+.home-guide-mask { inset: 0; }
+.home-guide p {
+  left: 77px;
+  margin: 0;
+  font: 700 20px/30px DesignHeading, "PingFang SC", sans-serif;
+  white-space: nowrap;
+}
+.home-guide[data-step="hotspots"] p { top: 624px; }
+.home-guide[data-step="connect"] p { top: 230px; }
+.home-guide[data-step="connect"] #home-guide-description { top: 273px; }
+.home-guide-spot { top: 721px; width: 53px; height: 45px; border-radius: 22px; }
+.home-guide-cat-spot { left: 91px; top: 327px; width: 194px; height: 238px; }
+.home-guide-scenes-spot { left: 123px; }
+.home-guide-ai-spot { left: 198px; }
+.home-guide-profile-spot { left: 275px; }
+.home-guide-arrow-card { left: 66.75px; top: 574.63px; }
+.home-guide-arrow-tabs { left: 297.2px; top: 654.4px; transform: rotate(176.64deg); }
+.home-guide-underline { left: 78.73px; top: 255.12px; }
+.home-guide-sparkle { left: 206px; top: 222px; }
+.home-guide-arrow-connect { left: 51.2px; top: 252px; transform: rotate(-16.7deg); }
+.home-guide-next, .home-guide-bind { position: absolute; background: transparent; }
+.home-guide-next { inset: 0; }
+.home-guide-bind { left: 81px; top: 318px; width: 214px; height: 257px; border-radius: 26px; }
+.home-guide button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+@media (prefers-reduced-motion: no-preference) {
+  .home-guide-spot { animation: home-guide-flash .52s ease-in-out; }
+  .home-guide-arrow-connect { animation: home-guide-point .3s ease-out; }
+}
+@keyframes home-guide-flash {
+  0%,100% { opacity: 1; }
+  50% { filter: saturate(1.6); box-shadow: inset 0 0 0 2px rgb(0 170 255 / 15%); }
+}
+@keyframes home-guide-point {
+  from { opacity: 0; translate: 0 -4px; }
+  to { opacity: 1; translate: 0 0; }
+}

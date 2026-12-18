@@ -280,7 +280,7 @@ function render(afterSeatExit=false){
   applyPrototypeState();
   updateTopBack(page,hasOverlayMotion(route));
   if(route!=='home')document.querySelector('.first-device-guide')?.remove();
-  showFirstDeviceGuide(route);
+  showFirstDeviceGuide(route,openCatBinding);
   showSceneCompletionGuide(route);
   showSceneTaskGuide(route);
 }
@@ -439,11 +439,12 @@ carousel.addEventListener('lostpointercapture',event=>{
 window.addEventListener('blur',()=>settleDrag(null,true));
 carousel.addEventListener('keydown',event=>{if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();move(event.key==='ArrowRight'?1:-1);}else if(['Enter',' '].includes(event.key)){const card=event.target.closest('.device-card');if(card&&card.tagName!=='BUTTON'&&card.hasAttribute('data-hotspot')){event.preventDefault();card.click();}}});
 carousel.addEventListener('wheel',event=>{if(Math.abs(event.deltaX)>Math.abs(event.deltaY)&&Math.abs(event.deltaX)>15){event.preventDefault();if(!carousel.wheelLocked){move(event.deltaX>0?1:-1);carousel.wheelLocked=true;setTimeout(()=>carousel.wheelLocked=false,350);}}},{passive:false});
+function openCatBinding(){location.hash='prepare';}
 carousel.addEventListener('click',event=>{
   const card=event.target.closest('.device-card');if(!card || !carousel.contains(card))return;
   event.stopPropagation();
   if(suppressClick){suppressClick=false;return;}
-  if(card.dataset.device==='cat'&&card.hasAttribute('data-hotspot'))location.hash='prepare';
+  if(card.dataset.device==='cat'&&card.hasAttribute('data-hotspot'))openCatBinding();
 });
 renderCarousel();
 // Shared prototype hint: every active screen exposes all of its actionable targets.

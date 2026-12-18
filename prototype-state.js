@@ -46,12 +46,81 @@ export function applyPrototypeState(){
  });
  phone.querySelectorAll('.screen .bottom nav a').forEach(a=>{a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');});
 }
-export function showFirstDeviceGuide(route){
- if(route!=='home'||overallState()!==0||sessionStorage.getItem('babycare-test:home-guide-pending')!=='1'||sessionStorage.getItem('babycare-test:home-guide-seen')==='1')return;
- const phone=document.querySelector('#phone');if(!phone||phone.querySelector('.first-device-guide'))return;
- const guide=document.createElement('div');guide.className='first-device-guide';guide.setAttribute('role','dialog');guide.setAttribute('aria-modal','true');guide.setAttribute('aria-label','连接第一台设备');
- guide.innerHTML=withIcons('<div class="first-device-guide-content"><p><span class="first-device-guide-highlight">连接第一台设备</span><br>开启设备控制与智能场景体验</p><img class="first-device-guide-underline" src="assets/home-guide-underline.svg" alt=""><button type="button">我知道了</button></div>');
- phone.append(guide);const button=guide.querySelector('button');button.addEventListener('click',()=>{sessionStorage.setItem('babycare-test:home-guide-seen','1');sessionStorage.removeItem('babycare-test:home-guide-pending');guide.remove();});
+const homeGuidePending='babycare-test:home-guide-pending';
+const homeGuideSeen='babycare-test:home-guide-seen';
+const homeGuideStep='babycare-test:home-guide-step';
+const homeGuideHotspots=`
+  <img class="home-guide-mask" src="assets/home-guide-hotspots-mask.svg" alt="">
+  <span class="hotspot-marker home-guide-spot home-guide-cat-spot"></span>
+  <span class="hotspot-marker home-guide-spot home-guide-scenes-spot"></span>
+  <span class="hotspot-marker home-guide-spot home-guide-ai-spot"></span>
+  <span class="hotspot-marker home-guide-spot home-guide-profile-spot"></span>
+  <p id="home-guide-title">浅蓝色区域代表功能可点击</p>
+  <img class="home-guide-arrow-card" src="assets/home-guide-hotspots-arrow-card.svg" alt="">
+  <img class="home-guide-arrow-tabs" src="assets/home-guide-hotspots-arrow-tabs.svg" alt="">
+  <button class="home-guide-next" type="button" aria-label="继续新手引导"></button>`;
+const homeGuideConnect=`
+  <img class="home-guide-mask" src="assets/home-guide-connect-mask.svg" alt="">
+  <p id="home-guide-title">连接第一台设备</p>
+  <p id="home-guide-description">开启设备控制与智能场景体验</p>
+  <img class="home-guide-underline" src="assets/home-guide-connect-underline.svg" alt="">
+  <img class="home-guide-sparkle" src="assets/home-guide-connect-sparkle.svg" alt="">
+  <img class="home-guide-arrow-connect" src="assets/home-guide-connect-arrow.svg" alt="">
+  <button class="home-guide-bind" type="button" aria-label="连接 AI 智能玩具猫"></button>`;
+
+export function showFirstDeviceGuide(route,onConnect){
+ const home=document.querySelector('#home');
+ const phone=document.querySelector('#phone');
+ const existing=phone.querySelector('.home-guide');
+ const eligible=route==='home'&&overallState()===0&&
+   sessionStorage.getItem(homeGuidePending)==='1'&&sessionStorage.getItem(homeGuideSeen)!=='1';
+ if(!eligible){
+  if(existing){existing.remove();home.inert=false;}
+  return;
+ }
+ if(existing)return;
+ const guide=document.createElement('div');
+ guide.className='home-guide';
+ guide.setAttribute('role','dialog');
+ guide.setAttribute('aria-modal','true');
+ guide.setAttribute('aria-labelledby','home-guide-title');
+ home.querySelector('.scroll-content').scrollTop=0;
+ home.inert=true;
+ phone.append(guide);
+
+ function showConnect(){
+  guide.dataset.step='connect';
+  guide.innerHTML=withIcons(homeGuideConnect);
+  guide.setAttribute('aria-describedby','home-guide-description');
+  const bind=guide.querySelector('button');
+  bind.addEventListener('click',()=>{
+   sessionStorage.setItem(homeGuideSeen,'1');
+   sessionStorage.removeItem(homeGuidePending);
+   sessionStorage.removeItem(homeGuideStep);
+   guide.remove();
+   home.inert=false;
+   onConnect();
+  });
+  bind.focus({preventScroll:true});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   home.querySelector('.device-card[data-device="cat"][data-position="0"]')?.animate(
+    [{scale:'1'},{scale:'1.025',offset:.48},{scale:'1'}],
+    {duration:360,easing:'ease-in-out'}
+   );
+  }
+ }
+
+ if(sessionStorage.getItem(homeGuideStep)==='connect')showConnect();
+ else{
+  guide.dataset.step='hotspots';
+  guide.innerHTML=withIcons(homeGuideHotspots);
+  const next=guide.querySelector('button');
+  next.addEventListener('click',()=>{
+   sessionStorage.setItem(homeGuideStep,'connect');
+   showConnect();
+  });
+  next.focus({preventScroll:true});
+ }
 }
 export function showSceneCompletionGuide(route){
  if(!route||route.endsWith('-toast')||sessionStorage.getItem(SCENE_GUIDE_PENDING)!=='1')return;
