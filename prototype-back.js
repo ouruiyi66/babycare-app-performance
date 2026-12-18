@@ -25,6 +25,7 @@ const backParents = {
   'seat-vent-on': ['seat-detail'],
   'seat-heat': ['seat-detail'],
   'seat-heat-on': ['seat-detail'],
+  'seat-welcome-set': ['seat-detail'],
   'seat-detail': ['dashboard'],
   'profile-63201': ['profile'],
   'profile-63273': ['profile'],
