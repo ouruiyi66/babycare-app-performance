@@ -54,7 +54,6 @@ const routes = {
   'profile-63906': profileSheet('169:63942', 'profile-63707'),
   'profile-63961': profileSheet('169:63997', 'profile-63707'),
   'profile-63863': profileSheet('169:63904', 'profile-63822'),
-  'profile-63295': profileSheet('169:63307', 'profile-63283'),
 };
 
 const entryMotion = new Set([

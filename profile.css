@@ -9,3 +9,25 @@
 #profile-63463 [data-node-id="I169:63478;540:26682;540:26654"]{width:255px;max-width:255px;white-space:normal;line-height:21px}#profile-63463 [data-node-id="I169:63478;540:26682;540:26654"] p{white-space:normal}#profile-64016 .profile-scroll{overflow-x:hidden;overflow-y:auto;touch-action:pan-y;overscroll-behavior-x:none}
 /* Remove the divider under the first device card while preserving its spacing. */
 [data-node-id="169:63537"] { visibility: hidden; }
+
+.profile-page .profile-baby-limit-note {
+  position: absolute;
+  top: -14px;
+  width: 100%;
+  margin: 0;
+  color: #999;
+  font: 12px/18px "PingFang SC", sans-serif;
+  text-align: center;
+  pointer-events: none;
+}
+
+.profile-page .profile-baby-limit-button {
+  width: 327px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: #bebebe33;
+  color: #11111133;
+  font: 500 16px/24px "PingFang SC", sans-serif;
+}
