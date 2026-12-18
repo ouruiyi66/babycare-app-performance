@@ -103,6 +103,45 @@ async function setupVoiceWave(page){
  svg.append(create('rect',{x:0,y:-18,width:266,height:50,fill:'url(#assistant-voice-gradient)',mask:'url(#assistant-voice-mask)'}));svg.classList.add('assistant-wave-svg');slot.replaceChildren(svg);slot.setAttribute('aria-label','正在录音，声波动效');slot.setAttribute('role','status');slot.dataset.animation='figma-voice-wave';return slot;
 }
 async function playVoiceWave(page){const slot=await voiceReady;if(page.hidden)return;page.dataset.voiceState='recording';const bars=slot.querySelectorAll('mask rect');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;bars.forEach((bar,i)=>{bar.style.transformBox='fill-box';bar.style.transformOrigin='center';const frames=Array.from({length:9},(_,k)=>({transform:`scaleY(${k===0||k===8?1:.55+.9*(.5+.5*Math.sin(k*1.8+i*.67))})`}));voiceAnimations.push(bar.animate(frames,{duration:2000,easing:'ease-in-out'}));});}
+function styleTextComposer(composer, background){
+ composer.classList.add('assistant-text-composer');
+ const [backdrop,glow]=composer.querySelectorAll('img');
+ backdrop.src=artwork(background);
+ glow.src=artwork('assets/assistant-text-input-glow.svg');
+}
+function setupPhotoComposers(){
+ const empty=document.getElementById('assistant-16'),filled=document.getElementById('assistant-17');
+ const filledInput=node(filled,'131:40843');
+ const emptyInput=filledInput.cloneNode(true);
+ emptyInput.querySelector('p').textContent='';
+ node(empty,'I131:40778;6247:37744').replaceWith(emptyInput);
+ action(emptyInput,'assistant-17','输入照片问题');
+
+ const sendIcon=node(filledInput,'1:3148');
+ const send=document.createElement('button');
+ send.type='button';
+ send.className='assistant-photo-send';
+ sendIcon.replaceWith(send);
+ send.append(sendIcon);
+ action(send,'assistant-18','发送照片问题');
+
+ const textPage=document.getElementById('assistant-08');
+ for(const [page,composer,attachment,oldContext] of [
+  [empty,'131:40778','131:40772','131:40741'],
+  [filled,'131:40823','131:40817','131:40786']
+ ]){
+  styleTextComposer(node(page,composer),'assets/assistant-photo-input-background.svg');
+  node(page,attachment).classList.add('assistant-photo-attachment');
+  node(page,oldContext).remove();
+  const suggestions=document.createElement('div');
+  suggestions.className='assistant-photo-suggestions';
+  for(const id of ['131:41508','131:41498','131:41501']){
+   suggestions.append(node(textPage,id).cloneNode(true));
+  }
+  suggestions.firstElementChild.setAttribute('aria-hidden','true');
+  page.firstElementChild.append(suggestions);
+ }
+}
 export function mountAssistant(onClose){
  // These Figma frames contain the consultation switch above the text or photo composer.
  const consultationSwitch={'08':'131:41483','11':'152:61034','13':'131:40727','16':'I131:40778;4641:70904','17':'131:40835'};
@@ -110,15 +149,9 @@ export function mountAssistant(onClose){
   const page=document.createElement('section');page.className='screen assistant-page';page.id=`assistant-${spec.name}`;page.hidden=true;page.dataset.nodeId=spec.id;page.setAttribute('aria-label',`AI助手频道 · ${spec.name}`);page.innerHTML=withIcons(templates[spec.name]).replace(/<img\b(?![^>]*\bloading\s*=)/gi,'<img loading="lazy" decoding="async"');const root=page.firstElementChild;root.classList.add('assistant-root');normalize(root);for(const child of root.children){if(child.className.includes('h-[119px]'))child.classList.add('assistant-fixed-header');if(child.className.includes('bottom-0')&&child.className.includes('h-[128px]'))child.classList.add('assistant-fixed-footer');}makeScroll(page,root,spec);
   if(consultationSwitch[spec.name])node(page,consultationSwitch[spec.name])?.remove();
   const textComposer={'08':'131:41472','11':'152:61023'}[spec.name];
-  if(textComposer){
-   const composer=node(page,textComposer);
-   composer.classList.add('assistant-text-composer');
-   const [background,glow]=composer.querySelectorAll('img');
-   background.src=artwork('assets/assistant-text-input-background.svg');
-   glow.src=artwork('assets/assistant-text-input-glow.svg');
-  }
+  if(textComposer)styleTextComposer(node(page,textComposer),'assets/assistant-text-input-background.svg');
   if(spec.name==='08')action(node(page,'131:41491'),'assistant-11','输入问题');
-  for(const link of spec.links){for(const reaction of link.reactions){if(reaction.trigger?.type!=='ON_CLICK'||spec.name==='03')continue;const to=(reaction.actions||[reaction.action]).find(a=>a?.destinationId);if(!routes[to?.destinationId])continue;if(spec.name==='22')continue;if(spec.name==='19'){if(link.id==='131:41673')swipeBack(page,spec,link);else if(link.id==='131:41695')longPress(page,spec,link);continue;}hit(page,link.b,spec,routes[to.destinationId],labelMap[spec.name]||'继续',link.id);}}
+  for(const link of spec.links){for(const reaction of link.reactions){if(reaction.trigger?.type!=='ON_CLICK'||['03','16','17'].includes(spec.name))continue;const to=(reaction.actions||[reaction.action]).find(a=>a?.destinationId);if(!routes[to?.destinationId])continue;if(spec.name==='22')continue;if(spec.name==='19'){if(link.id==='131:41673')swipeBack(page,spec,link);else if(link.id==='131:41695')longPress(page,spec,link);continue;}hit(page,link.b,spec,routes[to.destinationId],labelMap[spec.name]||'继续',link.id);}}
   const galleryId={'13':'131:40710','14':'131:40953','15':'131:41167'}[spec.name];if(galleryId){const gallery=node(page,galleryId);gallery.style.width='335px';gallery.style.maxHeight=spec.name==='13'?'217px':'676px';gallery.style.overflowY='auto';gallery.style.scrollbarWidth='none';gallery.style.overscrollBehavior='contain';}
   if(spec.name==='11')setupTextInput(page);if(spec.name==='03')setupVoiceHold(page,spec);if(spec.name==='02')setupLoading(page,spec.name);if(spec.name==='04'){node(page,'131:41417').style.zIndex='4';voiceReady=setupVoiceWave(page);}
   if(['14','15'].includes(spec.name)){node(page,spec.name==='14'?'131:40945':'131:41164').style.zIndex='10';node(page,spec.name==='14'?'131:40946':'131:41165').style.zIndex='20';}
@@ -164,6 +197,7 @@ export function mountAssistant(onClose){
   if(spec.name==='21')node(page,'131:41889').style.isolation='isolate';
   document.querySelector('.status-bar').before(page);
  }
+ setupPhotoComposers();
  const entry=[...document.querySelectorAll('#ai .suggestions>div')].find(el=>el.textContent.includes('看看能帮助做什么'));action(entry,'assistant-02','看看能帮助做什么');
  const ai=document.querySelector('#ai');
  mountAssistantToolbar(ai);

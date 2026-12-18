@@ -36,3 +36,17 @@
 .assistant-page :is([data-node-id="131:41508"],[data-node-id="152:61059"]) { top: 202px; }
 .assistant-page :is([data-node-id="131:41498"],[data-node-id="152:61049"]) { top: 256px; }
 .assistant-page :is([data-node-id="131:41501"],[data-node-id="152:61052"]) { top: 310px; }
+
+/* Selected photo with the keyboard open in the 375 × 812 frame. */
+.assistant-page .assistant-photo-attachment { height: 216px; }
+.assistant-page .assistant-photo-attachment > :first-child { top: 27px; }
+.assistant-page .assistant-photo-attachment [data-name="底部光影"] { height: 100px; }
+.assistant-page .assistant-photo-suggestions { position:absolute; inset:119px 0 auto; height:121px; overflow:hidden; }
+.assistant-page .assistant-photo-suggestions > :nth-child(1) { top:-33px; }
+.assistant-page .assistant-photo-suggestions > :nth-child(2) { top:21px; }
+.assistant-page .assistant-photo-suggestions > :nth-child(3) { top:75px; }
+.assistant-page .assistant-photo-send {
+  position:absolute; top:8px; right:8px; width:44px; height:44px; display:grid; place-items:center;
+  border:0; padding:0; background:transparent; border-radius:50%; cursor:pointer;
+}
+.assistant-page .assistant-photo-send > div { position:relative; inset:auto; width:24px; height:24px; }
