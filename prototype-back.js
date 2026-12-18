@@ -6,6 +6,9 @@ const temporaryRoutes = new Set([
   'scene-template-toast', 'scene-create-toast', 'scene-save-toast', 'scene-run-toast',
 ]);
 const catDiaryParents = ['cat-detail', 'cat-entry', 'cat-end'];
+const sceneCreationRoutes = new Set(['scene-create', 'scene-named', 'scene-condition', 'scene-confirm']);
+const sceneHomeParents = ['scenes', 'scene-template-home', 'scene-created-home', 'scene-saved-home',
+  'scene-experienced', 'scenes-empty'];
 // These pages can be reached through a different tab, dialog, or completion screen.
 // Back returns to the nearest valid parent, with the first entry as the deep-link fallback.
 const backParents = {
@@ -36,13 +39,12 @@ const backParents = {
 const parentByRoute = {
   prepare: 'home', scan: 'prepare', found: 'scan', connecting: 'found',
   family: 'found', name: 'family', welcome: 'name',
-  'scene-named': 'scene-create', 'scene-create': 'scene-add-menu',
   'scene-add-menu': 'scenes', 'scene-template': 'scene-recommend',
-  'scene-condition-sheet': 'scene-named', 'scene-condition': 'scene-condition-sheet',
+  'scene-condition-sheet': 'scene-named',
   'scene-action-sheet': 'scene-named', 'scene-time': 'scene-condition-sheet',
   'scene-devices': 'scene-condition-sheet', 'scene-state-selected': 'scene-devices',
   'scene-device-state': 'scene-devices', 'scene-notification': 'scene-action-sheet',
-  'scene-notification-filled': 'scene-notification', 'scene-confirm': 'scene-named',
+  'scene-notification-filled': 'scene-notification',
   'scene-edit': 'scene-detail', 'scene-reordered': 'scene-edit',
   'cat-entry': 'dashboard', 'cat-end': 'dashboard',
   'cat-upgrade': 'cat-entry',
@@ -71,6 +73,7 @@ const backControls = [
 const rasterBackArtwork = {
   'scene-named': ['94:28701', 28, 66],
   'scene-condition': ['94:28789', 28, 66],
+  'scene-confirm': ['94:28920', 28, 66],
   'seat-welcome': ['I52:23584;3645:78431', 12, 12],
   'seat-position': ['I52:24242;3645:78431', 12, 12],
   'seat-marking': ['I52:24293;3645:78431', 12, 12],
@@ -196,7 +199,6 @@ export function mountTopBack(stage, navigation, beforeBack) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'prototype-top-back';
-  button.setAttribute('aria-label', '返回上一页');
   button.dataset.hotspot = '';
   button.dataset.prototypeBack = '';
   let page;
@@ -210,7 +212,7 @@ export function mountTopBack(stage, navigation, beforeBack) {
       const control = [...page.querySelectorAll(selector)].find(visible);
       if (control) { control.click(); return; }
     }
-    const parents = backParents[page.id];
+    const parents = sceneCreationRoutes.has(page.id) ? sceneHomeParents : backParents[page.id];
     const target = navigation.previous(undefined, parents);
     const destination = navigation.routeAt(target);
     if (destination) {
@@ -251,6 +253,7 @@ export function mountTopBack(stage, navigation, beforeBack) {
     if (overlay) return;
     const anchor = findBackControl(page);
     if (!anchor) return;
+    button.setAttribute('aria-label', sceneCreationRoutes.has(page.id) ? '返回场景页' : '返回上一页');
     const left = Math.max(0, anchor.left - 24);
     const top = Math.max(0, anchor.top - 24);
     original = anchor.control.closest('button, [role="button"], [data-hotspot], a[href]');

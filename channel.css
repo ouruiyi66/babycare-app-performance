@@ -57,6 +57,4 @@
 /* Keep the copied page, including its fixed footer, beneath the scrim and sheet. */
 #scene-action-sheet .channel-underlay { isolation: isolate; z-index: 0; }
 
-/* Keep the scene creation back target above the fixed header and visual layers. */
-#scene-confirm > .scene-confirm-back { z-index: 20; }
 .scene-inline-menu{position:absolute;inset:0;z-index:60}

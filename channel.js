@@ -41,7 +41,7 @@ let selectedDeviceMusic=readSceneData().deviceMusic||'舒缓摇篮曲';
 let draftSceneName='';
 let templateDraftReady=false,templateAddingCondition=false,templatePrimaryCondition='',templateAdditionalConditions=[];
 let actionReturn='scene-confirm',conditionReturn='scene-condition',preserveSceneDraft=false,editingActionIndex=-1;
-let lastChannelRoute=null,confirmBackRoute='scene-named';
+let lastChannelRoute=null;
 const monitorActions=['唤醒','休眠','录制并上传视频','开启隐私模式','播放安抚音乐'];
 function restoredActions(saved){if(Array.isArray(saved.actions))return saved.actions.map(a=>({...a}));const defaults={music:{type:'music',label:'播放安抚音乐-摇篮曲'},delay:{type:'delay',label:saved.delay||'10分钟后'},notice:{type:'notice',label:'通知“兜兜宝宝醒啦”'}};return (saved.order||['music','delay','notice']).filter(key=>defaults[key]).map(key=>({...defaults[key]})).concat((saved.deviceActions||[]).map(label=>({type:'device',label})))}
 let draftActions=restoredActions(readSceneData()),selectedActionIndexes=new Set();
@@ -365,9 +365,6 @@ export function mountChannel(){
  const back={'94:28791':'scene-condition-sheet','94:28826':'scene-devices','94:28803':'scene-devices','94:28864':'scene-condition','94:28871':'scene-condition'};
  for(const [id,target] of Object.entries(back)){const page=built.get(id).page,header=page.querySelector('.channel-header');if(header){const hit=document.createElement('button');hit.className='channel-back';hit.setAttribute('aria-label','返回');wire(hit,target,'返回');header.append(hit);}}
  const editor=built.get('94:28966');const deleteActions=editor.elements.get('94:29008');if(deleteActions){deleteActions.dataset.hotspot='';deleteActions.tabIndex=0;deleteActions.setAttribute('role','button');deleteActions.setAttribute('aria-label','删除选中操作');deleteActions.addEventListener('click',event=>{event.stopPropagation();draftActions=draftActions.filter((_,index)=>!selectedActionIndexes.has(index));selectedDeviceActions=draftActions.filter(item=>item.type==='device').map(item=>item.label);selectedActionIndexes.clear();paintDeviceActions();});}
- const confirmPage=built.get('94:28878').page,confirmBack=document.createElement('button');
- confirmBack.type='button';confirmBack.className='channel-back scene-confirm-back';confirmBack.setAttribute('aria-label','返回上一页');confirmBack.dataset.hotspot='';
- confirmBack.addEventListener('click',event=>{event.stopPropagation();preserveSceneDraft=true;location.hash=confirmBackRoute;});confirmPage.append(confirmBack);
  const detail=built.get('94:28922'),detailFooter=detail.elements.get('94:28965'),detailFooterText=detail.page.querySelector('[data-node-id="I94:28965;404:9727;404:9683"]');
  if(detailFooterText)detailFooterText.textContent='保存';wire(detailFooter,'scene-save-toast','保存场景');
  editor.page.querySelectorAll('[data-channel-route="scene-save-toast"]').forEach(unwire);
@@ -390,7 +387,6 @@ export function preserveSceneBackDraft(from,to){
 }
 export function enterChannelScreen(route,resumingOverlay=false){
  const previousChannelRoute=lastChannelRoute;sceneNameTypeCancel();
- if(!resumingOverlay&&route==='scene-confirm'&&lastChannelRoute&&lastChannelRoute!==route&&!lastChannelRoute.includes('toast'))confirmBackRoute=lastChannelRoute;
  if(route!==lastChannelRoute)lastChannelRoute=route;
  clearTimeout(timer);typeCancel();document.querySelectorAll('.channel-page[data-typing]').forEach(page=>delete page.dataset.typing);
  if((route==='scene-detail'||route==='scene-edit')&&!preserveSceneDraft){const saved=activeSceneData();draftSceneName=saved.name||'宝宝醒来自动安抚';paintSceneName();order=[...(saved.order||['music','delay','notice'])];selectedCondition=saved.condition||sceneConditions[0];selectedMode=saved.mode||'auto';selectedDelay=saved.delay||'10分钟后';selectedPeriod=saved.period||'7:00-22:00';selectedDeviceActions=Array.isArray(saved.deviceActions)?[...saved.deviceActions]:[];selectedDeviceMusic=saved.deviceMusic||'舒缓摇篮曲';draftActions=restoredActions(saved);paintSceneCondition();paintSceneMode();paintSavedConditionExtras();paintSceneDelay();paintScenePeriod();paintDeviceActions();syncSavedOrder();document.getElementById('scene-edit')?._paintSceneOrder?.();}
