@@ -31,7 +31,6 @@ const frames = {
   'monitor-events-collapsed': ['97:54199', '收起时间轴'],
   'monitor-event-date': ['97:53045', '选择日期'],
   'monitor-event-filter': ['25:19888', '动态筛选'],
-  'monitor-event-more': ['97:58263', '动态操作'],
   'monitor-event-saved': ['97:58830', '动态保存提示'],
   'monitor-event-playing': ['97:55265', '事件播放中'],
   'monitor-event-ended': ['97:55771', '事件播放完毕'],
@@ -314,6 +313,7 @@ function albumPhotos(page) {
 // Park inactive pages after wiring cross-page targets. Guide steps share the live overview.
 const pages=new Map();
 let guideBackdrop;
+let closeMonitorEventMenu;
 
 function showGuideBackdrop(route, phone) {
   const overview = pages.get('monitor-events');
@@ -358,6 +358,7 @@ export function parkMonitorPages(route){
 }
 export function disposeMonitorPages(){
   clearTimeout(monitorTimer);cancelAnimationFrame(replayAnimation);
+  closeMonitorEventMenu?.();
   stopMusicPreview();
   pages.get('monitor-events')?.stopOverviewPlayback?.();
   if(sharedReplayVideo){sharedReplayVideo.pause();sharedReplayVideo.removeAttribute('src');sharedReplayVideo.load();sharedReplayVideo=null;}
@@ -680,10 +681,11 @@ export function mountMonitorPages(){
       });
     }
   }
-  target(detail, '95:34608', () => {
-    const state = readMonitorState();
-    go(state.guideSeen ? 'monitor-events' : 'monitor-guide-1');
-  }, '查看看护动态');
+  const openOverview = () => {
+    pages.get('monitor-events').resetOverviewEvent();
+    go(readMonitorState().guideSeen ? 'monitor-events' : 'monitor-guide-1');
+  };
+  target(detail, '95:34608', openOverview, '查看看护动态');
   target(detail, '95:34638', () => go('monitor-report'), '查看睡眠报告');
   target(detail, '95:34650', () => go('monitor-music'), '打开安抚音乐');
   target(detail, '95:34656', () => go('monitor-album'), '查看时光相册');
@@ -713,7 +715,7 @@ export function mountMonitorPages(){
   target(detail, '1:6740', capture, '截图');
   target(detail, '1:6744', openFullscreen, '全屏查看');
   target(detail, '1:6734', () => { if (readMonitorState().privacy === 'off') enablePrivacy(); else { updateMonitorState({privacy:'off'}); refreshMonitorScreen('monitor-detail'); } }, '隐私保护');
-  target(detail, '1:6735', () => go(readMonitorState().guideSeen ? 'monitor-events' : 'monitor-guide-1'), '查看看护动态');
+  target(detail, '1:6735', openOverview, '查看看护动态');
   textTarget(phone.querySelector('#monitor-sleep-confirm'), '取消', () => go('monitor-detail'));
   textTarget(phone.querySelector('#monitor-sleep-confirm'), '确认', () => {
     updateMonitorState({ sleeping: true }); go('monitor-sleep');
@@ -966,7 +968,14 @@ export function mountMonitorPages(){
     },
     onPlaybackEnd: () => setOverviewPlaying(false),
   });
-  let overviewPlaying = false, overviewEvent = null;
+  const eventList = events.querySelector('[data-node-id="97:45059"]');
+  const firstEvent = 2;
+  let overviewPlaying = false, overviewEvent = null, resetOverviewScroll = false;
+  events.resetOverviewEvent = () => {
+    setOverviewPlaying(false);
+    overviewEvent = null;
+    resetOverviewScroll = true;
+  };
   const paintOverview = () => {
     if (playIcon) playIcon.innerHTML = overviewPlaying ? '<svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M11 8v16M21 8v16" stroke="#111" stroke-width="4" stroke-linecap="round"/></svg>' : originalPlayIcon;
     if (playControl) playControl.setAttribute('aria-label', overviewPlaying ? '暂停' : '播放');
@@ -981,13 +990,13 @@ export function mountMonitorPages(){
   };
   const paintOverviewStamp = () => {
     const { eventDate } = readMonitorState();
-    const { minute } = overviewEvents[overviewEvent ?? 0];
+    const { minute } = overviewEvents[overviewEvent ?? firstEvent];
     if (overviewStamp) overviewStamp.textContent = `${eventDate.replaceAll('-', '/')} ${formatMonitorTime(minute)}:00`;
   };
   const showOverviewEvent = index => {
     overviewEvent = index;
     paintOverviewStamp();
-    const { picture } = overviewEvents[index ?? 0];
+    const { picture } = overviewEvents[index ?? firstEvent];
     const showPicture = () => {
       if (overviewEvent !== index || picture.parentElement === imageSlot) return;
       imageSlot.querySelector('img')?.remove();
@@ -998,8 +1007,13 @@ export function mountMonitorPages(){
   };
   const visibleOverviewEvents = () => overviewEvents
     .map(({ row }, index) => row.parentElement.hidden ? null : index)
-    .filter(index => index !== null);
+    .filter(index => index !== null)
+    .sort((a, b) => overviewEvents[a].minute - overviewEvents[b].minute);
   events.refreshOverviewEvent = () => {
+    if (resetOverviewScroll) {
+      eventList.scrollTop = 0;
+      resetOverviewScroll = false;
+    }
     for (const { picture, source } of overviewEvents) {
       if (!picture.hasAttribute('src')) picture.src = source;
     }
@@ -1009,9 +1023,8 @@ export function mountMonitorPages(){
       paintOverviewStamp();
       return;
     }
-    const { selectedEvent } = readMonitorState();
     setOverviewPlaying(false);
-    const index = available.includes(selectedEvent) ? selectedEvent : (available[0] ?? null);
+    const index = available.at(-1) ?? null;
     showOverviewEvent(index);
     timeline.select(index);
     paintOverview();
@@ -1026,7 +1039,7 @@ export function mountMonitorPages(){
   };
   const stepOverviewEvent = step => {
     // Step along the timeline while preserving the original event IDs and card order.
-    const available = visibleOverviewEvents().sort((a, b) => overviewEvents[a].minute - overviewEvents[b].minute);
+    const available = visibleOverviewEvents();
     if (!available.length) return;
     const position = available.indexOf(overviewEvent);
     selectOverviewEvent(available[(position + step + available.length) % available.length]);
@@ -1129,9 +1142,8 @@ export function mountMonitorPages(){
   for (const [index, id, label] of [[0, '97:45060', '宝宝哭闹'], [1, '97:45067', '靠近围栏'], [2, '97:45074', '宝宝醒来']]) {
     target(events, id, () => selectOverviewEvent(index), `播放${label}事件`);
   }
-  for (const [index, id] of ['97:45066', '97:45073', '97:45084'].entries()) {
-    target(events, id, () => { updateMonitorState({ selectedEvent: index }); go('monitor-event-more'); }, '更多操作');
-  }
+  mountMonitorEventMenu(events, eventList, ['97:45066', '97:45073', '97:45084']);
+  mountMonitorEventMenu(collapsed, collapsed.querySelector('.monitor-scroll'), ['97:54535', '97:54542', '97:54553']);
   for (const [route, prefix, pauseTarget, overlayId, playId] of [
     ['monitor-event-playing', 'I97:55266', 'monitor-event-ended', '97:55681', 'node-23_13434'],
     ['monitor-event-ended', 'I97:55772', 'monitor-event-playing', '97:55773', 'node-23_13425'],
@@ -1282,15 +1294,6 @@ export function mountMonitorPages(){
     updateMonitorState({ albumMonth: `${year}-${String(month).padStart(2, '0')}`, albumJump: true });
     go('monitor-album');
   });
-  textTarget(phone.querySelector('#monitor-event-more'), '删除', () => {
-    updateMonitorState(state => {
-      const selected = state.selectedEvent ?? 0;
-      if (!state.deletedEvents.includes(selected)) state.deletedEvents.push(selected);
-      return state;
-    });
-    go('monitor-events');
-  });
-  textTarget(phone.querySelector('#monitor-event-more'), '下载', () => go('monitor-event-saved'));
   const manage = phone.querySelector('#monitor-album-manage');
   const photos = albumPhotos(manage);
   const selectedBadge = phone.querySelector('#monitor-album-selected [data-name="icon_20px/选择图片数量"]');
@@ -1378,6 +1381,93 @@ export function mountMonitorPages(){
     'monitor-music-timed': 'monitor-detail',
   })) target(phone.querySelector(`#${route}`), '1:604', () => go(fallback), '返回');
   return { frames, target, go, readMonitorState, updateMonitorState };
+}
+
+function mountMonitorEventMenu(page, scroller, controls) {
+  const menu = document.createElement('div');
+  menu.className = 'monitor-event-menu';
+  menu.hidden = true;
+  menu.setAttribute('role', 'dialog');
+  menu.setAttribute('aria-label', '动态操作');
+  menu.innerHTML = withIcons(`
+    <button type="button"><img src="assets/monitor/4e8d47dd5f5fe4d0.svg" alt="">下载</button>
+    <button type="button" class="monitor-event-delete"><img src="assets/monitor/2a035b258c6ce6fb.svg" alt="">删除</button>`);
+  page.append(menu);
+  const [download, remove] = menu.querySelectorAll('button');
+  let active;
+
+  function close(restoreFocus = false) {
+    if (!active) return;
+    const { trigger } = active;
+    active = null;
+    menu.hidden = true;
+    trigger.setAttribute('aria-expanded', 'false');
+    closeMonitorEventMenu = null;
+    if (restoreFocus) trigger.focus({ preventScroll: true });
+  }
+
+  function position() {
+    if (!active) return;
+    const frame = page.getBoundingClientRect();
+    const list = scroller.getBoundingClientRect();
+    const anchor = active.trigger.getBoundingClientRect();
+    if (anchor.top >= list.bottom || anchor.bottom <= list.top) {
+      close();
+      return;
+    }
+    const scale = frame.width / page.offsetWidth || 1;
+    const row = active.trigger.parentElement.getBoundingClientRect();
+    const right = Math.max(12, (frame.right - row.right) / scale);
+    const below = (anchor.bottom - frame.top) / scale + 10;
+    const above = (anchor.top - frame.top) / scale - menu.offsetHeight - 8;
+    const top = below + menu.offsetHeight <= page.clientHeight - 12 ? below : Math.max(12, above);
+    Object.assign(menu.style, { right: `${right}px`, top: `${top}px` });
+  }
+
+  controls.forEach((id, index) => {
+    const trigger = page.querySelector(`[data-node-id="${id}"]`);
+    if (!trigger) return;
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-expanded', 'false');
+    target(page, id, () => {
+      if (active?.trigger === trigger) { close(true); return; }
+      closeMonitorEventMenu?.();
+      active = { trigger, index };
+      closeMonitorEventMenu = close;
+      menu.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      position();
+      if (!menu.hidden) download.focus({ preventScroll: true });
+    }, '更多操作');
+  });
+
+  scroller.addEventListener('scroll', position, { passive: true });
+  page.addEventListener('click', event => {
+    if (!active || menu.contains(event.target)) return;
+    if (controls.some(id => event.target.closest(`[data-node-id="${id}"]`))) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    close();
+  }, true);
+  page.addEventListener('keydown', event => {
+    if (!active || event.key !== 'Escape') return;
+    event.preventDefault();
+    close(true);
+  });
+  download.addEventListener('click', () => {
+    close(true);
+    showMonitorToast(page, '已保存至手机相册');
+  });
+  remove.addEventListener('click', () => {
+    const index = active?.index;
+    if (index === undefined) return;
+    close();
+    updateMonitorState(state => {
+      if (!state.deletedEvents.includes(index)) state.deletedEvents.push(index);
+      return state;
+    });
+    refreshMonitorScreen(page.id, page);
+  });
 }
 
 function showMonitorToast(page, message) {
@@ -1473,9 +1563,8 @@ export function refreshMonitorScreen(route, page = document.getElementById(route
     const date = page.querySelector('[data-node-id="97:45049"]');
     if (date) date.textContent = state.eventDate.replaceAll('-', '/');
   }
-  if (['monitor-event-date','monitor-event-filter','monitor-event-more','monitor-events-collapsed'].includes(route)) {
+  if (['monitor-event-date','monitor-event-filter','monitor-events-collapsed'].includes(route)) {
     page.querySelectorAll('[data-node-id$=";97:45049"], [data-node-id="97:45049"], [data-node-id="97:54518"], [data-node-id="97:54118"]').forEach(date => { date.textContent = state.eventDate.replaceAll('-', '/'); });
-    if(route==='monitor-event-more') ['97:45061','97:45068','97:45075'].forEach((id,index)=>{const row=page.querySelector(`[data-node-id="${id}"]`); if(row)row.parentElement.hidden=state.deletedEvents.includes(index)||!eventFilterMatches(state, ['宝宝哭声','靠近围栏边界','睡眠检测'][index]);});
   }
   if (route === 'monitor-events-collapsed') {
     ['97:54529', '97:54536', '97:54543'].forEach((id, index) => {
@@ -1617,6 +1706,7 @@ export function refreshMonitorScreen(route, page = document.getElementById(route
   }
 }
 export function enterMonitorScreen(route) {
+  closeMonitorEventMenu?.();
   clearTimeout(monitorTimer);
   cancelAnimationFrame(replayAnimation);
   if (route !== 'monitor-events' && !Object.hasOwn(guideFrames, route)) pages.get('monitor-events')?.stopOverviewPlayback?.();

@@ -55,7 +55,6 @@ const parentByRoute = {
   'monitor-album-date': 'monitor-album',
   'monitor-album-item': 'monitor-album', 'monitor-album-grid': 'monitor-album',
   'monitor-album-manage': 'monitor-album-grid', 'monitor-album-selected': 'monitor-album-manage',
-  'monitor-event-more': 'monitor-events',
   'monitor-report-info': 'monitor-report', 'monitor-tracking': 'monitor-settings',
   'monitor-fence': 'monitor-tracking', 'monitor-ai-care': 'monitor-settings',
   'assistant-14': 'assistant-13', 'assistant-15': 'assistant-13',

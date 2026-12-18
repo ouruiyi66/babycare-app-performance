@@ -177,7 +177,12 @@
 
 /* Match the guide's bold text and translucent, outlined buttons in the design. */
 #monitor-guide-1 [data-node-id="91:28773"],
-#monitor-guide-2 [data-node-id="97:52689"] { font-weight: 700 !important; }
+#monitor-guide-2 [data-node-id="97:52689"],
+#monitor-guide-3 [data-node-id="91:28994"],
+#monitor-guide-4 [data-node-id="91:28925"] {
+  font-family: DesignHeading, "PingFang SC", sans-serif !important;
+  font-weight: 700 !important;
+}
 #monitor-guide-1 [data-node-id="91:28779"],
 #monitor-guide-2 [data-node-id="97:52687"],
 #monitor-guide-3 [data-node-id="91:28988"],
@@ -409,3 +414,26 @@
   bottom: auto;
   transform: translate(-50%, -50%);
 }
+
+.monitor-event-menu {
+  position: absolute;
+  z-index: 40;
+  display: grid;
+  width: 120px;
+  padding: 8px 0;
+  gap: 4px;
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 8px 32px rgb(0 0 0 / .1);
+}
+.monitor-event-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  color: #111;
+  text-align: left;
+  font: 400 14px/21px "PingFang SC", sans-serif;
+}
+.monitor-event-menu img { width: 16px; height: 16px; }
+.monitor-event-menu .monitor-event-delete { color: #e10042; }

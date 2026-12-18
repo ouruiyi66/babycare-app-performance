@@ -11,7 +11,6 @@ const routes = {
   'monitor-report-info': [node('25:23405'), node('97:60377'), 'monitor-report'],
   'monitor-event-date': [node('97:53482'), node('97:53483'), 'monitor-events', 'monitor-events-collapsed'],
   'monitor-event-filter': [node('97:53742'), node('97:54124'), 'monitor-events', 'monitor-events-collapsed'],
-  'monitor-event-more': [null, node('97:58590'), 'monitor-events'],
   'monitor-control': [node('97:43270'), node('97:43219'), 'monitor-detail'],
   'monitor-music': [musicShade, musicPanel, 'monitor-detail'],
   'monitor-music-playing': [musicShade, musicPanel, 'monitor-detail'],
