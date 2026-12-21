@@ -545,13 +545,9 @@ function buildPage(route,[source,label]){
         const photo = oldBadge.parentElement;
         const layer = document.createElement('div');
         layer.className = 'monitor-album-photo';
-        const badge = document.createElement('span');
-        badge.className = 'monitor-album-age-badge';
-        badge.setAttribute('role', 'img');
-        badge.setAttribute('aria-label', '3个月9天');
-        oldBadge.remove();
+        oldBadge.classList.add('monitor-album-age-badge');
         photo.before(layer);
-        layer.append(photo, badge);
+        layer.append(photo, oldBadge);
       }
     }
     if (route === 'monitor-report') {

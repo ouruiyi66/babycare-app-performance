@@ -413,10 +413,8 @@
   position: absolute;
   right: 12px;
   top: 12px;
-  width: 52px;
   height: 17px;
   z-index: 3;
-  background: url('assets/monitor/album-age-badge.svg') center / contain no-repeat;
   pointer-events: none;
 }
 #monitor-album [data-name="时间"] { z-index: 3; }
