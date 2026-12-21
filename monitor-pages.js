@@ -426,6 +426,7 @@ function albumPhotos(page) {
 const pages=new Map();
 let guideBackdrop;
 let closeMonitorEventMenu;
+let closeMonitorEventPanel;
 
 function showGuideBackdrop(route, phone) {
   const overview = pages.get('monitor-events');
@@ -471,6 +472,7 @@ export function parkMonitorPages(route){
 export function disposeMonitorPages(){
   clearTimeout(monitorTimer);cancelAnimationFrame(replayAnimation);
   closeMonitorEventMenu?.();
+  closeMonitorEventPanel?.();
   stopMusicPreview();
   pages.get('monitor-events')?.stopOverviewPlayback?.();
   if(sharedReplayVideo){sharedReplayVideo.pause();sharedReplayVideo.removeAttribute('src');sharedReplayVideo.load();sharedReplayVideo=null;}
@@ -1136,8 +1138,8 @@ export function mountMonitorPages(){
   target(events, 'I97:45086;173:20683', () => setOverviewPlaying(!overviewPlaying), '播放');
   target(events, 'node-23_13421', () => stepOverviewEvent(-1), '上一条');
   target(events, 'node-23_13451', () => stepOverviewEvent(1), '下一条');
-  target(events, '97:45048', () => go('monitor-event-date'), '选择日期');
-  target(events, '97:45053', () => go('monitor-event-filter'), '筛选动态');
+  target(events, '97:45048', () => openEventPanel(events, 'date'), '选择日期');
+  target(events, '97:45053', () => openEventPanel(events, 'filter'), '筛选动态');
   const calendar = phone.querySelector('#monitor-event-date');
   target(calendar, 'I97:53046;97:45048', () => go('monitor-events'), '收起日期选择');
   target(calendar, 'I97:53046;97:45053', () => go('monitor-event-filter'), '筛选动态');
@@ -1182,13 +1184,15 @@ export function mountMonitorPages(){
     calendarMonth = readMonitorState().eventDate.slice(0, 7);
     paintCalendar();
   };
-  calendar.addEventListener('click', event => {
+  const calendarPanel = calendar.querySelector('[data-node-id="97:53483"]');
+  calendarPanel.addEventListener('click', event => {
     const day = event.target.closest('[data-date]');
     if (!day) return;
     updateMonitorState({ eventDate: day.dataset.date });
-    go('monitor-events');
+    if (closeMonitorEventPanel) closeMonitorEventPanel(true);
+    else go('monitor-events');
   });
-  calendar.addEventListener('keydown', event => {
+  calendarPanel.addEventListener('keydown', event => {
     if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-date]')) {
       event.preventDefault(); event.target.click();
     }
@@ -1205,8 +1209,9 @@ export function mountMonitorPages(){
   target(events, '25:20731', () => go('monitor-events-collapsed'), '收起时间轴');
   const collapsed = phone.querySelector('#monitor-events-collapsed');
   target(collapsed, '97:54931', () => go('monitor-events'), '展开时间轴');
-  target(collapsed, '97:54517', () => go('monitor-event-date'), '选择日期');
-  target(collapsed, '97:54930', () => go('monitor-event-filter'), '筛选动态');
+  target(collapsed, '97:54517', () => openEventPanel(collapsed, 'date'), '选择日期');
+  target(collapsed, '97:54925', () => openEventPanel(collapsed, 'date'), '选择日期');
+  target(collapsed, '97:54930', () => openEventPanel(collapsed, 'filter'), '筛选动态');
   const filterPage = phone.querySelector('#monitor-event-filter');
   target(filterPage, '97:54117', () => go('monitor-event-date'), '选择日期');
   target(filterPage, '97:54122', () => go('monitor-events'), '收起筛选');
@@ -1220,13 +1225,61 @@ export function mountMonitorPages(){
       const selected = Array.isArray(state.eventFilters) ? state.eventFilters : (state.eventFilter === '全部动态' ? [] : [state.eventFilter]);
       const next = label === '全部动态' ? [] : selected.includes(label) ? selected.filter(item => item !== label) : [...selected, label];
       updateMonitorState({ eventFilters: next, eventFilter: next.length ? next[0] : '全部动态' });
-      refreshMonitorScreen('monitor-event-filter');
+      refreshMonitorScreen('monitor-event-filter', filterPage);
+      if (activeEventPanel) {
+        refreshMonitorScreen('monitor-event-filter', activeEventPanel.panel);
+        refreshMonitorScreen(activeEventPanel.owner.id, activeEventPanel.owner);
+      }
     };
     option.addEventListener('click', choose);
     option.addEventListener('keydown', event => {
       if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(); }
     });
   });
+  const filterPanel = filterPage.querySelector('[data-node-id="97:54124"]');
+  const panelSources = { date: calendarPanel, filter: filterPanel };
+  const panelHomes = new Map(Object.values(panelSources).map(panel => {
+    const placeholder = document.createComment('event panel');
+    panel.before(placeholder);
+    return [panel, placeholder];
+  }));
+  let activeEventPanel;
+  function closeEventPanel(update = false) {
+    if (!activeEventPanel) return;
+    const { owner, panel, shade } = activeEventPanel;
+    activeEventPanel = null;
+    closeMonitorEventPanel = null;
+    panelHomes.get(panel).after(panel);
+    panel.classList.remove('monitor-event-inline-panel');
+    panel.style.removeProperty('top');
+    shade.remove();
+    if (update) refreshMonitorScreen(owner.id, owner);
+  }
+  function openEventPanel(owner, kind) {
+    if (activeEventPanel?.owner === owner && activeEventPanel.kind === kind) {
+      closeEventPanel(true);
+      return;
+    }
+    closeEventPanel(true);
+    closeMonitorEventMenu?.();
+    const panel = panelSources[kind];
+    const date = owner.querySelector(owner === events ? '[data-node-id="97:45048"]' : '[data-node-id="97:54925"]');
+    const header = date.parentElement;
+    const frame = owner.getBoundingClientRect();
+    const scale = frame.width / owner.offsetWidth || 1;
+    const top = (header.getBoundingClientRect().bottom - frame.top) / scale;
+    const shade = document.createElement('div');
+    shade.className = 'monitor-event-inline-shade';
+    shade.style.top = `${top}px`;
+    shade.addEventListener('click', () => closeEventPanel(true));
+    panel.classList.add('monitor-event-inline-panel');
+    panel.style.top = `${top}px`;
+    owner.append(shade, panel);
+    activeEventPanel = { owner, kind, panel, shade };
+    closeMonitorEventPanel = closeEventPanel;
+    if (kind === 'date') calendar.refreshCalendar();
+    else refreshMonitorScreen('monitor-event-filter', panel);
+  }
   for (const [index, id, label] of [[0, '97:45060', '宝宝哭闹'], [1, '97:45067', '靠近围栏'], [2, '97:45074', '宝宝醒来']]) {
     target(events, id, () => selectOverviewEvent(index), `播放${label}事件`);
   }
@@ -1652,7 +1705,7 @@ export function refreshMonitorScreen(route, page = document.getElementById(route
     if (date) date.textContent = state.eventDate.replaceAll('-', '/');
   }
   if (['monitor-event-date','monitor-event-filter','monitor-events-collapsed'].includes(route)) {
-    page.querySelectorAll('[data-node-id$=";97:45049"], [data-node-id="97:45049"], [data-node-id="97:54518"], [data-node-id="97:54118"]').forEach(date => { date.textContent = state.eventDate.replaceAll('-', '/'); });
+    page.querySelectorAll('[data-node-id$=";97:45049"], [data-node-id="97:45049"], [data-node-id="97:54518"], [data-node-id="97:54926"], [data-node-id="97:54118"]').forEach(date => { date.textContent = state.eventDate.replaceAll('-', '/'); });
   }
   if (route === 'monitor-events-collapsed') {
     ['97:54529', '97:54536', '97:54543'].forEach((id, index) => {
@@ -1773,6 +1826,7 @@ export function refreshMonitorScreen(route, page = document.getElementById(route
 }
 export function enterMonitorScreen(route) {
   closeMonitorEventMenu?.();
+  closeMonitorEventPanel?.();
   clearTimeout(monitorTimer);
   cancelAnimationFrame(replayAnimation);
   if (route !== 'monitor-events' && !Object.hasOwn(guideFrames, route)) pages.get('monitor-events')?.stopOverviewPlayback?.();
