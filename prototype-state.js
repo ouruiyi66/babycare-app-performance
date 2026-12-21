@@ -1,4 +1,5 @@
 import {withIcons} from './embedded-art.js';
+
 const BOUND='prototype-cat-bound',EXPERIENCED='scene-channel-complete';
 const SCENE_STAGE='babycare-test:scene-guide-stage';
 export function sceneGuideStage(){const template=localStorage.getItem('babycare-test:scene-task-template')==='1',custom=localStorage.getItem('babycare-test:scene-task-custom')==='1';if(template&&custom)return 2;return template||localStorage.getItem(SCENE_STAGE)==='1'?1:0;}
@@ -8,21 +9,10 @@ function markSceneTask(key,other){
  if(sceneTaskDone(key))return;
  const otherDone=sceneTaskDone(other);localStorage.setItem(key,'1');
  if(otherDone){localStorage.setItem(other,'1');localStorage.setItem(SCENE_STAGE,'2');sessionStorage.setItem(EXPERIENCED,'1');sessionStorage.removeItem(SCENE_TASK_PENDING);}
- else if(key===SCENE_TASK_TEMPLATE){localStorage.setItem(SCENE_STAGE,'1');sessionStorage.setItem(SCENE_TASK_PENDING,'create');}
+ else if(key===SCENE_TASK_TEMPLATE){localStorage.setItem(SCENE_STAGE,'1');}
 }
 export function markSceneTemplateCreated(){markSceneTask(SCENE_TASK_TEMPLATE,SCENE_TASK_CUSTOM);}
 export function markSceneCustomCreated(){markSceneTask(SCENE_TASK_CUSTOM,SCENE_TASK_TEMPLATE);}
-export function showSceneTaskGuide(route){
- const pending=sessionStorage.getItem(SCENE_TASK_PENDING);
- if(pending==='template')sessionStorage.removeItem(SCENE_TASK_PENDING);
- if(pending!=='create'||!['scene-template-home','scene-created-home','scene-saved-home','scene-experienced','scenes'].includes(route))return;
- const phone=document.querySelector('#phone'),page=document.getElementById(route);if(!phone||!page||page.hidden||phone.querySelector('.first-device-guide,.scene-task-guide'))return;
- if(!page.querySelector('.scene-plus'))return;
- const guide=document.createElement('div');guide.className='first-device-guide scene-task-guide';guide.setAttribute('role','dialog');guide.setAttribute('aria-modal','true');
- const message='试着创建一个专属场景吧～';guide.setAttribute('aria-label',message);
- guide.innerHTML=withIcons('<div class="first-device-guide-content"><p>'+message+'</p><img class="first-device-guide-underline" src="assets/home-guide-underline.svg" alt=""><button type="button">我知道了</button></div>');
- phone.append(guide);guide.querySelector('button').addEventListener('click',()=>{sessionStorage.removeItem(SCENE_TASK_PENDING);guide.remove();});
-}
 export function overallState(){return sessionStorage.getItem(BOUND)!=='1'?0:sceneGuideStage()===2?2:1;}
 export function notePrototypeRoute(route){}
 export function resolvePrototypeRoute(route){

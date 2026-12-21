@@ -1,5 +1,5 @@
 import {animateTabChange} from './tab-motion.js';
-import {mountPrototypeState,notePrototypeRoute,resolvePrototypeRoute,applyPrototypeState,showFirstDeviceGuide,showSceneTaskGuide} from './prototype-state.js?v=feedback-20261214-1';
+import {mountPrototypeState,notePrototypeRoute,resolvePrototypeRoute,applyPrototypeState,showFirstDeviceGuide} from './prototype-state.js?v=feedback-20261214-1';
 import {mountBindingScreens,wireBindingScreens,enterBindingScreen} from './binding.js?v=welcome-wave-1';
 import {mountTabScreens} from './tabs.js?v=scene-copy-restore-1';
 import {fitPhonePreview} from './preview-viewport.js?v=viewport-restore-1';
@@ -289,7 +289,6 @@ function render(afterSeatExit=false){
   updateTopBack(page,hasOverlayMotion(route));
   if(route!=='home')document.querySelector('.first-device-guide')?.remove();
   showFirstDeviceGuide(route,openCatBinding,centerHomeGuideCat);
-  showSceneTaskGuide(route);
 }
 addEventListener('hashchange',render);
 const dashboardMonitor=document.querySelector('#dashboard .monitor-card');dashboardMonitor.dataset.hotspot='';dashboardMonitor.setAttribute('role','button');dashboardMonitor.setAttribute('aria-label','查看智能婴儿看护器');dashboardMonitor.tabIndex=0;dashboardMonitor.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();dashboardMonitor.click();}});dashboardMonitor.addEventListener('click',()=>{const state=readMonitorState();location.hash=state.sleeping?'monitor-sleep':'monitor-detail';});
