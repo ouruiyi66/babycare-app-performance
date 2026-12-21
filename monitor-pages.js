@@ -426,6 +426,7 @@ function albumPhotos(page) {
 const pages=new Map();
 let guideBackdrop;
 let closeMonitorEventMenu;
+let closeAlbumMonthPicker;
 let closeMonitorEventPanel;
 
 function showGuideBackdrop(route, phone) {
@@ -471,6 +472,7 @@ export function parkMonitorPages(route){
 }
 export function disposeMonitorPages(){
   clearTimeout(monitorTimer);cancelAnimationFrame(replayAnimation);
+  closeAlbumMonthPicker?.();
   closeMonitorEventMenu?.();
   closeMonitorEventPanel?.();
   stopMusicPreview();
@@ -1425,11 +1427,37 @@ export function mountMonitorPages(){
     const values = readMonitorState().albumMonth.split('-').map(Number);
     wheelColumns.forEach(({ restore }, index) => restore(values[index]));
   };
-  textTarget(albumDate, '取消', () => go('monitor-album'));
+  const monthPanel = albumDate.querySelector('[data-node-id="31:41606"]');
+  const monthHome = document.createComment('album month panel');
+  monthPanel.before(monthHome);
+  const monthShade = document.createElement('div');
+  monthShade.className = 'monitor-album-month-shade';
+  function closeMonthPicker() {
+    monthHome.after(monthPanel);
+    monthPanel.classList.remove('monitor-album-month-panel');
+    monthShade.remove();
+    closeAlbumMonthPicker = null;
+  }
+  function openMonthPicker() {
+    albumDate.refreshAlbumWheel();
+    monthPanel.classList.add('monitor-album-month-panel');
+    albumList.append(monthShade, monthPanel);
+    closeAlbumMonthPicker = closeMonthPicker;
+  }
+  monthShade.addEventListener('click', closeMonthPicker);
+  target(albumList, '31:43289', openMonthPicker, '选择月份');
+  textTarget(albumDate, '取消', () => closeAlbumMonthPicker ? closeMonthPicker() : go('monitor-album'));
   textTarget(albumDate, '下一步', () => {
     const [year, month] = wheelColumns.map(({ readValue }) => readValue());
     updateMonitorState({ albumMonth: `${year}-${String(month).padStart(2, '0')}`, albumJump: true });
-    go('monitor-album');
+    if (closeAlbumMonthPicker) {
+      closeMonthPicker();
+      refreshMonitorScreen('monitor-album', albumList);
+      const targetId = { '2026-07': '100:69341', '2026-06': '100:69391', '2026-05': '100:71096', '2026-04': '100:71127' }[readMonitorState().albumMonth];
+      const item = targetId && albumList.querySelector(`[data-node-id="${targetId}"]`);
+      if (item) albumList.querySelector('.monitor-scroll').scrollTop = item.offsetTop;
+      updateMonitorState({ albumJump: false });
+    } else go('monitor-album');
   });
   const manage = phone.querySelector('#monitor-album-manage');
   const photos = albumPhotos(manage);
@@ -1492,7 +1520,6 @@ export function mountMonitorPages(){
     ['monitor-sleep', '19:14364', 'monitor-detail', '唤醒看护器'],
     ['monitor-report', '95:37083', 'monitor-report-info', '查看报告说明'],
     ['monitor-report-info', '25:23443', 'monitor-report', '关闭说明'],
-    ['monitor-album', '31:43289', 'monitor-album-date', '选择月份'],
     ['monitor-album-saved', '31:42431', 'monitor-album', '返回相册'],
     ['monitor-album-grid', '31:42441', 'monitor-album-manage', '管理相册'],
     ['monitor-ai-care', '31:45738', 'monitor-tracking', '追踪看护'],
@@ -1821,6 +1848,7 @@ export function refreshMonitorScreen(route, page = document.getElementById(route
   }
 }
 export function enterMonitorScreen(route) {
+  closeAlbumMonthPicker?.();
   closeMonitorEventMenu?.();
   closeMonitorEventPanel?.();
   clearTimeout(monitorTimer);

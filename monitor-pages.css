@@ -420,11 +420,13 @@
 #monitor-album [data-name="时间"] { z-index: 3; }
 
 /* The Figma export offsets this drawer by 1px, leaving a visible seam. */
-#monitor-album-date [data-node-id="31:41606"] {
+#monitor-album-date [data-node-id="31:41606"], .monitor-album-month-panel {
   left: 0;
   width: 100%;
   transform: none;
 }
+.monitor-album-month-shade { position: absolute; inset: 0; z-index: 35; background: #0009; }
+.monitor-album-month-panel { z-index: 36; }
 
 /* Center the save confirmation on the photo in the moment viewer. */
 #monitor-album-item .monitor-dynamic-toast {
