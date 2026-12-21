@@ -30,6 +30,8 @@ const backParents = {
   'profile-63201': ['profile'],
   'profile-63273': ['profile'],
   'profile-63283': ['profile-63273', 'profile-63201'],
+  'profile-63571': ['profile-63621'],
+  'profile-63596': ['profile-63621'],
   'monitor-events': ['monitor-detail'],
   'monitor-events-collapsed': ['monitor-detail'],
   'monitor-detail': ['dashboard'],
